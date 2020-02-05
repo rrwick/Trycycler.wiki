@@ -19,7 +19,7 @@ Finally, you'll need a few tools installed:
 
 ## Some light read QC
 
-As I first step, I usually  do a bit of light QC of the reads with [Filtlong](https://github.com/rrwick/Filtlong). By 'light' I mean that I only want to toss out reads that are truly rubbish. I would rather keep mediocre reads, as a high read depth helps with the next step.
+As I first step, I usually  do a bit of light QC of the reads. By 'light' I mean that I only want to toss out reads that are truly rubbish. I would rather keep mediocre reads, as a high read depth helps with the next step.
 
 Something like this should work:
 ```
