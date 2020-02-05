@@ -30,13 +30,14 @@ This will toss out very short reads (less than 1 kbp) and very bad reads (the wo
 
 ## Random subsamples
 
-Now we want to subsample the reads to make multiple different read sets. We'll make each random subsample about 50× depth, as this is a value most assemblers handle well. If your input reads are sparse (<50× depth) you might need to reduce that value a bit.
+Now we want to subsample the reads to make multiple different read sets. We'll make each random subsample about 50× deep, as this is a depth most assemblers handle well. If your input reads are sparse (<50× deep) you might need to reduce that value as appropriate.
 
 First we figure out about how many reads equate to 50× depth:
 ```bash
+target_depth=50
 genome_size=4000000  # change as appropriate for your isolate
 mean_length=$(seqtk comp filtered.fastq | awk '{count++; bases += $2} END{print bases/count}')
-read_count=$(echo "50*"$genome_size"/"$mean_length | bc)
+read_count=$(echo $target_depth"*"$genome_size"/"$mean_length | bc)
 ```
 
 Then this Bash loop will make 8 randomly-subsampled sets, each with the same number of reads:
@@ -46,7 +47,7 @@ for i in {0..7}; do
 done
 ```
 
-Since this used a random subsampling, these sets won't be completely independent (reads will be shared between them). But the deeper your original set was, the more independent the subsampled sets will be (why I've been encouraging deep read sets).
+Since this used a random subsampling, these sets won't be completely independent (reads will be shared between them). But the deeper your original set was, the more independent the subsampled sets will be. This is why I've been encouraging deep read sets.
 
 
 ## Assemblies
