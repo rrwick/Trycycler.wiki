@@ -6,7 +6,7 @@ Subsequent steps of Trycycler will operate on one replicon at a time. The goal o
 
 
 
-## Run Trycycler cluster
+## Run trycycler cluster
 
 
 
