@@ -10,7 +10,8 @@ I'm also assuming that your reads routinely get longer than the longest repeat i
 
 It will also be handy to know the approximate size of your genome. If you're assembling something novel (i.e. you don't know the genome size), you could do a quick initial assembly at this point to get an estimate.
 
-Finally, you'll need a couple tools installed:
+Finally, you'll need a few tools installed:
+* [Filtlong](https://github.com/rrwick/Filtlong) for read QC
 * [seqtk](https://github.com/lh3/seqtk) for some basic FASTQ processing
 * [any2fasta](https://github.com/tseemann/any2fasta) to convert GFA files to FASTA format
 
