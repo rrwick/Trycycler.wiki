@@ -1,5 +1,3 @@
-# Generating assemblies for Trycycler
-
 This page describes how I would go about generating the assemblies which will be used as input for Trycycler. It's not a prescription – there are other ways you could go about it. But I hope it gives a decent starting point.
 
 
