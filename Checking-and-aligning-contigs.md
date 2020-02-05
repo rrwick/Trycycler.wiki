@@ -28,9 +28,18 @@ If all goes well, it will produce two files in the output directory:
 
 Trycycler align may not complete successfully, in which case you may have to intervene and run it again. There are a few different reasons it might fail:
 
-#### Excessively different sequence lengths
+#### Excessive length difference
 
-#### Excessively different Mash distances
+Ideally all the contig sequences will be approximately the same length. There may be some length variation, due to the accumulation of small indels and/or circularisation problems (missing or duplicated sequence at the starts/ends). Trycycler align will tolerate a bit of length difference, but if there is too much, it will refuse to continue.
+
+One common source of length problems comes from small plasmids: some assemblers will occasionally duplicate an entire small plasmid sequence in a single contig, making it twice as long as it should be.
+
+If you encounter contig length problems, you have two options:
+* Exclude the offending contig(s). E.g. if you have eight input contigs for a cluster and one has a bad length, you can just exclude it and run `trycycler align` with the remaining seven contigs.
+* Manually fix the offending contig(s). E.g. recognising that a plasmid sequence has been duplicated and deleting the spurious half.
+
+
+#### Excessive Mash distances
 
 #### Unable to circularise
 
