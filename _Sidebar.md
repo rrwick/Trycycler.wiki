@@ -1,4 +1,6 @@
 * [[Home]]
+* [[Requirements]]
+* [[Installation]]
 * [[How to run Trycycler]]
   * Step 0: [[Generating assemblies for Trycycler]]
   * Step 1: [[Clustering contigs]]
