@@ -26,25 +26,21 @@ If all goes well, it will produce two files in the output directory:
 
 ## Manual intervention
 
-Trycycler align may not complete successfully, in which case you may have to intervene and run it again. There are a few different reasons it might fail:
+Trycycler align may not complete successfully, in which case you may have to intervene and run it again. Usually this means simply excluding whichever contig is causing the problem and running `trycycler align` again with the remaining contigs. E.g. if you have eight input contigs for a cluster and one is preventing `trycycler align` from completing (for one of the reasons listed below) you can just exclude it and run `trycycler align` with the remaining seven contigs.
+
 
 #### Excessive length difference
 
 Ideally all the contig sequences will be approximately the same length. There may be some length variation, due to the accumulation of small indels and/or circularisation problems (missing or duplicated sequence at the starts/ends). Trycycler align will tolerate a bit of length difference, but if there is too much, it will refuse to continue.
 
-One common source of length problems comes from small plasmids: some assemblers will occasionally duplicate an entire small plasmid sequence in a single contig, making it twice as long as it should be.
-
-If you encounter contig length problems, you have two options:
-* Exclude the offending contig(s). E.g. if you have eight input contigs for a cluster and one has a bad length, you can just exclude it and run `trycycler align` with the remaining seven contigs.
-* Manually fix the offending contig(s). E.g. recognising that a plasmid sequence has been duplicated and deleting the spurious half.
+One common source of length problems comes from small plasmids: some assemblers will occasionally duplicate an entire small plasmid sequence in a single contig, making it twice as long as it should be. If you recognise that this has happened, you can manually repair the duplicated contig (by deleting the spurious half) and try again. 
 
 
 #### Excessive Mash distances
 
-This is unlikely to be a problem unless you ran `trycycler cluster` with a higher-than-default value for the `--distance` parameter.
-
-If there is a contig with too much Mash distance from the others, your best bet is to simply exclude it and run `trycycler align` again with the remaining contigs.
+If any of the pairwise Mash distances between contigs is too large, Trycycler align will refuse to continue. The previous step (Trycycler cluster) defined clusters using Mash distance, so this is unlikely to be a problem unless you ran `trycycler cluster` with a higher-than-default value for the `--distance` parameter.
 
 
 #### Unable to circularise
 
+Trycycler align will try to circularise each contig using the other contigs as a reference. It does this by looking for the contig's start and end sequences in the other contig and then deciding if it needs to add or remove sequence to make it circular. If Trycycler align cannot find the start/end sequences in other contigs or if it find multiple instances of those sequences, it will not be able to continue.
