@@ -9,7 +9,7 @@ Subsequent steps of Trycycler will operate on one replicon at a time. The goal o
 ## Run trycycler cluster
 
 ```
-trycycler cluster --assemblies assemblies/*.fasta -o trycycler
+trycycler cluster --assemblies assemblies/*.fasta --out_dir trycycler
 ```
 
 
