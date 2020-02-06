@@ -8,7 +8,7 @@ Now that you have contig clusters to work on, we need to reconcile the cluster s
 ## Run trycycler align
 
 ```
-trycycler align --contigs trycycler/cluster_01/01_contigs/*.fasta --reads reads.fastq --out_dir trycycler/cluster_01
+trycycler align --reads reads.fastq --cluster_dir trycycler/cluster_01
 ```
 
 This command will:
