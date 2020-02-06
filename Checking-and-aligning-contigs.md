@@ -41,5 +41,10 @@ If you encounter contig length problems, you have two options:
 
 #### Excessive Mash distances
 
+This is unlikely to be a problem unless you ran `trycycler cluster` with a higher-than-default value for the `--distance` parameter.
+
+If there is a contig with too much Mash distance from the others, your best bet is to simply exclude it and run `trycycler align` again with the remaining contigs.
+
+
 #### Unable to circularise
 
