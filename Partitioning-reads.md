@@ -1,1 +1,18 @@
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+Now that you have reconciled sequences for each cluster, the next step is to partition your reads between these clusters. I.e. each read will be assigned to whichever cluster it best aligns and saved into a file for that cluster.
+
+This step is run once for your entire isolate (i.e. not on a per-cluster basis).
+
+Note that if you have only one cluster (e.g. you're working on a genome that only contains a chromosome but no plasmids) this step is not necessary (but harmless).
+
+
+## Requirements
+
+
+## Run Trycycler partition
+
+This step takes your cluster directories as input, each of which must have the `02_all_seqs.fasta` file made by the previous step (Trycycler align).
+
+Assuming you are operating on clusters 1, 3 and 4, this command would do the trick:
+```
+trycycler-runner.py partition --cluster_dirs trycycler/cluster_0[134] --reads reads.fastq
+```
