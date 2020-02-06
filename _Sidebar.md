@@ -2,6 +2,7 @@
 * [[Requirements]]
 * [[Installation]]
 * [[How to run Trycycler]]
+  * [[Quick start]]
   * Step 0: [[Generating assemblies for Trycycler]]
   * Step 1: [[Clustering contigs]]
   * Step 2: [[Checking and aligning contigs]]
