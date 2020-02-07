@@ -127,8 +127,9 @@ I'll show a few examples below so you know what kind of things to expect.
     <tr>
         <td>
             <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_6.png?token=ABV2B43MPJMQ7OCQ6V7EQHC6IYETM" alt="Clustering example 6" width="400">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.<br><br>
-            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+            Most of the clusters here look clean: 1, 2, 3, 4, 5 and 6 all look pretty good. Cluster 8 looks spurious and I would thrown it out. Clusters 7, 9 and 10 look like not-quite-right assemblies of the cluster 6 
+ plasmid, and I'd throw them out as well.<br><br>
+            Cluster 11 is a tricky one. It could be a very small plasmid which only showed up in two of the eight input assemblies, in which case it would be legit. Or it could be that assemblies A and B both created the same spurious nonsense. A closer look at those sequences would probably be warranted to decide which is the case.
         </td>
     </tr>
 </table>
