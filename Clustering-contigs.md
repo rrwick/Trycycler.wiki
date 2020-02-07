@@ -10,9 +10,7 @@ Before this step, you'll need multiple separate assemblies for your isolate (see
 
 ## Concept
 
-The goal of this step is to cluster the contigs of your multiple input assemblies into per-replicon groups.
-
-For example, let's assume you have eight input assemblies of a bacterial isolate, and this isolate's genome has one chromosome and two plasmids. Ideally, each of the assemblies has three contigs (one for each of the replicons), but it may not be so simple. Perhaps one of the assemblies is missing a plasmid. Perhaps one of the assemblies has a spurious extra contig. Or perhaps one of the assemblies has accidentally assembled the two plasmids together into a single contig.
+The goal of this step is to cluster the contigs of your multiple input assemblies into per-replicon groups. For example, let's assume you have eight input assemblies of a bacterial isolate, and this isolate's genome has one chromosome and two plasmids. Ideally, each of the assemblies has three contigs (one for each of the replicons), but it may not be so simple. Perhaps one of the assemblies is missing a plasmid. Perhaps one of the assemblies has a spurious extra contig. Or perhaps one of the assemblies has accidentally assembled the two plasmids together into a single contig.
 
 
 
@@ -66,8 +64,9 @@ I'll show a few examples below so you know what kind of things to expect.
     <tr>
         <td>
             <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_2.png?token=ABV2B44LQQRR3APNICKK6MC6IYESE" alt="Clustering example 2" width="400">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.<br><br>
-            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+            Clusters 1 and 3 look pretty solid in this example. However, one of the contigs in cluster 3 (G_ctg3) has a bizarre length compared to the rest of the cluster and will need to be fixed/excluded before running Trycycler align.<br><br>
+            Cluster 2 looks okay, though there are two closely-related singleton clusters: 4 and 6. Since clusters 4 and 6 only have one sequence each, my best guess is that they represent fragments or misassemblies of the cluster 2 plasmid and should therefore be excluded. Clusters 5 and 7 are completely distant from everything else and should almost certainly be excluded.<br><br>
+            I would therefore consider clusters 1, 2 and 3 to the be the 'real' clusters in this case. Clusters 4, 5, 6 and 7 could be deleted/ignored.
         </td>
     </tr>
 </table>
