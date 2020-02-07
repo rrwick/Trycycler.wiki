@@ -50,8 +50,8 @@ I'll show a few examples below so you know what kind of things to expect.
     <tr>
         <td>
             <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_1.png?token=ABV2B4ZTTDDQ34BHCWY57VK6IYDQC" alt="Clustering example 1" width="400">
-            This is a particularly tidy clustering example. Every contig falls into one of three tight clusters. Cluster 1 contains long sequences and so probably contains the chromosome. Clusters 2 and 3 have shorter sequences and probably contain plasmids.<br><br>
-            You might have noticed that there are some odd contig lengths in cluster 3: two are ~6 kbp, two ~12 kbp and one ~9 kbp. Despite these length differences, they have clustered together reasonably well. The most likely explanation is that there were some circularisation problems with this plasmid – an unfortunately common problem with small plasmids in long-read assemblies. E.g. perhaps the real plasmid size is ~6 kbp, but some assemblies have duplicated it entirely (to ~12 kbp) and one assembly partially duplicated it (to ~9 kbp). This sort of thing will need to be rectified at a later step (Trycycler align).
+            This is a tidy clustering example. Every contig falls into one of three tight clusters. Cluster 1 contains long sequences and so probably contains the chromosome. Clusters 2 and 3 have shorter sequences and probably contain plasmids.<br><br>
+            You might have noticed that there are some odd contig lengths in cluster 3: two are ~6 kbp, two ~12 kbp and one ~9 kbp. Despite these length differences, they have clustered together reasonably well (i.e. they have very similar k-mer sets according to Mash). The most likely explanation is that there were some circularisation problems with this plasmid – an unfortunately common problem with small plasmids in long-read assemblies. E.g. perhaps the real plasmid size is ~6 kbp, but some assemblies have duplicated it entirely (to ~12 kbp) and one assembly partially duplicated it (to ~9 kbp). This sort of thing will need to be rectified at a later step (Trycycler align).
         </td>
     </tr>
 </table>
