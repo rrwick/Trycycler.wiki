@@ -112,8 +112,9 @@ I'll show a few examples below so you know what kind of things to expect.
     <tr>
         <td>
             <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_5.png?token=ABV2B4YHBCGHHEEW7OVOVQC6IYETY" alt="Clustering example 5" width="400">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.<br><br>
-            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+            At first glance this example seems to be a total mess! So many isolated clusters. However, a closer look reveals that most of these come from assemblies G and H. So it's not actually that bad – just two of our eight input assemblies generated a lot of spurious contigs that we can ignore.<br><br>
+            Clusters 1, 2 and 3 all look nice to me and can be kept as is.<br><br>
+            Cluster 5 also looks good – it's just that clusters 34 and 35 (probably incomplete assemblies of the cluster 5 plasmid) make it look odd in the tree. Also, one of the cluster 5 contigs (F_Utg3) is about three times longer than the rest, so this small plasmid may have been tripled in that contig.
         </td>
     </tr>
 </table>
