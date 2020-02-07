@@ -12,7 +12,7 @@ Note that if you have only one cluster (e.g. you're working on a genome that onl
 
 This step takes your cluster directories as input, each of which must have the `02_all_seqs.fasta` file made by the previous step (Trycycler align).
 
-Assuming you are operating on clusters 1, 3 and 4, this command would do the trick:
+Assuming you are operating on clusters 1, 7 and 8, this command would do the trick:
 ```
-trycycler-runner.py partition --cluster_dirs trycycler/cluster_0[134] --reads reads.fastq
+trycycler-runner.py partition --cluster_dirs trycycler/cluster_0[178] --reads reads.fastq
 ```
