@@ -79,11 +79,11 @@ I'll show a few examples below so you know what kind of things to expect.
     <tr>
         <td>
             <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_3.png?token=ABV2B44WCMHNNU7JRFEBGCC6IYESK" alt="Clustering example 3" width="400">
-            Cluster 1 in this example looks to be the chromosome and is straightforward and solid. The rest of the clusters are a bit more complex.<br><br>
+            Cluster 1 in this example looks like the chromosome and is straightforward and solid.<br><br>
             Cluster 2 has a couple oddities: two of its contigs (E_Utg1 and F_Utg0) didn't group with the others as nicely in the tree, and two others (G_ctg2 and H_ctg2) seem a bit shorter than the rest. You could delete the strange contigs now and reduce the cluster to the four other contigs (A_contig_2, B_contig_3, C_utg000003c and D_utg000003c). Or you could just proceed and see if they cause problems later when running Trycycler align (and delete them then if they do).<br><br>
             Cluster 3 looks good. Its closeness to cluster 2 on the tree probably indicates that the cluster 2 plasmid and cluster 3 plasmid share some sequence in common.<br><br>
-            Cluster 4 only has two contigs, but it looks like there are two other contigs (A_contig_6 and B_contig_6) which are close but didn't quite make it into the same cluster. It might be worth trying a slightly larger `--distance` value so those combine into a single larger cluster.<br><br>
-            Clusters 5 and 6 look good, though it's a shame that they don't have more contigs. This isn't too surprising – small plasmids are sometimes tough for long-read assemblers.Finally, cluster 7 looks to be spurious junk and can be thrown out.
+            Cluster 4 only has two contigs, but it looks like there are two other contigs (A_contig_6 and B_contig_6) which are close but didn't quite make it into the same cluster. It might be worth trying a slightly larger <code>--distance</code> value so those combine into a single cluster of four contigs.<br><br>
+            Clusters 5 and 6 look good, though it's a shame that they don't have more contigs. This isn't too surprising – small plasmids are sometimes tough for long-read assemblers. Finally, cluster 7 looks to be spurious junk and can be thrown out.
         </td>
     </tr>
 </table>
@@ -96,8 +96,10 @@ I'll show a few examples below so you know what kind of things to expect.
     <tr>
         <td>
             <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_4.png?token=ABV2B46ZPWJYUE7BJ6PDTHK6IYESO" alt="Clustering example 4" width="400">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.<br><br>
-            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+            Cluster 1 in this example looks good. Cluster 2 is close to cluster 1 but contains a shorter contig (probably an incomplete assembly of the chromosome) and can be thrown out.<br><br>
+            A similar situation has happened with clusters 3 and 7: cluster 3 looks good and cluster 7 is an outgroup with a single shorter contig. I would toss out cluster 7.<br><br>
+            Cluster 4 looks good except that the small plasmid length problem has shown up again: two of the contigs are double the length of the other two. These probably contain duplicated plasmid sequences and will need to be manually fixed up before running Trycycler align.<br><br>
+            Clusters 5 and 6 are interesting. My first guess is that they represent the same plasmid but were just a bit too divergent to cluster together (and again had a length duplication). It would be worth investigating a bit to see if this is indeed the case. If it is, I would try running Trycycler cluster again with a slightly larger <code>--distance</code> value to get those two clusters to combine into one.
         </td>
     </tr>
 </table>
