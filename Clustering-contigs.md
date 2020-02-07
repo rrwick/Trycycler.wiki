@@ -40,8 +40,104 @@ Trycycler cluster will create an output directory (`trycycler` in the example ab
 
 ## Choose your clusters
 
-It is now up to you to choose which of the clusters are good/real and which are bad/spurious.
+It is now up to you to choose which of the clusters are good/real and which are bad/spurious. This can be somewhat subjective, so I don't have an exact procedure for you to follow.
 
-### Good example
+Generally speaking, a good cluster contains many contigs (ideally one from each assembly) which are all very close to each other. A poor cluster contains a small number of contigs (maybe just one). The Newick tree file may be useful in making these decisions, though interpret it with a grain of salt, as the contig sequences are not necessarily related in a clean tree-like manner.
 
-### Bad example
+I'll show a few examples below so you know what kind of things to expect.
+
+#### Example 1
+
+<table>
+    <tr>
+        <td>
+            <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_1.png?token=ABV2B4ZTTDDQ34BHCWY57VK6IYDQC" alt="Clustering example 1" width="400">
+            This is a particularly tidy clustering example. Every contig falls into one of three tight clusters. Cluster 1 contains long sequences and so probably contains the chromosome. Clusters 2 and 3 have shorter sequences and probably contain plasmids.<br><br>
+            You might have noticed that there are some odd contig lengths in cluster 3: two are ~6 kbp, two ~12 kbp and one ~9 kbp. Despite these length differences, they have clustered together reasonably well. The most likely explanation is that there were some circularisation problems with this plasmid – an unfortunately common problem with small plasmids in long-read assemblies. E.g. perhaps the real plasmid size is ~6 kbp, but some assemblies have duplicated it entirely (to ~12 kbp) and one assembly partially duplicated it (to ~9 kbp). This sort of thing will need to be rectified at a later step (Trycycler align).
+        </td>
+    </tr>
+</table>
+
+
+
+#### Example 2
+
+<table>
+    <tr>
+        <td>
+            <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_2.png?token=ABV2B44LQQRR3APNICKK6MC6IYESE" alt="Clustering example 2" width="400">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.<br><br>
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        </td>
+    </tr>
+</table>
+
+
+
+#### Example 3
+
+<table>
+    <tr>
+        <td>
+            <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_3.png?token=ABV2B44WCMHNNU7JRFEBGCC6IYESK" alt="Clustering example 3" width="400">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.<br><br>
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        </td>
+    </tr>
+</table>
+
+
+
+#### Example 4
+
+<table>
+    <tr>
+        <td>
+            <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_4.png?token=ABV2B46ZPWJYUE7BJ6PDTHK6IYESO" alt="Clustering example 4" width="400">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.<br><br>
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        </td>
+    </tr>
+</table>
+
+
+
+#### Example 5
+
+<table>
+    <tr>
+        <td>
+            <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_5.png?token=ABV2B4YHBCGHHEEW7OVOVQC6IYETY" alt="Clustering example 5" width="400">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.<br><br>
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        </td>
+    </tr>
+</table>
+
+
+
+#### Example 6
+
+<table>
+    <tr>
+        <td>
+            <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_6.png?token=ABV2B43MPJMQ7OCQ6V7EQHC6IYETM" alt="Clustering example 6" width="400">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.<br><br>
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        </td>
+    </tr>
+</table>
+
+
+
+#### Example 7
+
+<table>
+    <tr>
+        <td>
+            <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_7.png?token=ABV2B4ZK2BPL357V2ZEPEIK6IYEUE" alt="Clustering example 7" width="400">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.<br><br>
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        </td>
+    </tr>
+</table>
