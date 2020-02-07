@@ -142,8 +142,9 @@ I'll show a few examples below so you know what kind of things to expect.
     <tr>
         <td>
             <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_7.png?token=ABV2B4ZK2BPL357V2ZEPEIK6IYEUE" alt="Clustering example 7" width="400">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.<br><br>
-            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+            This is a particularly messy example! The chromosome looks to be in cluster 1, though it's odd that only four of the eight assemblies managed to get in that cluster – the rest being in clusters 2 and 3. Clusters 5, 6 and 22 don't look too bad either.<br><br>
+            Cluster 7 is very weird. It has tons of representatives, often multiple ones from the same assembly (especially D). It's not clear what's going on here, but I don't like it.<br><br>
+            A case like this raises a lot of questions, so I would probably back up and see if I can't get cleaner assemblies, perhaps by tweaking the assembler parameters or by QCing the input reads. Hopefully some strategy would lead to cleaner looking clusters that would give me more confidence to continue.
         </td>
     </tr>
 </table>
