@@ -16,3 +16,8 @@ Assuming you are operating on clusters 1, 7 and 8, this command would do the tri
 ```
 trycycler-runner.py partition --cluster_dirs trycycler/cluster_0[178] --reads reads.fastq
 ```
+
+Note that the brackets in that command are a [glob](https://en.wikipedia.org/wiki/Glob_(programming)) which will expand to the three different directories for the three clusters, so the command is equivalent to this:
+```
+trycycler-runner.py partition --cluster_dirs trycycler/cluster_01 trycycler/cluster_07 trycycler/cluster_08 --reads reads.fastq
+```
