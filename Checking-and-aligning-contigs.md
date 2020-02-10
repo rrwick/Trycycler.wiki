@@ -30,6 +30,8 @@ If all goes well, it will produce two files in the output directory:
 
 Trycycler align may not complete successfully, in which case you may have to intervene and run it again. Usually this means simply excluding whichever contig is causing the problem (by deleting its FASTA file) and running `trycycler align` again with the remaining contigs. E.g. if you have eight input contigs for a cluster and one is preventing `trycycler align` from completing (for one of the reasons listed below) you can just delete it and run `trycycler align` with the remaining seven contigs.
 
+Don't let this worry you – throwing out troublesome contigs at this step is normal. One of the reasons we prepared so many redundant assemblies was so we could have enough contigs in our clusters that losing one or two is okay.
+
 There are a number of reasons Trycycler align might fail listed below:
 
 
