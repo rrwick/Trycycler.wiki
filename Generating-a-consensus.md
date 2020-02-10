@@ -21,7 +21,7 @@ trycycler consensus --cluster_dir trycycler/cluster_001 --plot_qual
 
 This `--plot_qual` option will make Trycycler save per-base quality plots to a `plots` subdirectory in the cluster. This is option and can be removed if you don't care to look at the plots.
 
-When finished, you should have a `5_consensus.fasta` file in each of your cluster directories. To combine these all into a single FASTA file, you could run this:
+When finished, you should have a `5_consensus.fasta` file in each of your cluster directories. If you have multiple clusters, you could combine their consensus sequences into a single FASTA file like this:
 ```
 cat trycycler/cluster_*/5_consensus.fasta > trycycler/consensus.fasta
 ```
