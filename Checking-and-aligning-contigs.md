@@ -30,6 +30,8 @@ If all goes well, it will produce two files in the output directory:
 
 Trycycler align may not complete successfully, in which case you may have to intervene and run it again. Usually this means simply excluding whichever contig is causing the problem (by deleting its FASTA file) and running `trycycler align` again with the remaining contigs. E.g. if you have eight input contigs for a cluster and one is preventing `trycycler align` from completing (for one of the reasons listed below) you can just delete it and run `trycycler align` with the remaining seven contigs.
 
+There are a number of reasons Trycycler align might fail listed below:
+
 
 #### Excessive length difference
 
@@ -46,3 +48,8 @@ If any of the pairwise Mash distances between contigs is too large, Trycycler al
 #### Unable to circularise
 
 Trycycler align will try to circularise each contig using the other contigs as a reference. It does this by looking for the contig's start and end sequences in the other contig and then deciding if it needs to add or remove sequence to make it circular. If Trycycler align cannot find the start/end sequences in other contigs or if it find multiple instances of those sequences, it will not be able to continue.
+
+
+#### Too much pairwise difference
+
+The pairwise global alignment identity of any pair of contigs cannot be too large. This is similar to but not quite the same thing as Mash distance. A large-scale rearrangement will not have a large effect on Mash distances (which only considers k-mer content) but will affect global alignment identity.
