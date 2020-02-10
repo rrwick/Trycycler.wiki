@@ -6,8 +6,6 @@ Subsequent steps of Trycycler will operate on one replicon at a time. The goal o
 
 Before this step, you'll need multiple separate assemblies for your isolate (see [[Generating assemblies for Trycycler]]).
 
-You'll also need the long-read set for your isolate. I'd recommend using the entire long-read set here, not one of the subsampled sets you used for assembly. If you have a truly enormous number of reads, some light QC at this step might make sense, but don't do too much QC. I.e. err on the side of too many reads not too few.
-
 
 
 ## Concept
