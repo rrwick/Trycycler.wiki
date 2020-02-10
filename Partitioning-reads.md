@@ -23,3 +23,10 @@ trycycler-runner.py partition --cluster_dirs trycycler/cluster_001 trycycler/clu
 ```
 
 After it completes, each of the cluster directories should have a `4_reads.fastq` file which contains its share of the total reads.
+
+
+## Subsampling reads
+
+If any of your clusters have a particularly large number of reads, you may want to subsample them at this point. This is entirely optional and will only serve to save time in the next step (Trycycler consensus).
+
+For example, imagine you have a cluster which contains 2.5 Mbp contigs and have 5 Gbp of reads. That equates to about 2000× coverage, a fairly excessive amount which will make Trycycler consensus take a long time to finish. You could use a long-read QC tool like [Filtlong](https://github.com/rrwick/Filtlong) to reduce this to 1 Gbp of reads (which is 400× coverage – still a lot). You can then replace the `4_reads.fastq` file in the cluster directory with your subsampled read set.
