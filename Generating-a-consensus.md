@@ -12,7 +12,7 @@ Before this step, you'll need to have run the previous ones. If your cluster dir
 
 The Trycycler consensus command must be run separately for each of your good clusters.
 
-Assuming your trycycler output directory is trycycler and your good clusters are numbers 1, 7 and 8, these are the commands you would run:
+Assuming your trycycler output directory is `trycycler` and your good clusters are numbers 1, 7 and 8, these are the commands you would run:
 ```
 trycycler consensus --cluster_dir trycycler/cluster_001 --plot_qual
 trycycler consensus --cluster_dir trycycler/cluster_001 --plot_qual
