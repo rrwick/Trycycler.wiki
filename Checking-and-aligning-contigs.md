@@ -12,9 +12,9 @@ trycycler align --reads reads.fastq --cluster_dir trycycler/cluster_01
 ```
 
 This command will:
-* check that the contig sequences look similar to each other
-  * their relatives lengths must be fairly close (e.g. one contig can't be twice as a long as another)
-  * their Mash distances must be quite small
+* check that the contig sequences look similar to each other:
+  * relatives lengths must be fairly close (e.g. one contig can't be twice as a long as another)
+  * Mash distances must be quite small
 * if the replicon is circular:
   * identify a starting sequence
   * fix any circularisation issues
