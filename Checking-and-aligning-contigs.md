@@ -1,4 +1,4 @@
-Now that you have contig clusters to work on, we need to reconcile the cluster sequences. This step is done per-cluster, so if your assemblies yielded three good contig clusters (e.g. one chromosome and two plasmids) then you will carry out this step on each of them.
+Now that you have contig clusters to work on, we need to reconcile the cluster contigs. This step is done per-cluster, so if your assemblies yielded three good contig clusters (e.g. one chromosome and two plasmids) then you will carry out this step on each of them.
 
 
 ## Requirements
@@ -12,7 +12,9 @@ trycycler align --reads reads.fastq --cluster_dir trycycler/cluster_01
 ```
 
 This command will:
-* check that the sequences look similar to each other
+* check that the contig sequences look similar to each other
+  * their relatives lengths must be fairly close (e.g. one contig can't be twice as a long as another)
+  * their Mash distances must be quite small
 * if the replicon is circular:
   * identify a starting sequence
   * fix any circularisation issues
