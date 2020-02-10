@@ -19,5 +19,5 @@ trycycler-runner.py partition --cluster_dirs trycycler/cluster_* --reads reads.f
 
 Note that the star in that command is a [glob](https://en.wikipedia.org/wiki/Glob_(programming)) which will expand to all the cluster directories. You can also be explicit and run the command like this:
 ```
-trycycler-runner.py partition --cluster_dirs trycycler/cluster_01 trycycler/cluster_07 trycycler/cluster_08 --reads reads.fastq
+trycycler-runner.py partition --cluster_dirs trycycler/cluster_001 trycycler/cluster_007 trycycler/cluster_008 --reads reads.fastq
 ```
