@@ -28,7 +28,7 @@ If all goes well, it will produce two files in the output directory:
 
 ## Manual intervention
 
-Trycycler align may not complete successfully, in which case you may have to intervene and run it again. Usually this means simply excluding whichever contig is causing the problem and running `trycycler align` again with the remaining contigs. E.g. if you have eight input contigs for a cluster and one is preventing `trycycler align` from completing (for one of the reasons listed below) you can just exclude it and run `trycycler align` with the remaining seven contigs.
+Trycycler align may not complete successfully, in which case you may have to intervene and run it again. Usually this means simply excluding whichever contig is causing the problem (by deleting its FASTA file) and running `trycycler align` again with the remaining contigs. E.g. if you have eight input contigs for a cluster and one is preventing `trycycler align` from completing (for one of the reasons listed below) you can just delete it and run `trycycler align` with the remaining seven contigs.
 
 
 #### Excessive length difference
