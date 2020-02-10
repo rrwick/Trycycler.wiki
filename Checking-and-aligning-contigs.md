@@ -12,9 +12,13 @@ You'll also need the long-read set for your isolate. I'd recommend using the ent
 
 ## Run trycycler align
 
-Assuming your reads are in `reads.fastq` and your trycycler output directory is `trycycler`, this is the command you would run to align the sequences in cluster 1:
+The Trycycler align command must be run separately for each of your good clusters.
+
+Assuming your reads are in `reads.fastq`, your trycycler output directory is `trycycler` and your good clusters are numbers 1, 7 and 8, these are the commands you would run:
 ```
 trycycler align --reads reads.fastq --cluster_dir trycycler/cluster_001
+trycycler align --reads reads.fastq --cluster_dir trycycler/cluster_007
+trycycler align --reads reads.fastq --cluster_dir trycycler/cluster_008
 ```
 
 This command will:
@@ -27,11 +31,10 @@ This command will:
   * flip/rotate the sequences to a common strand and starting sequence
 * do all pairwise global alignments
 
-If all goes well, it will produce two files in the output directory:
+If all goes well, it will produce two files in the cluster directory:
 * `02_all_seqs.fasta`: a multi-FASTA file containing each of the contigs after fixing circularisation and starting positions
 * `03_pairwise_alignments`: all pairwise global alignments between the contigs in the form of [CIGAR strings](https://samtools.github.io/hts-specs/SAMv1.pdf)
 
-Run this command separately for each of your good clusters.
 
 
 ## Manual intervention
