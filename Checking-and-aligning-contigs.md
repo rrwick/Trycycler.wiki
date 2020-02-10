@@ -25,6 +25,8 @@ If all goes well, it will produce two files in the output directory:
 * `02_all_seqs.fasta`: a multi-FASTA file containing each of the contigs after fixing circularisation and starting positions
 * `03_pairwise_alignments`: all pairwise global alignments between the contigs in the form of [CIGAR strings](https://samtools.github.io/hts-specs/SAMv1.pdf)
 
+Run this command separately for each of your good clusters.
+
 
 ## Manual intervention
 
