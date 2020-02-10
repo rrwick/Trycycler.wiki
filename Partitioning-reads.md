@@ -21,3 +21,5 @@ Note that the star in that command is a [glob](https://en.wikipedia.org/wiki/Glo
 ```
 trycycler-runner.py partition --cluster_dirs trycycler/cluster_001 trycycler/cluster_007 trycycler/cluster_008 --reads reads.fastq
 ```
+
+After it completes, each of the cluster directories should have a `4_reads.fastq` file which contains its share of the total reads.
