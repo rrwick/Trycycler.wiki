@@ -50,6 +50,6 @@ If any of the pairwise Mash distances between contigs is too large, Trycycler al
 Trycycler align will try to circularise each contig using the other contigs as a reference. It does this by looking for the contig's start and end sequences in the other contig and then deciding if it needs to add or remove sequence to make it circular. If Trycycler align cannot find the start/end sequences in other contigs or if it find multiple instances of those sequences, it will not be able to continue.
 
 
-#### Too much pairwise difference
+#### Low pairwise global alignment identity
 
 The pairwise global alignment identity of any pair of contigs cannot be too large. This is similar to but not quite the same thing as Mash distance. A large-scale rearrangement will not have a large effect on Mash distances (which only considers k-mer content) but will affect global alignment identity.
