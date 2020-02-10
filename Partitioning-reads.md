@@ -7,6 +7,10 @@ Note that if you have only one cluster (e.g. you're working on a genome that onl
 
 ## Requirements
 
+Before this step, you'll need aligned sequences for each of your good clusters (see [[Aligning contigs]]). You'll also need the same long-read set you used in the previous step.
+
+
+
 
 ## Run Trycycler partition
 
