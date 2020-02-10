@@ -3,10 +3,16 @@ Now that you have contig clusters to work on, we need to reconcile the cluster c
 
 ## Requirements
 
+Before running this step, you'll need to have completed the previous one ([[Clustering contigs]]). I.e. you should have a Trycycler output directory with subdirectories for each of your good clusters.
+
+You'll also need the long-read set for your isolate. I'd recommend using the entire long-read set here, not one of the subsampled sets you used for assembly. If you have a truly enormous number of reads, some light QC at this step might make sense, but don't do too much QC. I.e. err on the side of too many reads not too few.
+
+
 
 
 ## Run trycycler align
 
+Assuming your reads are in `reads.fastq` and your trycycler output directory is `trycycler`, this is the command you would run to align the sequences in cluster 1:
 ```
 trycycler align --reads reads.fastq --cluster_dir trycycler/cluster_001
 ```
