@@ -38,9 +38,17 @@ Trycycler cluster will create an output directory (`trycycler` in the example ab
 
 ## Choose your clusters
 
-It is now up to you to choose which of the clusters are good/real and which are bad/spurious. This can be somewhat subjective, so I don't have an exact procedure for you to follow.
+It is now up to you to choose which of the clusters are good/real and which are bad/spurious. This can be somewhat subjective, so there is not an exact procedure for you to follow.
 
 Generally speaking, a good cluster contains many contigs (ideally one from each assembly) which are all very close to each other. A poor cluster contains a small number of contigs (maybe just one). The Newick tree file may be useful in making these decisions, though interpret it with a grain of salt, as the contig sequences are not necessarily related in a clean tree-like manner.
+
+If you have prior knowledge about what your genome should look like, that information might be useful in deciding which clusters are good. E.g. if you happened to know that your genome contains a 150 kbp plasmid, then you can expect one of your good clusters to contain contigs of about that size.
+
+If and when you decide that a particular cluster is bad, you can delete its entire directory (e.g. `cluster_002`) at this point. You can also delete individual contigs from a cluster (e.g. `trycycler/cluster_002/1_contigs/A_contig_3.fasta`) that you do not want to use. You should be left with only the good clusters before proceeding to the next step (Trycycler align).
+
+
+
+## Clustering examples
 
 I'll show a few examples below so you know what kind of things to expect.
 
