@@ -5,10 +5,10 @@ This step is run once for your entire isolate (i.e. not on a per-cluster basis).
 Note that if you have only one cluster (e.g. you're working on a genome that only contains a chromosome but no plasmids) this step is not necessary (but harmless).
 
 
+
 ## Requirements
 
 Before this step, you'll need aligned sequences for each of your good clusters (see [[Aligning contigs]]). You'll also need the same long-read set you used in the previous step.
-
 
 
 
@@ -27,6 +27,7 @@ trycycler-runner.py partition --cluster_dirs trycycler/cluster_001 trycycler/clu
 ```
 
 After it completes, each of the cluster directories should have a `4_reads.fastq` file which contains its share of the total reads.
+
 
 
 ## Subsampling reads
