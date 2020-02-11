@@ -54,7 +54,7 @@ If sequence A's start or end is found in multiple places in sequence B, this wil
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/circularisation_7_missing_hits.png?token=ABV2B47R3IDTVKQSYQVB5AK6JNBN2" alt="Circularisation - missing hits" width="50%"></p>
 
-If sequence A
+If sequence A start or end is not found in sequence B, that will also cause a failure to circularise. This suggests that either sequence A contains spurious sequence or sequence B contains missing sequence. When this causes a circularisation failure, it's best to exclude sequence A.
 
 
 ## Choosing the best circularisation
