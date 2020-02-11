@@ -1,12 +1,46 @@
-Python 3.6 or later
+Trycycler runs on MacOS and Linux. It requires [Python](https://www.python.org/) 3.6 or later. To install Badread you'll need [pip](https://pypi.org/project/pip/) and [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). It also uses a few Python packages ([Edlib](https://github.com/Martinsos/edlib/tree/master/bindings/python), [NumPy](http://www.numpy.org/), [SciPy](https://www.scipy.org/) and [Matplotlib](https://matplotlib.org/)) but these should be taken care of by the installation process. For more information, see the [[Installation]] page.
 
-Python packages:
-* edlib
-* matplotlib
-* numpy
-* scipy
 
-External:
-* Mash
-* Minimap2
-* R with ape and phangorn
+## External tool dependencies
+
+Trycycler also requires a few external tools to run. Install these by following the instructions on their websites or by using a package manager such as [Homebrew](https://brew.sh/) or [APT](https://en.wikipedia.org/wiki/APT_(software)).
+
+
+### Minimap2
+
+[Minimap2](https://github.com/lh3/minimap2) is a sequence alignment tool. It excels at many things, including aligning long reads to a reference.
+
+To verify that you have minimap2 installed, try running this command:
+```
+minimap2 --help
+```
+If you see its usage instructions printed to terminal, it's installed!
+
+
+
+### Mash
+
+[Mash](https://mash.readthedocs.io/en/latest/) is a tool for quickly estimating the similarity between sequences using k-mers. 
+
+To verify that you have Mash installed, try running this command:
+```
+mash --help
+```
+If you see its usage instructions printed to terminal, it's installed!
+
+
+
+### R with phylogenetics
+
+Trycycler runs an [R](https://www.r-project.org/) script to generate a phylogenetic tree. The [ape](http://ape-package.ird.fr/) and [phangorn](https://github.com/KlausVigo/phangorn) packages are required.
+
+To verify that you have these installed, try opening up an R terminal:
+```
+R
+```
+And then try to load the ape and phangorn packages:
+```
+library(ape)
+library(phangorn)
+```
+If these load without error, then you're good to go!
