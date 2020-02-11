@@ -8,4 +8,6 @@
   * Step 2: [[Aligning contigs]]
   * Step 3: [[Partitioning reads]]
   * Step 4: [[Generating a consensus]]
+* How Trycycler works
+  * [[Circularisation]]
 * [[FAQ]]
