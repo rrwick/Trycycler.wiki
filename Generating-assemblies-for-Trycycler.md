@@ -38,7 +38,7 @@ First we figure out about how many reads equate to 50× depth:
 ```bash
 target_depth=50
 genome_size=4000000  # change as appropriate for your isolate
-mean_length=$(seqtk comp filtered.fastq | awk '{count++; bases += $2} END{print bases/count}')
+mean_length=$(seqtk comp filtered.fastq | awk '{count++; bases += $2} END{print int(bases/count)}')
 read_count=$(echo $target_depth"*"$genome_size"/"$mean_length | bc)
 ```
 
