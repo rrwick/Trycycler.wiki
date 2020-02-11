@@ -9,3 +9,4 @@ Python packages:
 External:
 * Mash
 * Minimap2
+* R with ape and phangorn
