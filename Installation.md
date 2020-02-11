@@ -11,7 +11,7 @@ pip3 install git+https://github.com/rrwick/Trycycler.git
 trycycler --help
 ```
 
-Note that this will only install Trycycler itself and the Python packages it needs (https://github.com/Martinsos/edlib/tree/master/bindings/python), [NumPy](http://www.numpy.org/), [SciPy](https://www.scipy.org/) and [Matplotlib](https://matplotlib.org/)). It will _not_ install the external tools that Trycycler requires. For those, please look at the [[Requirements]] page.
+Note that this will only install Trycycler itself and the Python packages it needs ([Edlib](https://github.com/Martinsos/edlib/tree/master/bindings/python), [NumPy](http://www.numpy.org/), [SciPy](https://www.scipy.org/) and [Matplotlib](https://matplotlib.org/)). It will _not_ install the external tools that Trycycler requires. For those, please look at the [[Requirements]] page.
 
 If one of the above commands works for you, then you're done! If not, read on...
 
