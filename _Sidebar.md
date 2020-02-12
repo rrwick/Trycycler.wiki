@@ -8,6 +8,7 @@
   * Step 2: [[Aligning contigs]]
   * Step 3: [[Partitioning reads]]
   * Step 4: [[Generating a consensus]]
+  * [[Polishing after Trycycler]]
 * How Trycycler works
   * [[Circularisation]]
 * [[FAQ]]
