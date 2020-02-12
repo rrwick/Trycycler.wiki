@@ -10,5 +10,6 @@
   * Step 4: [[Generating a consensus]]
   * [[Polishing after Trycycler]]
 * How Trycycler works
+  * [[Illustrated overview]]
   * [[Circularisation]]
 * [[FAQ]]
