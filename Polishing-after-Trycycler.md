@@ -28,18 +28,3 @@ cat trycycler/cluster_*/6_medaka.fasta > trycycler/consensus.fasta
 ### Pilon
 
 If you also have Illumina reads, then you could use [Pilon](https://github.com/broadinstitute/pilon) to polish more.
-
-The commands could look something like this:
-```
-for d in trycycler/cluster_*; do
-    # TBD
-    # TBD
-    # TBD
-    # TBD
-done
-```
-
-You can then combine the Pilon-polished sequences into a single FASTA file:
-```
-cat trycycler/cluster_*/7_pilon.fasta > trycycler/consensus.fasta
-```
