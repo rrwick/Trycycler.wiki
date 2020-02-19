@@ -77,4 +77,4 @@ wtdbg2.pl -o a10 -g "$genome_size" -t "$threads" -x ont sample_10.fastq; mv a10.
 wtdbg2.pl -o a11 -g "$genome_size" -t "$threads" -x ont sample_11.fastq; mv a11.cns.fa assembly_11.fasta; rm a11.*
 ```
 
-If all went well, you will now have 8 assemblies in FASTA format: `assembly_0.fasta` to `assembly_7.fasta`. These should all be reasonably similar (they are of the same genome) and you're now ready to run Trycycler to make a consensus assembly!
+If all went well, you will now have 12 assemblies in FASTA format: `assembly_00.fasta` to `assembly_11.fasta`. These should all be reasonably similar (they are of the same genome) and you're now ready to run Trycycler to make a consensus assembly!
