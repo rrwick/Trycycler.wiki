@@ -42,7 +42,7 @@ mean_length=$(seqtk comp filtered.fastq | awk '{count++; bases += $2} END{print 
 read_count=$(echo $target_depth"*"$genome_size"/"$mean_length | bc)
 ```
 
-Then this Bash loop will make 12 randomly-subsampled sets, each with the same number of reads:
+Then this Bash loop will make 12 randomly-subsampled and shuffled sets, each with the same number of reads:
 ```bash
 for i in {00..11}; do
     seqtk sample -s "$i" filtered.fastq "$read_count" | paste - - - - | shuf | tr '\t' '\n' > sample_"$i".fastq
