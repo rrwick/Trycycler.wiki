@@ -42,10 +42,10 @@ mean_length=$(seqtk comp filtered.fastq | awk '{count++; bases += $2} END{print 
 read_count=$(echo $target_depth"*"$genome_size"/"$mean_length | bc)
 ```
 
-Then this Bash loop will make 8 randomly-subsampled sets, each with the same number of reads:
+Then this Bash loop will make 12 randomly-subsampled sets, each with the same number of reads:
 ```bash
-for i in {0..7}; do
-    seqtk sample -s "$i" filtered.fastq "$read_count" > sample_"$i".fastq
+for i in {00..11}; do
+    seqtk sample -s "$i" filtered.fastq "$read_count" | paste - - - - | shuf | tr '\t' '\n' > sample_"$i".fastq
 done
 ```
 
@@ -56,21 +56,25 @@ Since this used a random subsampling, these sets won't be completely independent
 
 There are a number of assemblers you can use, but I like to use [Flye](https://github.com/fenderglass/Flye), [Miniasm+Minipolish](https://github.com/rrwick/Minipolish), [Raven](https://github.com/lbcb-sci/raven) and [Redbean](https://github.com/ruanjue/wtdbg2). They all do well with bacterial genomes and are reasonably fast.
 
-Since I have 8 subsampled read sets and 4 assemblers, it works to do 2 assemblies with each:
+Since I have 12 subsampled read sets and 4 assemblers, it works to do 3 assemblies with each:
 ```bash
 threads=16
 
-flye --nano-raw sample_0.fastq --genome-size "$genome_size" --threads "$threads" --plasmids --out-dir assembly_0; cp assembly_0/assembly.fasta assembly_0.fasta; rm -r assembly_0
-flye --nano-raw sample_1.fastq --genome-size "$genome_size" --threads "$threads" --plasmids --out-dir assembly_1; cp assembly_1/assembly.fasta assembly_1.fasta; rm -r assembly_1
+flye --nano-raw sample_00.fastq --genome-size "$genome_size" --threads "$threads" --plasmids --out-dir assembly_00; cp assembly_00/assembly.fasta assembly_00.fasta; rm -r assembly_00
+flye --nano-raw sample_01.fastq --genome-size "$genome_size" --threads "$threads" --plasmids --out-dir assembly_01; cp assembly_01/assembly.fasta assembly_01.fasta; rm -r assembly_01
+flye --nano-raw sample_02.fastq --genome-size "$genome_size" --threads "$threads" --plasmids --out-dir assembly_02; cp assembly_02/assembly.fasta assembly_02.fasta; rm -r assembly_02
 
-miniasm_and_minipolish.sh sample_2.fastq "$threads" > assembly_2.gfa; any2fasta assembly_2.gfa > assembly_2.fasta; rm assembly_2.gfa
-miniasm_and_minipolish.sh sample_3.fastq "$threads" > assembly_3.gfa; any2fasta assembly_3.gfa > assembly_3.fasta; rm assembly_3.gfa
+miniasm_and_minipolish.sh sample_03.fastq "$threads" > assembly_03.gfa; any2fasta assembly_03.gfa > assembly_03.fasta; rm assembly_03.gfa
+miniasm_and_minipolish.sh sample_04.fastq "$threads" > assembly_04.gfa; any2fasta assembly_04.gfa > assembly_04.fasta; rm assembly_04.gfa
+miniasm_and_minipolish.sh sample_05.fastq "$threads" > assembly_05.gfa; any2fasta assembly_05.gfa > assembly_05.fasta; rm assembly_05.gfa
 
-raven --threads "$threads" sample_4.fastq > assembly_4.fasta
-raven --threads "$threads" sample_5.fastq > assembly_5.fasta
+raven --threads "$threads" sample_06.fastq > assembly_06.fasta
+raven --threads "$threads" sample_07.fastq > assembly_07.fasta
+raven --threads "$threads" sample_08.fastq > assembly_08.fasta
 
-wtdbg2.pl -o a6 -g "$genome_size" -t "$threads" -x ont sample_6.fastq; mv a6.cns.fa assembly_6.fasta; rm a6.*
-wtdbg2.pl -o a7 -g "$genome_size" -t "$threads" -x ont sample_7.fastq; mv a7.cns.fa assembly_7.fasta; rm a7.*
+wtdbg2.pl -o a09 -g "$genome_size" -t "$threads" -x ont sample_09.fastq; mv a09.cns.fa assembly_09.fasta; rm a09.*
+wtdbg2.pl -o a10 -g "$genome_size" -t "$threads" -x ont sample_10.fastq; mv a10.cns.fa assembly_10.fasta; rm a10.*
+wtdbg2.pl -o a11 -g "$genome_size" -t "$threads" -x ont sample_11.fastq; mv a11.cns.fa assembly_11.fasta; rm a11.*
 ```
 
 If all went well, you will now have 8 assemblies in FASTA format: `assembly_0.fasta` to `assembly_7.fasta`. These should all be reasonably similar (they are of the same genome) and you're now ready to run Trycycler to make a consensus assembly!
