@@ -59,22 +59,23 @@ There are a number of assemblers you can use, but I like to use [Flye](https://g
 Since I have 12 subsampled read sets and 4 assemblers, it works to do 3 assemblies with each:
 ```bash
 threads=16
+mkdir assemblies
 
-flye --nano-raw sample_00.fastq --genome-size "$genome_size" --threads "$threads" --plasmids --out-dir assembly_00; cp assembly_00/assembly.fasta assembly_00.fasta; rm -r assembly_00
-flye --nano-raw sample_01.fastq --genome-size "$genome_size" --threads "$threads" --plasmids --out-dir assembly_01; cp assembly_01/assembly.fasta assembly_01.fasta; rm -r assembly_01
-flye --nano-raw sample_02.fastq --genome-size "$genome_size" --threads "$threads" --plasmids --out-dir assembly_02; cp assembly_02/assembly.fasta assembly_02.fasta; rm -r assembly_02
+flye --nano-raw sample_00.fastq --genome-size "$genome_size" --threads "$threads" --plasmids --out-dir assembly_00; cp assembly_00/assembly.fasta assemblies/assembly_00.fasta; rm -r assembly_00
+flye --nano-raw sample_01.fastq --genome-size "$genome_size" --threads "$threads" --plasmids --out-dir assembly_01; cp assembly_01/assembly.fasta assemblies/assembly_01.fasta; rm -r assembly_01
+flye --nano-raw sample_02.fastq --genome-size "$genome_size" --threads "$threads" --plasmids --out-dir assembly_02; cp assembly_02/assembly.fasta assemblies/assembly_02.fasta; rm -r assembly_02
 
-miniasm_and_minipolish.sh sample_03.fastq "$threads" > assembly_03.gfa; any2fasta assembly_03.gfa > assembly_03.fasta; rm assembly_03.gfa
-miniasm_and_minipolish.sh sample_04.fastq "$threads" > assembly_04.gfa; any2fasta assembly_04.gfa > assembly_04.fasta; rm assembly_04.gfa
-miniasm_and_minipolish.sh sample_05.fastq "$threads" > assembly_05.gfa; any2fasta assembly_05.gfa > assembly_05.fasta; rm assembly_05.gfa
+miniasm_and_minipolish.sh sample_03.fastq "$threads" > assembly_03.gfa; any2fasta assembly_03.gfa > assemblies/assembly_03.fasta; rm assembly_03.gfa
+miniasm_and_minipolish.sh sample_04.fastq "$threads" > assembly_04.gfa; any2fasta assembly_04.gfa > assemblies/assembly_04.fasta; rm assembly_04.gfa
+miniasm_and_minipolish.sh sample_05.fastq "$threads" > assembly_05.gfa; any2fasta assembly_05.gfa > assemblies/assembly_05.fasta; rm assembly_05.gfa
 
-raven --threads "$threads" sample_06.fastq > assembly_06.fasta
-raven --threads "$threads" sample_07.fastq > assembly_07.fasta
-raven --threads "$threads" sample_08.fastq > assembly_08.fasta
+raven --threads "$threads" sample_06.fastq > assemblies/assembly_06.fasta
+raven --threads "$threads" sample_07.fastq > assemblies/assembly_07.fasta
+raven --threads "$threads" sample_08.fastq > assemblies/assembly_08.fasta
 
-wtdbg2.pl -o a09 -g "$genome_size" -t "$threads" -x ont sample_09.fastq; mv a09.cns.fa assembly_09.fasta; rm a09.*
-wtdbg2.pl -o a10 -g "$genome_size" -t "$threads" -x ont sample_10.fastq; mv a10.cns.fa assembly_10.fasta; rm a10.*
-wtdbg2.pl -o a11 -g "$genome_size" -t "$threads" -x ont sample_11.fastq; mv a11.cns.fa assembly_11.fasta; rm a11.*
+wtdbg2.pl -o a09 -g "$genome_size" -t "$threads" -x ont sample_09.fastq; mv a09.cns.fa assemblies/assembly_09.fasta; rm a09.*
+wtdbg2.pl -o a10 -g "$genome_size" -t "$threads" -x ont sample_10.fastq; mv a10.cns.fa assemblies/assembly_10.fasta; rm a10.*
+wtdbg2.pl -o a11 -g "$genome_size" -t "$threads" -x ont sample_11.fastq; mv a11.cns.fa assemblies/assembly_11.fasta; rm a11.*
 ```
 
-If all went well, you will now have 12 assemblies in FASTA format: `assembly_00.fasta` to `assembly_11.fasta`. These should all be reasonably similar (they are of the same genome) and you're now ready to run Trycycler to make a consensus assembly!
+If all went well, you will now have 12 assemblies in FASTA format (`assembly_00.fasta` to `assembly_11.fasta`) in a directory named `assemblies`. These should all be reasonably similar (they are of the same genome) and you're now ready to run Trycycler to make a consensus assembly!
