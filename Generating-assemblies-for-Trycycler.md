@@ -25,7 +25,7 @@ As I first step, I usually  do a bit of light QC of the reads. By 'light' I mean
 
 Something like this should work:
 ```
-filtlong --min_length 1000 --keep_percent 95 reads.fastq.gz > filtered.fastq
+filtlong --min_length 1000 --keep_percent 95 all_reads.fastq.gz > reads.fastq
 ```
 This will toss out very short reads (less than 1 kbp) and very bad reads (the worst 5%).
 
@@ -38,14 +38,14 @@ First we figure out about how many reads equate to 50× depth:
 ```bash
 target_depth=50
 genome_size=4000000  # change as appropriate for your isolate
-mean_length=$(seqtk comp filtered.fastq | awk '{count++; bases += $2} END{print bases/count}')
+mean_length=$(seqtk comp reads.fastq | awk '{count++; bases += $2} END{print bases/count}')
 read_count=$(echo $target_depth"*"$genome_size"/"$mean_length | bc)
 ```
 
 Then this Bash loop will make 12 randomly-subsampled and shuffled sets, each with the same number of reads:
 ```bash
 for i in {00..11}; do
-    seqtk sample -s "$i" filtered.fastq "$read_count" | paste - - - - | shuf | tr '\t' '\n' > sample_"$i".fastq
+    seqtk sample -s "$i" reads.fastq "$read_count" | paste - - - - | shuf | tr '\t' '\n' > sample_"$i".fastq
 done
 ```
 
