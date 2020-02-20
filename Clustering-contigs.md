@@ -4,7 +4,7 @@ Subsequent steps of Trycycler will operate on one replicon at a time. The goal o
 
 ## Requirements
 
-Before this step, you'll need multiple separate assemblies for your isolate (see [[Generating assemblies for Trycycler]]).
+Before this step, you'll need multiple separate assemblies for your isolate (see [[Generating assemblies for Trycycler]]). I will assume they can be found here `assemblies/*.fasta`.
 
 
 
