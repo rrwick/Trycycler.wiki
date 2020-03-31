@@ -6,8 +6,9 @@
   * Step 0: [[Generating assemblies for Trycycler]]
   * Step 1: [[Clustering contigs]]
   * Step 2: [[Aligning contigs]]
-  * Step 3: [[Partitioning reads]]
-  * Step 4: [[Generating a consensus]]
+  * Step 2: [[Multiple sequence alignment]]
+  * Step 4: [[Partitioning reads]]
+  * Step 5: [[Generating a consensus]]
   * [[Polishing after Trycycler]]
 * How Trycycler works
   * [[Illustrated overview]]
