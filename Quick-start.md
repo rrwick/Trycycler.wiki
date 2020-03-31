@@ -16,7 +16,7 @@ In brief, the steps involved in getting a Trycycler consensus assembly are:
   * `trycycler msa --cluster_dir trycycler/cluster_007`
   * `trycycler msa --cluster_dir trycycler/cluster_008`
 * Run Trycycler partition to divide up the reads:
-  * `trycycler partition --cluster_dirs trycycler/cluster_* --reads reads.fastq`
+  * `trycycler partition --reads reads.fastq --cluster_dirs trycycler/cluster_*`
 * Run Trycycler consensus to make a consensus sequence for each contig cluster:
   * `trycycler consensus --cluster_dir trycycler/cluster_001 --plot_qual`
   * `trycycler consensus --cluster_dir trycycler/cluster_007 --plot_qual`
