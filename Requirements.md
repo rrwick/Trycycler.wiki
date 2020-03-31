@@ -20,7 +20,7 @@ If you see its usage instructions printed to terminal, it's installed!
 
 ### Mash
 
-[Mash](https://mash.readthedocs.io/en/latest/) is a tool for quickly estimating the similarity between sequences using k-mers. 
+[Mash](https://mash.readthedocs.io/en/latest/) is a tool for quickly estimating the similarity between sequences using k-mers.
 
 To verify that you have Mash installed, try running this command:
 ```
@@ -44,3 +44,15 @@ library(ape)
 library(phangorn)
 ```
 If these load without error, then you're good to go!
+
+
+
+### MUSCLE
+
+[MUSCLE](https://www.drive5.com/muscle/) is a tool for multiple sequence alignment.
+
+To verify that you have MUSCLE installed, try running this command:
+```
+muscle
+```
+If you see its usage instructions printed to terminal, it's installed!
