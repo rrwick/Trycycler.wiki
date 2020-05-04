@@ -1,4 +1,4 @@
-<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/logo.png" alt="Trycycler" width="70%"></p>
+<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/logo.png" alt="Trycycler" width="75%"></p>
 
 
 ## The problem
