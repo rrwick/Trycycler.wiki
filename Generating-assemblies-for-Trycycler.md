@@ -1,14 +1,14 @@
 There is no single prescribed way to prepare your assemblies. The goal is to have multiple assemblies (up to about 10 is nice) which are reasonably independent of each other. To achieve this independence, you can use different assemblers and/or different subsets of your reads.
 
-This page describes how I prepare my assemblies, in case you want to copy me. It's not the only way to do this, but I hope it gives you a decent starting point.
+This page describes how I prepare my assemblies, in case you want to copy me. It's not the only way to do this, but I hope it gives you a good starting point.
 
 
 
 ## Requirements
 
-I'm assuming you have a long read set for your isolate which is of decent depth. Ideally at least 50× but more is better. If you have a read set that's more like 200× depth, that's wonderful!
+I'm assuming you have long-read sequencing for your isolate which is of decent depth. Ideally at least 50× but more is better. If you have a read set that's more like 200× depth, that's wonderful!
 
-I'm also assuming that your reads routinely get longer than the longest repeat in the genome, as this will allow most assemblies to reach a state of relative completion. For many bacterial genomes, the longest repeat will be the ribosomal RNA operon which is on the order of 5 kbp, in which case a read N50 of 10 kbp is great. However, some genomes have much longer repeats and assembly will require longer reads. Too-long reads rarely cause a problem (and could always be artificially chopped up if they did) so try to get the longest reads you reasonably can.
+I'm also assuming that your reads are sufficiently long. Practically, this means longer than the longest repeat in the genome, as this will allow most assemblies to reach completion. For many bacterial genomes, the longest repeat will be the ribosomal RNA operon which is ~5 kbp, in which case a read N50 of 10 kbp is great. However, some genomes have much longer repeats and assembly will require longer reads. Overly-long reads rarely cause a problem (and can always be artificially chopped up if they do) so try to get the longest reads you reasonably can.
 
 It will also be handy to know the approximate size of your genome. If you're assembling something novel (i.e. you don't know the genome size), you could do a quick initial assembly at this point to get an estimate.
 
@@ -21,13 +21,13 @@ Finally, you'll need a few tools installed:
 
 ## Some light read QC
 
-As I first step, I usually  do a bit of light QC of the reads. By 'light' I mean that I only want to toss out reads that are truly rubbish. I would rather keep mediocre reads, as a high read depth helps with the next step.
+As I first step, I usually  do a bit of light QC of the reads. By 'light' I mean that I only want to toss out very bad reads. I would rather keep mediocre reads, as a high read depth will help with the next step.
 
 Something like this should work:
 ```
 filtlong --min_length 1000 --keep_percent 95 all_reads.fastq.gz > reads.fastq
 ```
-This will toss out very short reads (less than 1 kbp) and very bad reads (the worst 5%).
+This will discard very short reads (less than 1 kbp) and very bad reads (the worst 5%).
 
 
 ## Random subsamples
@@ -49,7 +49,7 @@ for i in {00..11}; do
 done
 ```
 
-Since this used a random subsampling, these sets won't be completely independent (reads will be shared between them). But the deeper your original set was, the more independent the subsampled sets will be. This is why I've been encouraging deep read sets.
+Since this used random subsampling, these sets won't be completely independent (reads will be shared between them). But the deeper your original set was, the more independent the subsampled sets will be (one reason I encourage deeper sequencing).
 
 
 ## Assemblies
