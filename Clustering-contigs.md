@@ -1,29 +1,26 @@
-Subsequent steps of Trycycler will operate on one replicon at a time. The goal of this step is therefore to cluster the contigs of your multiple input assemblies into per-replicon groups. It also serves to exclude any spurious or terribly misassembled contigs.
-
-
-
 ## Requirements
 
-Before this step, you'll need multiple separate assemblies for your isolate (see [[Generating assemblies for Trycycler]]). I will assume they can be found here `assemblies/*.fasta`.
+Before this step, you'll need multiple separate assemblies for your isolate (see [[Generating assemblies for Trycycler]]). I will assume they can be found here: `assemblies/*.fasta`.
 
 
 
 ## Concept
 
-The goal of this step is to cluster the contigs of your multiple input assemblies into per-replicon groups. For example, let's assume you have eight input assemblies of a bacterial isolate, and this isolate's genome has one chromosome and two plasmids. Ideally, each of the assemblies has three contigs (one for each of the replicons), but it may not be so simple. Perhaps one of the assemblies is missing a plasmid. Perhaps one of the assemblies has a spurious extra contig. Or perhaps one of the assemblies has accidentally assembled the two plasmids together into a single contig.
+The goal of this step is to cluster the contigs of your input assemblies into per-replicon groups. It also serves to exclude any spurious, incomplete or badly misassembled contigs.
+
+For example, let's assume you are assembling a genome with one chromosome and two plasmids. Ideally, each of your input assemblies has three contigs (one for each of the replicons), but it may not be so simple. Perhaps one of the assemblies is missing a plasmid. Perhaps one of the assemblies has a spurious extra contig. Or perhaps one of the assemblies has accidentally assembled the two plasmids together into a single contig. This step will help you to identify three contig clusters (one per replicon) and exclude any problematic contigs.
 
 
 
 ## Running trycycler cluster
 
-Assuming your assemblies are all `*.fasta` files in an `assemblies` directory, this is how you would run Trycycler cluster:
 ```
 trycycler cluster --assemblies assemblies/*.fasta --out_dir trycycler
 ```
 
 This command will carry out complete-linkage clustering of all contig sequences based on their [Mash distance](https://mash.readthedocs.io/en/latest/distances.html). You can adjust the clustering distance threshold with the `--distance` option. The default threshold is 0.01. Smaller thresholds (e.g. 0.005) can result in a larger number of tighter clusters. Larger thresholds (e.g. 0.02) can result in a smaller number of looser clusters.
 
-For brevity, this step also assigns letters to each of the input assemblies. This is mainly for brevity, so something like `e_coli_sample_45_flye_assembly_1_read_subset_1.fasta` can be subsequently referred to as `A` in Trycycler's output.
+This step also assigns letters to each of the input assemblies. This is mainly for brevity, so something like `e_coli_sample_45_flye_assembly_1_read_subset_1.fasta` can be subsequently referred to as `A` in Trycycler's output.
 
 
 
