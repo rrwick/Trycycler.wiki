@@ -19,7 +19,7 @@ In brief, Trycycler does the following:
 * Clusters the contig sequences, so the user can distinguish 'real' contigs (i.e. those that correspond to an entire replicon) from spurious and/or incomplete contigs.
 * Aligns the alternative contig sequences to each other and repairs circularisation issues.
 * Performs a multiple sequence alignment (MSA) of the alternative sequences.
-* Constructs a consensus sequence from the MSA by choosing between alternative options where the sequences differ.
+* Constructs a consensus from the MSA by choosing between alternative options where the sequences differ.
 
 The end result is a long-read assembly which you can trust!
 
