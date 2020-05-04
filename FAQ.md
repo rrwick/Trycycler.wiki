@@ -12,4 +12,4 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 
 ### What's with the name?
 
-Trycycler is something of a sequel to [Unicycler](https://github.com/rrwick/Unicycler), a tool I made for hybrid bacterial genome assembly. [Torsten Seemann](https://github.com/tseemann) and I were discussing the possibility of combining multiple separate assemblies into a more confident consensus, and he suggested the name 'Trycycler' for such a tool.
+Trycycler is something of a sequel to [Unicycler](https://github.com/rrwick/Unicycler), a tool I made for hybrid bacterial genome assembly. Before I started development, [Torsten Seemann](https://github.com/tseemann) and I were discussing the possibility of combining multiple separate long-read assemblies into a more confident consensus, and he suggested the name 'Trycycler' for such a tool.
