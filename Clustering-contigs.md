@@ -12,7 +12,7 @@ For example, let's assume you are assembling a genome with one chromosome and tw
 
 
 
-## Running trycycler cluster
+## Running Trycycler cluster
 
 ```
 trycycler cluster --assemblies assemblies/*.fasta --out_dir trycycler
@@ -37,7 +37,7 @@ Trycycler cluster will create an output directory (`trycycler` in the example ab
 
 It is now up to you to choose which of the clusters are good/real and which are bad/spurious. This can be somewhat subjective, so there is not an exact procedure for you to follow.
 
-Generally speaking, a good cluster contains many contigs (ideally one from each assembly) which are all very close to each other. A poor cluster contains a small number of contigs (maybe just one). The Newick tree file may be useful in making these decisions, though interpret it with a grain of salt, as the contig sequences are not necessarily related in a clean tree-like manner.
+Generally speaking, a good cluster contains many contigs (ideally one from each assembly) which are all very close to each other. A poor cluster contains a small number of contigs (maybe just one). The Newick tree file may be useful in making these decisions, though interpret it with a grain of salt, as the contig sequences are not necessarily related in a tree-like manner.
 
 If you have prior knowledge about what your genome should look like, that information might be useful in deciding which clusters are good. E.g. if you happened to know that your genome contains a 150 kbp plasmid, then you can expect one of your good clusters to contain contigs of about that size.
 
