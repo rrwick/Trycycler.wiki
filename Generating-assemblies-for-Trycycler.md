@@ -1,6 +1,6 @@
 There is no single prescribed way to prepare your assemblies. The goal is to have multiple assemblies (up to about 10 is nice) which are reasonably independent of each other. To achieve this independence, you can use different assemblers and/or different subsets of your reads.
 
-This page describes how I prepare my assemblies, in case you want to copy me. It's not a prescription, but I hope it gives a decent starting point.
+This page describes how I prepare my assemblies, in case you want to copy me. It's not the only way to do this, but I hope it gives you a decent starting point.
 
 
 
