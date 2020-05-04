@@ -7,3 +7,9 @@ While Trycycler was built to work with circular replicons, it should work fine w
 ### Will Trycycler work on large/diploid genomes?
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+
+
+
+### What's with the name?
+
+Trycycler is something of a sequel to [Unicycler](https://github.com/rrwick/Unicycler), a tool I made for hybrid bacterial genome assembly. [Torsten Seemann](https://github.com/tseemann) and I were discussing the possibility of combining multiple separate assemblies into a more confident consensus, and he suggested the name 'Trycycler' for such a tool.
