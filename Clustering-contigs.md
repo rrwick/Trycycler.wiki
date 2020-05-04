@@ -57,7 +57,7 @@ I'll show a few examples below so you know what kind of things to expect.
 <table>
     <tr>
         <td>
-            <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_1.png?token=ABV2B4ZTTDDQ34BHCWY57VK6IYDQC" alt="Clustering example 1" width="400">
+            <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_1.png" alt="Clustering example 1" width="400">
             This is a tidy clustering example. Every contig falls into one of three tight clusters. Cluster 1 contains long sequences and so probably contains the chromosome. Clusters 2 and 3 have shorter sequences and probably contain plasmids.<br><br>
             You might have noticed that there are some odd contig lengths in cluster 3: two are ~6 kbp, two ~12 kbp and one ~9 kbp. Despite these length differences, they have clustered together reasonably well (i.e. they have very similar k-mer sets according to Mash). The most likely explanation is that there were some circularisation issues with this plasmid – an unfortunately common problem with small plasmids in long-read assemblies. E.g. perhaps the real plasmid size is ~6 kbp, but some assemblies have duplicated it entirely (to ~12 kbp) and one assembly partially duplicated it (to ~9 kbp). This cluster is okay for now, but the length differences will need to be rectified at a later step (Trycycler align).
         </td>
@@ -71,7 +71,7 @@ I'll show a few examples below so you know what kind of things to expect.
 <table>
     <tr>
         <td>
-            <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_2.png?token=ABV2B44LQQRR3APNICKK6MC6IYESE" alt="Clustering example 2" width="400">
+            <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_2.png" alt="Clustering example 2" width="400">
             Clusters 1 and 3 look pretty solid in this example. However, one of the contigs in cluster 3 (G_ctg3) has a bizarre length compared to the rest of the cluster and will need to be fixed/excluded before running Trycycler align.<br><br>
             Cluster 2 looks okay, though there are two closely-related singleton clusters: 4 and 6. Since clusters 4 and 6 only have one sequence each, my best guess is that they represent fragments or misassemblies of the cluster 2 plasmid and should therefore be excluded. Clusters 5 and 7 are completely distant from everything else and should almost certainly be excluded.<br><br>
             I would therefore consider clusters 1, 2 and 3 to the be the 'real' clusters in this case. Clusters 4, 5, 6 and 7 could be deleted/ignored.
@@ -86,7 +86,7 @@ I'll show a few examples below so you know what kind of things to expect.
 <table>
     <tr>
         <td>
-            <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_3.png?token=ABV2B44WCMHNNU7JRFEBGCC6IYESK" alt="Clustering example 3" width="400">
+            <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_3.png" alt="Clustering example 3" width="400">
             Cluster 1 in this example looks like the chromosome and is straightforward and solid.<br><br>
             Cluster 2 has a couple oddities: two of its contigs (E_Utg1 and F_Utg0) didn't group with the others as nicely in the tree, and two others (G_ctg2 and H_ctg2) seem a bit shorter than the rest. You could delete the strange contigs now and reduce the cluster to the four other contigs (A_contig_2, B_contig_3, C_utg000003c and D_utg000003c). Or you could just proceed and see if they cause problems later when running Trycycler align (and delete them then if they do).<br><br>
             Cluster 3 looks good. Its closeness to cluster 2 on the tree probably indicates that the cluster 2 plasmid and cluster 3 plasmid share some sequence in common.<br><br>
@@ -103,7 +103,7 @@ I'll show a few examples below so you know what kind of things to expect.
 <table>
     <tr>
         <td>
-            <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_4.png?token=ABV2B46ZPWJYUE7BJ6PDTHK6IYESO" alt="Clustering example 4" width="400">
+            <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_4.png" alt="Clustering example 4" width="400">
             Cluster 1 in this example looks good. Cluster 2 is close to cluster 1 but contains a shorter contig (probably an incomplete assembly of the chromosome) and can be thrown out.<br><br>
             A similar situation has happened with clusters 3 and 7: cluster 3 looks good and cluster 7 is an outgroup with a single shorter contig. I would toss out cluster 7.<br><br>
             Cluster 4 looks good except that the small plasmid length problem has shown up again: two of the contigs are double the length of the other two. These probably contain duplicated plasmid sequences and will need to be manually fixed up before running Trycycler align.<br><br>
@@ -119,7 +119,7 @@ I'll show a few examples below so you know what kind of things to expect.
 <table>
     <tr>
         <td>
-            <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_5.png?token=ABV2B4YHBCGHHEEW7OVOVQC6IYETY" alt="Clustering example 5" width="400">
+            <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_5.png" alt="Clustering example 5" width="400">
             At first glance this example seems to be a total mess! So many isolated clusters. However, a closer look reveals that most of these come from assemblies G and H. So it's not actually that bad – just two of our eight input assemblies generated a lot of spurious contigs that we can ignore.<br><br>
             Clusters 1, 2 and 3 all look nice to me and can be kept as is.<br><br>
             Cluster 5 also looks good – it's just that clusters 34 and 35 (probably incomplete assemblies of the cluster 5 plasmid) make it look odd in the tree. Also, one of the cluster 5 contigs (F_Utg3) is about three times longer than the rest, so this small plasmid may have been tripled in that contig.
@@ -134,7 +134,7 @@ I'll show a few examples below so you know what kind of things to expect.
 <table>
     <tr>
         <td>
-            <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_6.png?token=ABV2B43MPJMQ7OCQ6V7EQHC6IYETM" alt="Clustering example 6" width="400">
+            <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_6.png" alt="Clustering example 6" width="400">
             Most of the clusters here look clean: 1, 2, 3, 4, 5 and 6 all look pretty good. Cluster 8 looks spurious and I would thrown it out. Clusters 7, 9 and 10 look like not-quite-right assemblies of the cluster 6 
  plasmid, and I'd throw them out as well.<br><br>
             Cluster 11 is a tricky one. It could be a very small plasmid which only showed up in two of the eight input assemblies, in which case it would be legit. Or it could be that assemblies A and B both created the same spurious nonsense. A closer look at those sequences would probably be warranted to decide which is the case.
@@ -149,7 +149,7 @@ I'll show a few examples below so you know what kind of things to expect.
 <table>
     <tr>
         <td>
-            <img align="right" src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/clustering_example_7.png?token=ABV2B4ZK2BPL357V2ZEPEIK6IYEUE" alt="Clustering example 7" width="400">
+            <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_7.png" alt="Clustering example 7" width="400">
             This is a particularly messy example! The chromosome looks to be in cluster 1, though it's odd that only four of the eight assemblies managed to get in that cluster – the rest being in clusters 2 and 3. Clusters 5, 6 and 22 don't look too bad either.<br><br>
             Cluster 7 is very weird. It has tons of representatives, often multiple ones from the same assembly (especially D). It's not clear what's going on here, but I don't like it.<br><br>
             A case like this raises a lot of questions, so I would probably back up and see if I can't get cleaner assemblies, perhaps by tweaking the assembler parameters or by QCing the input reads. Hopefully some strategy would lead to cleaner looking clusters that would give me more confidence to continue.
