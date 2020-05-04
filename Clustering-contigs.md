@@ -29,7 +29,7 @@ This step also assigns letters to each of the input assemblies. This is mainly f
 Trycycler cluster will create an output directory (`trycycler` in the example above) which contains the following:
 * `contigs.phylip`: a matrix of the Mash distances between all contigs in [PHYLIP format].(https://www.mothur.org/wiki/Phylip-formatted_distance_matrix)
 * `contigs.newick`: a [FastME](https://academic.oup.com/mbe/article/32/10/2798/1212138) of the contigs built from the distance matrix.
-* One directory for each of the clusters. These directories each contain a subdirectory names `1_contigs` which contains the FASTA file(s) for the contig(s) in the cluster.
+* One directory for each of the clusters. These directories will each contain a subdirectory named `1_contigs` which contains the FASTA file(s) for the contig(s) in the cluster.
 
 
 
