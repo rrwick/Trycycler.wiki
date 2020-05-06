@@ -2,7 +2,7 @@
 
 Before running this step, you'll need to have completed the previous one ([[clustering contigs|Clustering contigs]]). I.e. you should have a Trycycler output directory (which I'll assume is called `trycycler`) with subdirectories for each of your good clusters.
 
-You'll also need the long-read set you used in the previous step, which I'll assume are in `reads.fastq.gz`.
+You'll also need the long-read set you used in the previous step, which I'll assume is in `reads.fastq.gz`.
 
 
 ## Concept
