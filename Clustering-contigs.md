@@ -88,7 +88,7 @@ I'll show a few examples below so you know what kind of things to expect.
             Cluster 2 has a couple oddities: two of its contigs (E_Utg1 and F_Utg0) didn't group with the others as nicely in the tree, and two others (G_ctg2 and H_ctg2) seem a bit shorter than the rest. You could delete the strange contigs now and reduce the cluster to the four other contigs (A_contig_2, B_contig_3, C_utg000003c and D_utg000003c). Or you could just proceed and see if they cause problems later when running Trycycler align (and delete them then if they do).<br><br>
             Cluster 3 looks good. Its closeness to cluster 2 on the tree probably indicates that the cluster 2 plasmid and cluster 3 plasmid share some sequence in common.<br><br>
             Cluster 4 only has two contigs, but it looks like there are two other contigs (A_contig_6 and B_contig_6) which are close but didn't quite make it into the same cluster. It might be worth trying a slightly larger <code>--distance</code> value so those combine into a single cluster of four contigs.<br><br>
-            Clusters 5 and 6 look good, though it's a shame that they don't have more contigs. This isn't too surprising – small plasmids are sometimes tough for long-read assemblers. Finally, cluster 7 looks to be spurious junk and can be thrown out.
+            Clusters 5 and 6 look good, though it's a shame that they don't have more contigs. This isn't too surprising – small plasmids are sometimes tough for long-read assemblers.
         </td>
     </tr>
 </table>
