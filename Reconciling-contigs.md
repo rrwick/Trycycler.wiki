@@ -37,6 +37,12 @@ trycycler reconcile --reads reads.fastq.gz --cluster_dir trycycler/cluster_008
 
 
 
+## Settings
+
+
+
+
+
 ## Output
 
 When finished, Trycycler reconcile will make `2_all_seqs.fasta` in the cluster directory, a multi-FASTA file containing each of the contigs ready for the next step (multiple sequence alignment).
