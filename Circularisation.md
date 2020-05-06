@@ -1,4 +1,4 @@
-Most bacterial replicons are circular, which is relevant for Trycycler in two ways: getting a clean circularisation (no gap or overlap) and getting a consistent starting point. This is done as part of the [[Trycycler align|Aligning contigs]] command.
+Most bacterial replicons are circular, which is relevant for Trycycler in two ways: getting a clean circularisation (no gap or overlap) and getting a consistent starting point. This is done as part of the [[Trycycler reconcile|Reconciling contigs]] command.
 
 
 ## Clean circularisation
@@ -33,14 +33,14 @@ If sequence A's end and start overlap in sequence B, that implies that sequence 
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/circularisation_4_too_much_gap.png?token=ABV2B44OEFSPSRCHMYUFLJK6JNBNQ" alt="Circularisation - too much gap" width="50%"></p>
 
-If there is too much gap between sequence A's end and start in sequence B, that implies that sequence A is missing a lot of sequence. Trycycler will fail to circularise A in this case. It probably makes sense to exclude sequence A and try running Trycycler align again.
+If there is too much gap between sequence A's end and start in sequence B, that implies that sequence A is missing a lot of sequence. Trycycler will fail to circularise A in this case. It probably makes sense to exclude sequence A and try running Trycycler reconcile again.
 
 
 ### Failed circularisation – too much overlap
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/rrwick/Trycycler/images/circularisation_5_too_much_overlap.png?token=ABV2B47YB3HEG7XDNFAHK7S6JNBNS" alt="Circularisation - too much overlap" width="50%"></p>
 
-Conversely, sequence A's start might come well before sequence A's end in sequence B. This implies that sequence A has quite a lot of overlap. Trycycler may be able to resolve this by trimming the start/end of sequence A, but it might not. If this happens, you can try to manually trim sequence A and then try running Trycycler align again. Or else you can simply exclude sequence A.
+Conversely, sequence A's start might come well before sequence A's end in sequence B. This implies that sequence A has quite a lot of overlap. Trycycler may be able to resolve this by trimming the start/end of sequence A, but it might not. If this happens, you can try to manually trim sequence A and then try running Trycycler reconcile again. Or else you can simply exclude sequence A.
 
 
 ### Failed circularisation – multiple hits
@@ -61,7 +61,7 @@ If sequence A start or end is not found in sequence B, that will also cause a fa
 
 Trycycler will conduct all pairwise circularisation. For example, if you have 4 input assemblies (A, B, C and D), Trycycler will attempt to circularise sequence A using sequences B, C and D. It will attempt to circularise sequence B using sequences A, C and D. And so on.
 
-This means there can be multiple ways to circularise a sequence. For example, sequence A might be circularised in three ways: 20 bp added from B, 21 bp added from C and 19 bp added from D. To choose which is the best option, Trycycler aligns the reads to the circularisation junction (this is why reads must be given as a command line parameter to Trycycler align). Whichever circularisation option results in the highest total alignment score is chosen as the final one.
+This means there can be multiple ways to circularise a sequence. For example, sequence A might be circularised in three ways: 20 bp added from B, 21 bp added from C and 19 bp added from D. To choose which is the best option, Trycycler aligns the reads to the circularisation junction (this is why reads must be given as a command line parameter to Trycycler reconcile). Whichever circularisation option results in the highest total alignment score is chosen as the final one.
 
 
 
