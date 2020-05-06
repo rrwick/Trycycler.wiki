@@ -8,7 +8,7 @@ Before this step, you'll need multiple separate assemblies for your isolate (see
 
 The goal of this step is to cluster the contigs of your input assemblies into per-replicon groups. It also serves to exclude any spurious, incomplete or badly misassembled contigs.
 
-For example, let's assume you are assembling a genome with one chromosome and two plasmids. Ideally, each of your input assemblies has three contigs (one for each of the replicons), but it may not be so simple. Perhaps one of the assemblies is missing a plasmid. Perhaps one of the assemblies has a spurious extra contig. Or perhaps one of the assemblies has accidentally assembled the two plasmids together into a single contig. This step will help you to identify three contig clusters (one per replicon) and exclude any problematic contigs.
+For example, let's assume you're assembling a genome with one chromosome and two plasmids. Ideally, each of your input assemblies would have three contigs (one for each of the replicons), but that may not be the case. Perhaps one of the assemblies is missing a plasmid. Perhaps one of the assemblies has a spurious extra contig. Or perhaps one of the assemblies has accidentally assembled the two plasmids together into a single contig. This step will help you to identify three contig clusters (one per replicon) and exclude any problematic contigs.
 
 
 
@@ -20,28 +20,28 @@ trycycler cluster --assemblies assemblies/*.fasta --reads reads.fastq.gz --out_d
 
 This command will carry out complete-linkage clustering of all contig sequences based on their [Mash distance](https://mash.readthedocs.io/en/latest/distances.html). You can adjust the clustering distance threshold with the `--distance` option. The default threshold is 0.01. Smaller thresholds (e.g. 0.005) can result in a larger number of tighter clusters. Larger thresholds (e.g. 0.02) can result in a smaller number of looser clusters.
 
-This step also assigns letters to each of the input assemblies. This is mainly for brevity, so something like `e_coli_sample_45_flye_assembly_1_read_subset_1.fasta` can be subsequently referred to as `A` in Trycycler's output.
+This step also assigns letters to each of the input assemblies. This is mainly for brevity, so a long filename like `e_coli_sample_45_flye_assembly_1_read_subset_1.fasta` can be subsequently referred to as `A` in Trycycler's output.
 
 
 
 ## Output
 
 Trycycler cluster will create an output directory (`trycycler` in the example above) which contains the following:
-* `contigs.phylip`: a matrix of the Mash distances between all contigs in [PHYLIP format].(https://www.mothur.org/wiki/Phylip-formatted_distance_matrix)
-* `contigs.newick`: a [FastME](https://academic.oup.com/mbe/article/32/10/2798/1212138) of the contigs built from the distance matrix.
-* One directory for each of the clusters. These directories will each contain a subdirectory named `1_contigs` which contains the FASTA file(s) for the contig(s) in the cluster.
+* `contigs.phylip`: a matrix of the Mash distances between all contigs in [PHYLIP format](https://www.mothur.org/wiki/Phylip-formatted_distance_matrix).
+* `contigs.newick`: a [FastME](https://academic.oup.com/mbe/article/32/10/2798/1212138) tree of the contigs built from the distance matrix. This can be visualised in a phylogenetic tree viewer such as [FigTree](http://tree.bio.ed.ac.uk/software/figtree/), [Dendroscope](http://dendroscope.org/) or [Archaeopteryx](https://sites.google.com/site/cmzmasek/home/software/archaeopteryx).
+* One directory for each of the clusters: `cluster_001`, `cluster_002`, etc. These directories will each contain a subdirectory named `1_contigs` which contains the FASTA files for the contigs in the cluster.
 
 
 
 ## Choose your clusters
 
-It is now up to you to choose which of the clusters are good/real and which are bad/spurious. This can be somewhat subjective, so there is not an exact procedure for you to follow.
+It is now up to you to choose which of the clusters are good and which are bad. This can be somewhat subjective, so there is not an exact procedure for you to follow.
 
-Generally speaking, a good cluster contains many contigs (ideally one from each assembly) which are all very close to each other. A poor cluster contains a small number of contigs (maybe just one). The Newick tree file may be useful in making these decisions, though interpret it with a grain of salt, as the contig sequences are not necessarily related in a tree-like manner.
+Generally speaking, a good cluster contains many contigs (ideally one from each assembly) which are all very close to each other. A poor cluster contains a small number of contigs (maybe just one). The tree may be useful in making these decisions, though interpret it with a grain of salt, as the contig sequences are not necessarily related in a tree-like manner.
 
 If you have prior knowledge about what your genome should look like, that information might be useful in deciding which clusters are good. E.g. if you happened to know that your genome contains a 150 kbp plasmid, then you can expect one of your good clusters to contain contigs of about that size.
 
-If and when you decide that a particular cluster is bad, you can delete its entire directory (e.g. `cluster_002`) at this point. You can also delete individual contigs from a cluster (e.g. `trycycler/cluster_002/1_contigs/A_contig_3.fasta`) that you do not want to use. You should be left with only the good clusters before proceeding to the next step (Trycycler align).
+If and when you decide that a particular cluster is bad, you should delete its entire directory (e.g. `cluster_002`) at this point. You can also delete individual contigs from a cluster (e.g. `trycycler/cluster_002/1_contigs/A_contig_3.fasta`) that you do not want to use. You should be left with only the good clusters before proceeding to the next step (Trycycler align).
 
 
 
