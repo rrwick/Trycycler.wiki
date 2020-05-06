@@ -12,7 +12,7 @@ Assuming your long reads are from an Oxford Nanopore sequencer, you can run [Med
 The commands could look something like this:
 ```
 for cluster in trycycler/cluster_*; do
-    medaka_consensus -i "$cluster"/4_reads.fastq -d "$cluster"/7_final_consensus.fasta -o "$cluster"/medaka -m r941_min_high_g344
+    medaka_consensus -i "$cluster"/4_reads.fastq -d "$cluster"/7_final_consensus.fasta -o "$cluster"/medaka -m r941_min_high_g360
     mv "$cluster"/medaka/consensus.fasta "$cluster"/8_medaka.fasta
     rm -r "$cluster"/medaka "$cluster"/*.fai "$cluster"/*.mmi
 done
