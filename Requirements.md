@@ -32,7 +32,7 @@ If you see its usage instructions printed to terminal, it's installed!
 
 ### R with phylogenetics packages
 
-Trycycler runs an [R](https://www.r-project.org/) script to generate a phylogenetic tree. The [ape](http://ape-package.ird.fr/) and [phangorn](https://github.com/KlausVigo/phangorn) packages are required.
+Trycycler cluster runs an [R](https://www.r-project.org/) script to generate a phylogenetic tree. The [ape](http://ape-package.ird.fr/) and [phangorn](https://github.com/KlausVigo/phangorn) packages are required.
 
 To verify that you have these installed, try opening up an R terminal:
 ```
