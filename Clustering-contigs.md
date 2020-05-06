@@ -18,9 +18,19 @@ For example, let's assume you're assembling a genome with one chromosome and two
 trycycler cluster --assemblies assemblies/*.fasta --reads reads.fastq.gz --out_dir trycycler
 ```
 
-This command will carry out complete-linkage clustering of all contig sequences based on their [Mash distance](https://mash.readthedocs.io/en/latest/distances.html). You can adjust the clustering distance threshold with the `--distance` option. The default threshold is 0.01. Smaller thresholds (e.g. 0.005) can result in a larger number of tighter clusters. Larger thresholds (e.g. 0.02) can result in a smaller number of looser clusters.
+This command will carry out complete-linkage clustering of all contig sequences based on their [Mash distance](https://mash.readthedocs.io/en/latest/distances.html).
 
 This step also assigns letters to each of the input assemblies. This is mainly for brevity, so a long filename like `e_coli_sample_45_flye_assembly_1_read_subset_1.fasta` can be subsequently referred to as `A` in Trycycler's output.
+
+
+
+## Settings
+
+In addition to the required arguments (input assemblies, long reads and an output directory), there are a few parameters you can tweak:
+* `--min_contig_len`: contigs shorter than this are thrown out on the assumption that they are either incomplete or spurious. The default value is 1000, as plasmids smaller than that are very rare. If you are assembling a genome with exceptionally small plasmids ([e.g. _Variovorax_](https://academic.oup.com/femsec/article/92/4/fiw043/2197854)), you should reduce this value as appropriate.
+* `--min_contig_depth`: this controls how Trycycler filters out contigs with a low read depth. It is a multiple of the mean read depth for the assembly. For example, if an assembly has a mean depth of 90× and this setting is 0.1 (the default), then any contig with <9× depth will be removed.
+* `--distance`: this is the Mash distance threshold used when defining clusters, and the default threshold is 0.01. Smaller thresholds (e.g. 0.005) can result in a larger number of tighter clusters. Larger thresholds (e.g. 0.02) can result in a smaller number of looser clusters.
+* `--threads`: this is how many threads Trycycler will use for read alignment. It will only affect the speed performance, so you'll probably want to use as many threads as you have available.
 
 
 
