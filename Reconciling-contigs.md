@@ -22,7 +22,7 @@ Trycycler reconcile will:
 
 If all goes well, this step will run and complete on its own. However, it may not and you'll need to manually intervene, for example deleting a contig sequence that is causing problems.
 
-At the end of this step, your sequences will have a matching strand and starting position, and they will be cleanly circularised. This will make them ready for the next step in the process (multiple sequence alignment).
+At the end of this step, your sequences will have a matching strand and starting position, and they will be cleanly circularised. This will make them ready for the next step in the process ([[multiple sequence alignment|Multiple sequence alignment]]).
 
 
 
