@@ -111,30 +111,15 @@ I'll show a few examples below so you know what kind of things to expect.
 
 
 
-#### Example 5
-
-<table>
-    <tr>
-        <td>
-            <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_5.png" alt="Clustering example 5" width="400">
-            At first glance this example seems to be a total mess! So many isolated clusters. However, a closer look reveals that most of these come from assemblies G and H. So it's not actually that bad – just two of our eight input assemblies generated a lot of spurious contigs that we can ignore.<br><br>
-            Clusters 1, 2 and 3 all look nice to me and can be kept as is.<br><br>
-            Cluster 5 also looks good – it's just that clusters 34 and 35 (probably incomplete assemblies of the cluster 5 plasmid) make it look odd in the tree. Also, one of the cluster 5 contigs (F_Utg3) is about three times longer than the rest, so this small plasmid may have been tripled in that contig.
-        </td>
-    </tr>
-</table>
-
-
-
 #### Example 6
 
 <table>
     <tr>
         <td>
             <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_6.png" alt="Clustering example 6" width="400">
-            Most of the clusters here look clean: 1, 2, 3, 4, 5 and 6 all look pretty good. Cluster 8 looks spurious and I would thrown it out. Clusters 7, 9 and 10 look like not-quite-right assemblies of the cluster 6 
- plasmid, and I'd throw them out as well.<br><br>
-            Cluster 11 is a tricky one. It could be a very small plasmid which only showed up in two of the eight input assemblies, in which case it would be legit. Or it could be that assemblies A and B both created the same spurious nonsense. A closer look at those sequences would probably be warranted to decide which is the case.
+            Most of the clusters here look clean: 1, 2, 3, 4, 5 and 6 all look pretty good. Cluster 7 looks spurious and I would thrown it out. Cluster 8 looks like a not-quite-right assembly of the cluster 6 
+ plasmid, and I'd throw it out as well.<br><br>
+            Cluster 9 is a tricky one. It could be a very small plasmid which only showed up in two of the eight input assemblies, in which case it would be legit. Or it could be that assemblies A and B both created the same spurious nonsense. A closer look at those sequences would probably be warranted to decide which is the case.
         </td>
     </tr>
 </table>
