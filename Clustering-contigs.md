@@ -111,12 +111,12 @@ I'll show a few examples below so you know what kind of things to expect.
 
 
 
-#### Example 6
+#### Example 5
 
 <table>
     <tr>
         <td>
-            <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_6.png" alt="Clustering example 6" width="400">
+            <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_5.png" alt="Clustering example 6" width="400">
             Most of the clusters here look clean: 1, 2, 3, 4, 5 and 6 all look pretty good. Cluster 7 looks spurious and I would thrown it out. Cluster 8 looks like a not-quite-right assembly of the cluster 6 
  plasmid, and I'd throw it out as well.<br><br>
             Cluster 9 is a tricky one. It could be a very small plasmid which only showed up in two of the eight input assemblies, in which case it would be legit. Or it could be that assemblies A and B both created the same spurious nonsense. A closer look at those sequences would probably be warranted to decide which is the case.
@@ -126,12 +126,12 @@ I'll show a few examples below so you know what kind of things to expect.
 
 
 
-#### Example 7
+#### Example 6
 
 <table>
     <tr>
         <td>
-            <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_7.png" alt="Clustering example 7" width="400">
+            <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_6.png" alt="Clustering example 7" width="400">
             This is a particularly messy example! The chromosome looks to be in cluster 1, though it's odd that only four of the eight assemblies managed to get in that cluster – the rest being in clusters 2 and 3. Clusters 5, 6 and 22 don't look too bad either.<br><br>
             Cluster 7 is very weird. It has tons of representatives, often multiple ones from the same assembly (especially D). It's not clear what's going on here, but I don't like it.<br><br>
             A case like this raises a lot of questions, so I would probably back up and see if I can't get cleaner assemblies, perhaps by tweaking the assembler parameters or by QCing the input reads. Hopefully some strategy would lead to cleaner looking clusters that would give me more confidence to continue.
