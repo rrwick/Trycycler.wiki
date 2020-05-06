@@ -20,7 +20,7 @@ If you see its usage instructions printed to terminal, it's installed!
 
 ### Mash
 
-[Mash](https://mash.readthedocs.io/en/latest/) is a tool for quickly estimating the similarity between sequences using k-mers.
+[Mash](https://mash.readthedocs.io/en/latest/) is a tool for quickly estimating the similarity between sequences using _k_-mers.
 
 To verify that you have Mash installed, try running this command:
 ```
