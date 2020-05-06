@@ -1,6 +1,7 @@
 In brief, the steps involved in getting a Trycycler consensus assembly are:
-* Create multiple independent assemblies of the same isolate from a long-read set:
-  * Save these as `assembles/*.fasta`.
+* Prepare the input files
+  * Create multiple independent assemblies of the same isolate from a long-read set. Save these as `assembles/*.fasta`.
+  * Save the long reads used to generate those assemblies as `reads.fastq.gz`.
 * Run Trycycler cluster to group similar contigs together:
   * `trycycler cluster --assemblies assemblies/*.fasta --reads reads.fastq.gz --out_dir trycycler`
 * Manually inspect the clusters and decide which are valid:
