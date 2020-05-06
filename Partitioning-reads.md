@@ -8,15 +8,15 @@ Note that if you have only one cluster (e.g. you're working on a genome that onl
 
 ## Requirements
 
-Before this step, you'll need aligned sequences for each of your good clusters (see [[Aligning contigs]]). You'll also need the same long-read set you used in the previous step.
+Before this step, you'll need aligned sequences for each of your good clusters (see [[Reconciling contigs]]). You'll also need the same long-read set you used in the previous step.
 
 
 
 ## Run Trycycler partition
 
-This step takes your cluster directories as input, each of which must have the `02_all_seqs.fasta` file made by the previous step (Trycycler align).
+This step takes your cluster directories as input, each of which must have the `02_all_seqs.fasta` file made by the previous step (Trycycler reconcile).
 
-Assuming you have deleted all of the bad cluster directories (i.e. the only cluster directories left are the good ones on which you've run Trycycler align), this command would do the trick:
+Assuming you have deleted all of the bad cluster directories (i.e. the only cluster directories left are the good ones on which you've run Trycycler reconcile), this command would do the trick:
 ```
 trycycler-runner.py partition --cluster_dirs trycycler/cluster_* --reads reads.fastq
 ```
