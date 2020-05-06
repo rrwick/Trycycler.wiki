@@ -56,7 +56,7 @@ I'll show a few examples below so you know what kind of things to expect.
         <td>
             <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_1.png" alt="Clustering example 1" width="400">
             This is a tidy clustering example. Every contig falls into one of three tight clusters. Cluster 1 contains long sequences and so probably contains the chromosome. Clusters 2 and 3 have shorter sequences and probably contain plasmids.<br><br>
-            You might have noticed that there are some odd contig lengths in cluster 3: two are ~6 kbp, two ~12 kbp and one ~9 kbp. Despite these length differences, they have clustered together reasonably well (i.e. they have very similar k-mers according to Mash). The most likely explanation is that there were some circularisation issues with this plasmid – an unfortunately common problem with small plasmids in long-read assemblies. E.g. perhaps the real plasmid size is ~6 kbp, but some assemblies have duplicated it entirely (to ~12 kbp) and one assembly partially duplicated it (to ~9 kbp). This cluster is okay for now, but the length differences will need to be rectified at the next step (Trycycler align).
+            You might have noticed that there are some odd contig lengths in cluster 3: two are ~6 kbp, two ~12 kbp and one ~9 kbp. Despite these length differences, they have clustered together reasonably well (i.e. they have very similar k-mers according to Mash). The most likely explanation is that there were some circularisation issues with this plasmid – an unfortunately common problem with small plasmids in long-read assemblies. E.g. perhaps the real plasmid size is ~6 kbp, but some assemblies have duplicated it entirely (to ~12 kbp) and one assembly partially duplicated it (to ~9 kbp). This cluster is okay for now, but the length differences will need to be rectified in the next step (Trycycler align).
         </td>
     </tr>
 </table>
@@ -70,8 +70,8 @@ I'll show a few examples below so you know what kind of things to expect.
         <td>
             <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_2.png" alt="Clustering example 2" width="400">
             Clusters 1 and 3 look pretty solid in this example. However, one of the contigs in cluster 3 (G_ctg3) has a bizarre length compared to the rest of the cluster and will need to be fixed/excluded before running Trycycler align.<br><br>
-            Cluster 2 looks okay, though there are two closely-related singleton clusters: 4 and 6. Since clusters 4 and 6 only have one sequence each, my best guess is that they represent fragments or misassemblies of the cluster 2 plasmid and should therefore be excluded. Clusters 5 and 7 are completely distant from everything else and should almost certainly be excluded.<br><br>
-            I would therefore consider clusters 1, 2 and 3 to the be the 'real' clusters in this case. Clusters 4, 5, 6 and 7 could be deleted/ignored.
+            Cluster 2 looks okay, though there are two closely-related singleton clusters: 4 and 6. Since clusters 4 and 6 only have one sequence each, my best guess is that they represent fragments or misassemblies of the cluster 2 plasmid and should therefore be excluded. Cluster 5 is completely distant from everything else and should almost certainly be excluded.<br><br>
+            I would therefore consider clusters 1, 2 and 3 to the be the 'real' clusters in this case. Clusters 4, 5 and 6 could be deleted/ignored.
         </td>
     </tr>
 </table>
