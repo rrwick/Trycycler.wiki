@@ -2,41 +2,47 @@
 
 ## Requirements
 
-Before running this step, you'll need to have completed the previous one ([[Clustering contigs]]). I.e. you should have a Trycycler output directory with subdirectories for each of your good clusters.
+Before running this step, you'll need to have completed the previous one ([[Clustering contigs]]). I.e. you should have a Trycycler output directory (which I'll assume is called `trycycler`) with subdirectories for each of your good clusters.
 
-You'll also need the long-read set for your isolate. I'd recommend using the entire long-read set here, not one of the subsampled sets you used for assembly. If you have a truly enormous number of reads, some light QC at this step might make sense, but don't do too much QC. I.e. err on the side of too many reads not too few.
+You'll also need the long-read set you used in the previous step, which I'll assume are in `reads.fastq.gz`.
 
 
 ## Concept
 
 Now that you have contig clusters to work on, we need to reconcile the cluster contigs. This step is done per-cluster, so if your assemblies yielded three good contig clusters (e.g. one chromosome and two plasmids) then you will carry out this step on each of them.
 
+Trycycler align will:
+* check that the contig sequences look similar to each other:
+  * relatives lengths must be fairly close (e.g. one contig can't be twice as a long as another)
+  * Mash distances must be quite small
+* ensure that all contig sequences are on the same strand
+* if the replicon is circular:
+  * identify a starting sequence
+  * fix any circularisation issues
+  * rotate the sequences to a common starting sequence
+* do all pairwise global alignments
+
+If all goes well, this step will run and complete on its own. However, it may not and you'll need to manually intervene, for example deleting a contig sequence that is causing problems.
+
+At the end of this step, your sequences will have a matching strand and starting position, and they will be cleanly circularised. This will make them ready for the next step in the process (multiple sequence alignment).
+
 
 
 ## Run trycycler align
 
-The Trycycler align command must be run separately for each of your good clusters.
-
-Assuming your reads are in `reads.fastq`, your trycycler output directory is `trycycler` and your good clusters are numbers 1, 7 and 8, these are the commands you would run:
+The Trycycler align command must be run separately for each of your good clusters. Assuming your good clusters are numbers 1, 7 and 8, these are the commands you would run:
 ```
-trycycler align --reads reads.fastq --cluster_dir trycycler/cluster_001
-trycycler align --reads reads.fastq --cluster_dir trycycler/cluster_007
-trycycler align --reads reads.fastq --cluster_dir trycycler/cluster_008
+trycycler align --reads reads.fastq.gz --cluster_dir trycycler/cluster_001
+trycycler align --reads reads.fastq.gz --cluster_dir trycycler/cluster_007
+trycycler align --reads reads.fastq.gz --cluster_dir trycycler/cluster_008
 ```
 
-This command will:
-* check that the contig sequences look similar to each other:
-  * relatives lengths must be fairly close (e.g. one contig can't be twice as a long as another)
-  * Mash distances must be quite small
-* if the replicon is circular:
-  * identify a starting sequence
-  * fix any circularisation issues
-  * flip/rotate the sequences to a common strand and starting sequence
-* do all pairwise global alignments
 
-If all goes well, it will produce two files in the cluster directory:
-* `02_all_seqs.fasta`: a multi-FASTA file containing each of the contigs after fixing circularisation and starting positions
-* `03_pairwise_alignments`: all pairwise global alignments between the contigs in the form of [CIGAR strings](https://samtools.github.io/hts-specs/SAMv1.pdf)
+
+
+## Output
+
+When finished, Trycycler align will make `2_all_seqs.fasta` in the cluster directory, a multi-FASTA file containing each of the contigs ready for the next step (multiple sequence alignment).
 
 
 
