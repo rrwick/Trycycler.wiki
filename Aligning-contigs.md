@@ -1,4 +1,3 @@
-Now that you have contig clusters to work on, we need to reconcile the cluster contigs. This step is done per-cluster, so if your assemblies yielded three good contig clusters (e.g. one chromosome and two plasmids) then you will carry out this step on each of them.
 
 
 ## Requirements
@@ -7,6 +6,10 @@ Before running this step, you'll need to have completed the previous one ([[Clus
 
 You'll also need the long-read set for your isolate. I'd recommend using the entire long-read set here, not one of the subsampled sets you used for assembly. If you have a truly enormous number of reads, some light QC at this step might make sense, but don't do too much QC. I.e. err on the side of too many reads not too few.
 
+
+## Concept
+
+Now that you have contig clusters to work on, we need to reconcile the cluster contigs. This step is done per-cluster, so if your assemblies yielded three good contig clusters (e.g. one chromosome and two plasmids) then you will carry out this step on each of them.
 
 
 
