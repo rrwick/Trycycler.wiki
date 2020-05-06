@@ -15,7 +15,7 @@ For example, let's assume you are assembling a genome with one chromosome and tw
 ## Running Trycycler cluster
 
 ```
-trycycler cluster --assemblies assemblies/*.fasta --out_dir trycycler
+trycycler cluster --assemblies assemblies/*.fasta --reads reads.fastq.gz --out_dir trycycler
 ```
 
 This command will carry out complete-linkage clustering of all contig sequences based on their [Mash distance](https://mash.readthedocs.io/en/latest/distances.html). You can adjust the clustering distance threshold with the `--distance` option. The default threshold is 0.01. Smaller thresholds (e.g. 0.005) can result in a larger number of tighter clusters. Larger thresholds (e.g. 0.02) can result in a smaller number of looser clusters.
