@@ -60,7 +60,7 @@ There are a number of reasons Trycycler reconcile might fail listed below:
 
 #### Excessive length difference
 
-Ideally all the contig sequences will be approximately the same length. There may be some length variation, due to the accumulation of small indels and/or circularisation problems (missing or duplicated sequence at the starts/ends). Trycycler reconcile will tolerate a bit of length difference, but if there is too much, it will refuse to continue.
+Ideally all the contig sequences will be approximately the same length. Some length variation is normal, due to the accumulation of small indels and/or circularisation problems (missing or duplicated sequence at the starts/ends). Trycycler reconcile will tolerate a bit of length difference, but if there is too much, it will refuse to continue.
 
 One common source of length problems comes from small plasmids: some assemblers will occasionally duplicate an entire small plasmid sequence in a single contig, making it twice as long as it should be. If you recognise that this has happened, you can manually repair the duplicated contig (by deleting the spurious half) and try again. 
 
