@@ -47,8 +47,8 @@ Trycycler reconcile should only take a few minutes or less to complete. The slow
 
 #### Initial check:
 
-* `--max_mash_dist`:
-* `--max_length_diff`:
+* `--max_mash_dist`: if any of the sequences have a pairwise Mash distance of more than this (default = 0.02), then the contigs will fail the initial check.
+* `--max_length_diff`: if any of the sequences have a pairwise relative length factor of more than this, then the contigs will fail the initial check. For example, if set to 1.1 (the default), then no contig can be more than 10% longer than any other.
 
 
 #### Circularisation:
