@@ -40,9 +40,9 @@ Trycycler reconcile should only take a few minutes or less to complete. The slow
 
 #### General settings:
 
-* `--linear`:
-* `--threads`:
-* `--verbose`:
+* `--linear`: use this option if your input contigs are not circular. It will disable the circularisation-correction steps in Trycycler reconcile.
+* `--threads`: this is how many threads Trycycler will use for read alignment. It will only affect the speed performance, so you'll probably want to use as many threads as you have available.
+* `--verbose`: use this flag to display extra output. Only really there for debugging purposes.
 
 
 #### Initial check:
