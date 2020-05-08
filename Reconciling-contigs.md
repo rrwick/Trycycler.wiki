@@ -36,7 +36,29 @@ trycycler reconcile --reads reads.fastq.gz --cluster_dir trycycler/cluster_008
 
 ## Settings
 
+#### General settings:
 
+* `--linear`:
+* `--threads`:
+* `--verbose`:
+
+
+#### Initial check:
+
+* `--max_mash_dist`:
+* `--max_length_diff`:
+
+
+#### Circularisation:
+
+* `--max_add_seq` and `--max_add_seq_percent`:
+* `--max_trim_seq` and `--max_trim_seq_percent`:
+
+
+#### Final check:
+
+* `--min_identity`:
+* `--max_indel_size`:
 
 
 
