@@ -53,14 +53,14 @@ Trycycler reconcile should only take a few minutes or less to complete. The slow
 
 #### Circularisation:
 
-* `--max_add_seq` and `--max_add_seq_percent`:
-* `--max_trim_seq` and `--max_trim_seq_percent`:
+* `--max_add_seq` and `--max_add_seq_percent`: these control how much sequence Trycycler is willing to add to a contig to circularise it. For example, if they are set to 1000 and 5 (the defaults), then Trycycler will be willing to add up to 1000 bp or 5% of a contig's length (whichever is smaller) to circularise it. Any contig which requires more than 1000 bp or 5% of its length added to circularise will cause Trycycler reconcile to fail.
+* `--max_trim_seq` and `--max_trim_seq_percent`: these control how much sequence Trycycler is willing to remove from a contig to circularise it. For example, if they are set to 50000 and 10 (the defaults), then Trycycler will be willing to remove up to 50000 bp or 10% of a contig's length (whichever is smaller) to circularise it. Any contig which requires more than 50000 bp or 10% of its length removed to circularise will cause Trycycler reconcile to fail.
 
 
 #### Final check:
 
-* `--min_identity`:
-* `--max_indel_size`:
+* `--min_identity`: if any of the sequences have a pairwise global alignment percent identity of less than this (default = 99), then the contigs will fail the final check.
+* `--max_indel_size`: if any of the sequences have a pairwise alignment indel size of more than this (default = 100), then the contigs will fail the final check.
 
 
 
