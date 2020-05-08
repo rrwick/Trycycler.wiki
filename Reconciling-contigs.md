@@ -7,7 +7,7 @@ You'll also need the long-read set you used in the previous step, which I'll ass
 
 ## Concept
 
-Now that you have contig clusters to work on, we need to reconcile the cluster contigs. This step is done per-cluster, so if your assemblies yielded three good contig clusters (e.g. one chromosome and two plasmids) then you will carry out this step on each of them.
+Now that you have contig clusters to work on, Trycycler needs to reconcile the cluster contigs. This step is done per-cluster, so if your assemblies yielded three good contig clusters (e.g. one chromosome and two plasmids) then you will carry out this step on each of them.
 
 Trycycler reconcile will:
 * Perform an initial check to make sure the contigs look sufficiently similar to each other:
@@ -17,7 +17,7 @@ Trycycler reconcile will:
 * If the replicon is circular:
   * Fix any circularisation issues (i.e. add/remove sequence at each contig's start/end as necessary)
   * Rotate the contigs to a common starting sequence
-* Perform a final check to make sure the normalised/circularised contigs are sufficiently similar for the next step ([[multiple sequence alignment|Multiple sequence alignment]])
+* Perform a final check to make sure the normalised/circularised contigs are sufficiently similar to each other for the next step ([[multiple sequence alignment|Multiple sequence alignment]])
 
 If all goes well, this step will run and complete on its own. However, it may not and you'll need to manually intervene, for example deleting a contig sequence that is causing problems.
 
@@ -48,9 +48,9 @@ When finished, Trycycler reconcile will make `2_all_seqs.fasta` in the cluster d
 
 ## Manual intervention
 
-Trycycler reconcile may not complete successfully, in which case you may have to intervene and run it again. Usually this means simply excluding whichever contig is causing the problem (by deleting its FASTA file from the `1_contigs` directory) and running `trycycler reconcile` again with the remaining contigs. E.g. if you have eight input contigs for a cluster and one is preventing `trycycler reconcile` from completing (for one of the reasons listed below) you can just delete it and run `trycycler reconcile` with the remaining seven contigs.
+Trycycler reconcile may not complete successfully, in which case you will have to intervene and run it again. Usually this means simply excluding whichever contig is causing the problem (by deleting its FASTA file from the `1_contigs` directory) and running `trycycler reconcile` again with the remaining contigs. E.g. if you have eight input contigs for a cluster and one is preventing `trycycler reconcile` from completing (for one of the reasons listed below) you can just delete it and run `trycycler reconcile` with the remaining seven contigs.
 
-Don't let this worry you – throwing out troublesome contigs at this step is normal. One of the reasons we prepared so many redundant assemblies was so we could have enough contigs in our clusters that losing one or two is not a problem.
+Don't let this worry you – throwing out troublesome contigs at this step is normal. One of the reasons you prepared so many redundant assemblies was so you could have enough contigs in our clusters that losing one or two is not a problem.
 
 There are a number of reasons Trycycler reconcile might fail listed below, along with possible actions to take:
 
