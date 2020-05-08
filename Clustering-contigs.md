@@ -23,6 +23,8 @@ This command will carry out complete-linkage clustering of all contig sequences 
 
 This step also assigns letters to each of the input assemblies. This is mainly for brevity, so a long filename like `e_coli_sample_45_flye_assembly_1_read_subset_1.fasta` can be subsequently referred to as `A` in Trycycler's output.
 
+Most of the time during Trycycler cluster is spent aligning reads to assemblies (in order to assign contig depths). Larger reads sets will therefore be slower, and using more threads will make it faster. Assuming a typical-sized read set and a dozen or so threads, I'd expect it to finish in ~10 minutes or less.
+
 
 
 ## Settings
