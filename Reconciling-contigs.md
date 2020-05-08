@@ -51,7 +51,7 @@ When finished, Trycycler reconcile will make `2_all_seqs.fasta` in the cluster d
 
 ## Manual intervention
 
-Trycycler reconcile may not complete successfully, in which case you may have to intervene and run it again. Usually this means simply excluding whichever contig is causing the problem (by deleting its FASTA file) and running `trycycler reconcile` again with the remaining contigs. E.g. if you have eight input contigs for a cluster and one is preventing `trycycler reconcile` from completing (for one of the reasons listed below) you can just delete it and run `trycycler reconcile` with the remaining seven contigs.
+Trycycler reconcile may not complete successfully, in which case you may have to intervene and run it again. Usually this means simply excluding whichever contig is causing the problem (by deleting its FASTA file from the `1_contigs` directory) and running `trycycler reconcile` again with the remaining contigs. E.g. if you have eight input contigs for a cluster and one is preventing `trycycler reconcile` from completing (for one of the reasons listed below) you can just delete it and run `trycycler reconcile` with the remaining seven contigs.
 
 Don't let this worry you – throwing out troublesome contigs at this step is normal. One of the reasons we prepared so many redundant assemblies was so we could have enough contigs in our clusters that losing one or two is okay.
 
