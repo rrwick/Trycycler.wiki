@@ -11,7 +11,7 @@ Now that you have contig clusters to work on, we need to reconcile the cluster c
 
 Trycycler reconcile will:
 * Perform an initial check to make sure the contigs look sufficiently similar to each other:
-  * relatives lengths must be fairly close (e.g. one contig can't be twice as a long as another)
+  * relatives lengths must be fairly close (e.g. one contig can't be twice as long as another)
   * Mash distances must be quite small
 * Ensure that all contig sequences are on the same strand
 * If the replicon is circular:
@@ -51,16 +51,21 @@ When finished, Trycycler reconcile will make `2_all_seqs.fasta` in the cluster d
 
 Trycycler reconcile may not complete successfully, in which case you may have to intervene and run it again. Usually this means simply excluding whichever contig is causing the problem (by deleting its FASTA file from the `1_contigs` directory) and running `trycycler reconcile` again with the remaining contigs. E.g. if you have eight input contigs for a cluster and one is preventing `trycycler reconcile` from completing (for one of the reasons listed below) you can just delete it and run `trycycler reconcile` with the remaining seven contigs.
 
-Don't let this worry you – throwing out troublesome contigs at this step is normal. One of the reasons we prepared so many redundant assemblies was so we could have enough contigs in our clusters that losing one or two is okay.
+Don't let this worry you – throwing out troublesome contigs at this step is normal. One of the reasons we prepared so many redundant assemblies was so we could have enough contigs in our clusters that losing one or two is not a problem.
 
-There are a number of reasons Trycycler reconcile might fail listed below:
+There are a number of reasons Trycycler reconcile might fail listed below, along with possible actions to take:
 
 
 #### Failed initial check
 
-Ideally all the contig sequences will be approximately the same length. Some length variation is normal, due to the accumulation of small indels and/or circularisation problems (missing or duplicated sequence at the starts/ends). Trycycler reconcile will tolerate a bit of length difference, but if there is too much, it will refuse to continue. One common source of length problems comes from small plasmids: some assemblers will occasionally duplicate an entire small plasmid sequence in a single contig, making it twice as long as it should be. If you recognise that this has happened, you can manually repair the duplicated contig (by deleting the spurious half) and try again. 
+Ideally all the contig sequences will be approximately the same length. Some length variation is normal, due to the accumulation of small indels and/or circularisation problems (missing or duplicated sequence at the starts/ends). Trycycler reconcile will tolerate a bit of length difference, but if there is too much, it will refuse to continue. Similarly, if any of the pairwise Mash distances between contigs is too large, Trycycler reconcile will refuse to continue.
 
-If any of the pairwise Mash distances between contigs is too large, Trycycler reconcile will refuse to continue. The previous step (Trycycler cluster) defined clusters using Mash distance, so this is unlikely to be a problem unless you ran `trycycler cluster` with a higher-than-default value for the `--distance` parameter.
+If this happens, you have three options. The first option is the simplest: just delete the offending contig(s) and run Trycycler reconcile again. This option is good if you have lots of input contigs so the loss of one or more won't be a problem.
+
+
+One common source of length problems comes from small plasmids: some assemblers will occasionally duplicate an entire small plasmid sequence in a single contig, making it twice as long as it should be. If you recognise that this has happened, you can manually repair the duplicated contig (by deleting the spurious half) and try again. 
+
+ The previous step (Trycycler cluster) defined clusters using Mash distance, so this is unlikely to be a problem unless you ran `trycycler cluster` with a higher-than-default value for the `--distance` parameter.
 
 
 #### Unable to circularise
@@ -73,3 +78,12 @@ Trycycler reconcile will try to circularise each contig using the other contigs 
 Trycycler reconcile performs a global alignment between all pairs of final sequences at the end of its execution. If any pair has a particularly bad pairwise identity or large insertion/deletion, that indicates a significant problem (e.g. a misassembly) with one of the sequences.
 
 If this happens, you have two options. If one sequence in particular is causing the problem, it is probably best to delete that sequence and run Trycycler reconcile again. This is especially true if you have a good number of input contigs (e.g. six or more). Alternatively, if a large number of sequences are failing and/or you don't have very many input contigs, you can decrease the `--min_identity` and increase the `--max_indel_size` parameters to make Trycycler reconcile's final check more tolerant.
+
+
+## Ideal number of contigs
+
+You should aim to have around four to eight contigs left after running Trycycler align. Less than that (two or three) will not provide as many variants for the next steps and may affect your consensus sequence quality. More than that (nine or more) is excessive and probably won't be of any benefit.
+
+If you have too few contigs for your cluster, you might want to consider going back to the start and generating more input assemblies.
+
+If you have too many contigs, you can delete some of the worst ones. Use Trycycler reconcile's final check to guide you: delete the contigs with the lowest identities and largest indels relative to the other contigs.
