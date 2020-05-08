@@ -15,8 +15,7 @@ Trycycler reconcile will:
   * Mash distances must be quite small
 * Ensure that all contig sequences are on the same strand
 * If the replicon is circular:
-  * Fix any circularisation issues (add/remove sequence at the contig start/end as necessary)
-  * Identify a starting sequence
+  * Fix any circularisation issues (i.e. add/remove sequence at each contig's start/end as necessary)
   * Rotate the contigs to a common starting sequence
 * Perform a final check to make sure the normalised/circularised contigs are sufficiently similar for the next step ([[multiple sequence alignment|Multiple sequence alignment]])
 
