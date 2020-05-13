@@ -13,4 +13,5 @@
 * How Trycycler works
   * [[Illustrated overview]]
   * [[Circularisation]]
+* [[Miscellaneous tips]]
 * [[FAQ]]
