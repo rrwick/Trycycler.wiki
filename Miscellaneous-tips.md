@@ -19,5 +19,8 @@ Relative sequence lengths:
   D_bctg00000001: 0.619  1.009  1.005  1.000  1.020
   E_Utg1:         0.608  0.990  0.985  0.981  1.000
 
-Error: there is too much length difference between contigs. You must either exclude or repair the offending contig sequences and then try running trycycler reconcile again. If one of the sequences is too long, it could be due to excessive circularisation overlap, and trimming that overlap may allow trycycler reconcile to continue.
+Error: there is too much length difference between contigs. You must either exclude
+or repair the offending contig sequences and then try running trycycler reconcile
+again. If one of the sequences is too long, it could be due to excessive circularisation
+overlap, and trimming that overlap may allow trycycler reconcile to continue.
 ```
