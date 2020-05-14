@@ -43,6 +43,15 @@ In this case, it is clear that contig `A_tig00000004` has an abnormal length rel
 * If the spacing between the two instances corresponds to the apparent true length of the contig (~18 kbp in this case), then I assume they represent a single and complete copy of the plasmid sequence.
 * I then use the text editor to delete everything before the first instance and everything after (and including) the second instance. This will give a cleanly circularised contig that should be accepted by Trycycler reconcile:
 ```
+Input contigs:
+  trycycler/cluster_006/1_contigs/A_tig00000004.fasta (17,940 bp)
+  trycycler/cluster_006/1_contigs/B_contig_2.fasta (18,017 bp)
+  trycycler/cluster_006/1_contigs/C_utg000002c.fasta (18,103 bp)
+  trycycler/cluster_006/1_contigs/D_bctg00000001.fasta (18,186 bp)
+  trycycler/cluster_006/1_contigs/E_Utg1.fasta (17,838 bp)
+
+...
+
 Relative sequence lengths:
   A_tig00000004:  1.000  0.996  0.991  0.986  1.006
   B_contig_2:     1.004  1.000  0.995  0.991  1.010
