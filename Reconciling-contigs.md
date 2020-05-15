@@ -102,8 +102,31 @@ If this happens, you have two options. If one sequence in particular is causing 
 
 ## Ideal number of contigs
 
-You should aim to have around four to eight contigs left after running Trycycler align. Less than that (two or three) will not provide as many variants for the next steps and may affect your consensus sequence quality. More than that (nine or more) is excessive and probably won't be of any benefit.
+You should aim to have around four to six contigs left after running Trycycler align. Less than that (two or three) will not provide as many variants for the next steps and may affect your consensus sequence quality. More than that (nine or more) is excessive and probably won't be of any benefit.
 
 If you have too few contigs for your cluster, you might want to consider going back to the start and generating more input assemblies.
 
 If you have too many contigs, you can delete some of the worst ones. Use Trycycler reconcile's final check to guide you: delete the contigs with the lowest identities and largest indels relative to the other contigs.
+
+For example, consider a Trycycler reconcile run where the final results look like this:
+```
+Pairwise identities:
+  A_tig00000001:  100.00%  100.00%   99.99%   99.93%   99.99%  100.00%   99.89%
+  B_contig_1:     100.00%  100.00%   99.99%   99.92%   99.99%   99.99%   99.89%
+  C_utg000001c:    99.99%   99.99%  100.00%   99.92%   99.99%   99.99%   99.88%
+  D_bctg00000000:  99.93%   99.92%   99.92%  100.00%   99.92%   99.92%   99.82%
+  E_Utg0:          99.99%   99.99%   99.99%   99.92%  100.00%   99.99%   99.88%
+  F_ctg1:         100.00%   99.99%   99.99%   99.92%   99.99%  100.00%   99.89%
+  G_0:             99.89%   99.89%   99.88%   99.82%   99.88%   99.89%  100.00%
+
+Maximum insertion/deletion sizes:
+  A_tig00000001:   0   1   4  21   9   3  40
+  B_contig_1:      1   0   4  21   9   2  40
+  C_utg000001c:    4   4   0  21   9   4  40
+  D_bctg00000000: 21  21  21   0  21  21  40
+  E_Utg0:          9   9   9  21   0   9  40
+  F_ctg1:          3   2   4  21   9   0  40
+  G_0:            40  40  40  40  40  40   0
+```
+
+Even though all sequences have technically passed (due to the `--min_identity` and `--max_indel_size` settings), two of them (`D_bctg00000000` and `G_0`) are clearly worse than the rest. I would therefore exclude those two and run Trycycler align again with the remaining five.
