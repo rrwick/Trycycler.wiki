@@ -129,4 +129,4 @@ Maximum insertion/deletion sizes:
   G_0:            40  40  40  40  40  40   0
 ```
 
-Even though all sequences have technically passed (due to the `--min_identity` and `--max_indel_size` settings), two of them (`D_bctg00000000` and `G_0`) are clearly worse than the rest. I would therefore exclude those two and run Trycycler align again with the remaining five contigs.
+Even though all sequences have technically passed (i.e. haven't failed the `--min_identity` and `--max_indel_size` settings), two of them (`D_bctg00000000` and `G_0`) are clearly worse than the rest. I would therefore exclude those two and run Trycycler align again with the remaining five contigs.
