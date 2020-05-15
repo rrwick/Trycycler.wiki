@@ -1,14 +1,16 @@
+## Requirements
+
+Before this step, you'll need aligned sequences for each of your good clusters (see [[Reconciling contigs]]). You'll also need the same long-read set you used in the previous step.
+
+
+
+## Concept
+
 Now that you have reconciled sequences for each cluster, the next step is to partition your reads between these clusters. I.e. each read will be assigned to whichever cluster it best aligns and saved into a file for that cluster.
 
 This step is run once for your entire isolate (i.e. not on a per-cluster basis).
 
 Note that if you have only one cluster (e.g. you're working on a genome that only contains a chromosome but no plasmids) this step is not necessary (but harmless).
-
-
-
-## Requirements
-
-Before this step, you'll need aligned sequences for each of your good clusters (see [[Reconciling contigs]]). You'll also need the same long-read set you used in the previous step.
 
 
 
