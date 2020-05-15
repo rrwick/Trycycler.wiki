@@ -59,14 +59,14 @@ Trycycler reconcile should only take a few minutes or less to complete. The slow
 
 #### Final check:
 
-* `--min_identity`: if any of the sequences have a pairwise global alignment percent identity of less than this (default = 99), then the contigs will fail the final check.
-* `--max_indel_size`: if any of the sequences have a pairwise alignment indel size of more than this (default = 100), then the contigs will fail the final check.
+* `--min_identity`: if any of the sequences have a pairwise global alignment percent identity of less than this (default = 98), then the contigs will fail the final check.
+* `--max_indel_size`: if any of the sequences have a pairwise alignment indel size of more than this (default = 250), then the contigs will fail the final check.
 
 
 
 ## Output
 
-When finished, Trycycler reconcile will make `2_all_seqs.fasta` in the cluster directory, a multi-FASTA file containing each of the contigs ready for the next step ([[multiple sequence alignment|Multiple sequence alignment]]).
+When finished, Trycycler reconcile will make `2_all_seqs.fasta` in the cluster directory, a multi-FASTA file containing each of the contigs ready for [[multiple sequence alignment|Multiple sequence alignment]].
 
 
 
@@ -83,12 +83,9 @@ There are a number of reasons Trycycler reconcile might fail listed below, along
 
 Ideally all the contig sequences will be approximately the same length. Some length variation is normal, due to the accumulation of small indels and/or circularisation problems (missing or duplicated sequence at the starts/ends). Trycycler reconcile will tolerate a bit of length difference, but if there is too much, it will refuse to continue. Similarly, if any of the pairwise Mash distances between contigs is too large, Trycycler reconcile will refuse to continue.
 
-If this happens, you have three options. The first option is the simplest: just delete the offending contig(s) and run Trycycler reconcile again. This option is good if you have lots of input contigs so the loss of one or more won't be a problem.
+If this happens, the simplest is to just delete the offending contig(s) and run Trycycler reconcile again. This option is good if you have lots of input contigs so the loss of one or two won't be a problem. Alternatively, you can try to repair the offending contig(s). For example, if one contig is too long, you can try to fix it (remove the excess sequence) and try again. See [[manually fixing overlap|Miscellaneous-tips#manually-fixing-overlap]] for suggestions on how this might work.
 
-
-One common source of length problems comes from small plasmids: some assemblers will occasionally duplicate an entire small plasmid sequence in a single contig, making it twice as long as it should be. If you recognise that this has happened, you can manually repair the duplicated contig (by deleting the spurious half) and try again. 
-
- The previous step (Trycycler cluster) defined clusters using Mash distance, so this is unlikely to be a problem unless you ran `trycycler cluster` with a higher-than-default value for the `--distance` parameter.
+Length problems are especially common with [[Canu assemblies|Miscellaneous-tips#canu-assembly-overlap]] and small plasmids. In small plasmids, a modest absolute amount of overlap can create a very large amount of relative overlap, and some assemblers will occasionally duplicate an entire small plasmid sequence in a single contig, making it twice as long as it should be.
 
 
 #### Unable to circularise
