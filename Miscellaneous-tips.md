@@ -6,9 +6,9 @@ This means that contigs from Canu assemblies often need some sequence trimmed fr
 
 
 
-## Manually fixing overlap in plasmids
+## Manually fixing overlap
 
-Plasmids sometimes suffer from start-end overlap that is extreme relative to the plasmid length. E.g. an 18 kbp plasmid which has assembled into a 29 kbp contig (~11 kb of duplicated sequence). For smaller plasmids, a complete doubling of the plasmid is possible. This is most common in Canu and Flye assemblies, but it can happen in other assemblers as well.
+Replicons sometimes suffer from too much start-end overlap for Trycycler reconcile to continue. E.g. an 18 kbp plasmid which has assembled into a 29 kbp contig (~11 kb of duplicated sequence). For smaller plasmids, a complete doubling of the plasmid is possible. This is most common in Canu and Flye assemblies, but it can happen in other assemblers as well.
 
 This can result in Trycycler reconcile refusing to continue like this:
 ```
