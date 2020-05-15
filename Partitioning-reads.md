@@ -1,6 +1,6 @@
 ## Requirements
 
-Before this step, you'll need aligned sequences for each of your good clusters (see [[Reconciling contigs]]). You'll also need the same long-read set you used in the previous step.
+Before this step, you'll need multiple-sequence alignments for each of your good clusters, i.e. a `3_msa.fasta` file (see [[Multiple sequence alignment]]). You'll also need the same long-read set you used in the previous steps.
 
 
 
