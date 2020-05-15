@@ -11,7 +11,7 @@ Now that you have contig clusters to work on, Trycycler needs to reconcile the c
 
 Trycycler reconcile will:
 * Perform an initial check to make sure the contigs look sufficiently similar to each other:
-  * relatives lengths must be fairly close (e.g. one contig can't be twice as long as another)
+  * relative lengths must be fairly close (e.g. one contig can't be twice as long as another)
   * Mash distances must be quite small
 * Ensure that all contig sequences are on the same strand
 * If the replicon is circular:
