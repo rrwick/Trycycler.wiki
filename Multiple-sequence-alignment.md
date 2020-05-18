@@ -79,17 +79,17 @@ Merged alignments:
   GGCAGAGCGCGAC-TAAATTTACGAGT-AAAGGA-GGGAGGAGCAT--AGCCATGCCTAAACTG
 ```
 
+The sequence partitioning is done by grabbing a _k_-mer (size determined by `--kmer`) in the first sequence and finding it each of the other sequences (looking a margin ahead as determined by `--lookahead`). If the _k_-mer is found once and only once in each sequence, then it forms the boundary of a partition. Then the position jumps ahead (determined by `--step`) and the process repeats.
 
+#### Example partitioning
 
-The sequence partitioning is done by grabbing a _k_-mer (size determined by `--kmer`) in the first sequence and finding it each of the other sequences (looking a margin ahead as determined by `--lookahead`). If the _k_-mer is found once and only once in each sequence, then it forms the boundary of a partition. Then the sequence jumps ahead by a step (determined by `--step`) and the process repeats.
-
-For example, imagine we had these input sequences:
+To work through an example, imagine we had these input sequences:
 ```
 GGCAGAGCGACGTAAATTACGAGTAAAGGAGGGGAGAGCATTAAGCATGCCTAAACTG
 GGCAGAGCGCGACGTAAATTACGAGTAAAAGGAGGGAGGAGCATTAAGCCATGCCTACTG
 GGCAGAGCGCGACTAAATTTACGAGTAAAGGAGGGAGGAGCATAGCCATGCCTAAACTG
 ```
-and parameters of `--kmer 4 --step 10 --lookahead 20` (unrealistically small but appropriate for this toy example).
+and parameters of `--kmer 4 --step 10 --lookahead 20` (unrealistically small but appropriate for a toy example).
 
 The first _k_-mer (`GCGA`)is taken 10 bp (from `--step`) into the first sequence:
 <pre>GGCAGA<b>GCGA</b>CGTAAATTACGAGTAAAGGAGGGGAGAGCATTAAGCATGCCTAAACTG</pre>
@@ -98,6 +98,8 @@ And then that _k_-mer is searched for in each of the sequences (only looking in 
 GGCAGA<b>GCGA</b>CGTAAATTACGAGTAAAGGAGGGGAGAGCATTAAGCATGCCTAAACTG
 GGCAGAGC<b>GCGA</b>CGTAAATTACGAGTAAAAGGAGGGAGGAGCATTAAGCCATGCCTACTG
 GGCAGAGC<b>GCGA</b>CTAAATTTACGAGTAAAGGAGGGAGGAGCATAGCCATGCCTAAACTG
+--------------------
+     lookahead
 </pre>
 And since that _k_-mer was found once and only once in each sequence, it is considered a safe place to divide the sequences:
 ```
@@ -112,6 +114,8 @@ And search for it in all sequences:
 GGCAGAGCGA    CGTAAA<b>TTAC</b>GAGTAAAGGAGGGGAGAGCATTAAGCATGCCTAAACTG
 GGCAGAGCGCGA  CGTAAA<b>TTAC</b>GAGTAAAAGGAGGGAGGAGCATTAAGCCATGCCTACTG
 GGCAGAGCGCGA  CTAAAT<b>TTAC</b>GAGTAAAGGAGGGAGGAGCATAGCCATGCCTAAACTG
+              --------------------
+                   lookahead
 </pre>
 Once again, it was found once and only once, so it is a safe division point:
 ```
@@ -128,6 +132,8 @@ And search for it in all sequences:
 GGCAGAGCGA    CGTAAATTAC  GAGTAA<b>AGGA</b>GGGGAGAGCATTAAGCATGCCTAAACTG
 GGCAGAGCGCGA  CGTAAATTAC  GAGTAAA<b>AGGA</b>GGG<b>AGGA</b>GCATTAAGCCATGCCTACTG
 GGCAGAGCGCGA  CTAAATTTAC  GAGTAA<b>AGGA</b>GGG<b>AGGA</b>GCATAGCCATGCCTAAACTG
+                          --------------------
+                               lookahead
 </pre>
 But this time the _k_-mer was not found once and only once in each sequence, so it's not a safe division point. We jump ahead 10 bp and try again:
 <pre>
