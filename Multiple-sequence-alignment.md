@@ -165,3 +165,5 @@ GGCAGAGCGA    CGTAAATTAC  GAGTAAAGGAGGGGAGAGCATTAAGCATGC    CTAAACTG
 GGCAGAGCGCGA  CGTAAATTAC  GAGTAAAAGGAGGGAGGAGCATTAAGCCATGC  CTACTG
 GGCAGAGCGCGA  CTAAATTTAC  GAGTAAAGGAGGGAGGAGCATAGCCATGC     CTAAACTG
 ```
+
+In this way, Trycycler msa partitions the sequence in separate chunks while avoiding putting chunk boundaries in ambiguous or repetitive parts of the sequence.
