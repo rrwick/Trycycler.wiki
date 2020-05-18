@@ -135,7 +135,33 @@ GGCAGAGCGCGA  CTAAATTTAC  GAGTAA<b>AGGA</b>GGG<b>AGGA</b>GCATAGCCATGCCTAAACTG
                           --------------------
                                lookahead
 </pre>
-But this time the _k_-mer was not found once and only once in each sequence, so it's not a safe division point. We jump ahead 10 bp and try again:
+But this time the _k_-mer was not found once and only once in each sequence, so it's not a safe division point. We jump ahead 10 bp and try again with a new _k_-mer:
 <pre>
 GGCAGAGCGA    CGTAAATTAC  GAGTAAAGGAGGGGAG<b>AGCA</b>TTAAGCATGCCTAAACTG
 </pre>
+And search for it in all sequences:
+<pre>
+GGCAGAGCGA    CGTAAATTAC  GAGTAAAGGAGGGGAG<b>AGCA</b>TTA<b>AGCA</b>TGCCTAAACTG
+GGCAGAGCGCGA  CGTAAATTAC  GAGTAAAAGGAGGGAGG<b>AGCA</b>TTAAGCCATGCCTACTG
+GGCAGAGCGCGA  CTAAATTTAC  GAGTAAAGGAGGGAGG<b>AGCA</b>TAGCCATGCCTAAACTG
+                          ------------------------------
+                                    lookahead
+</pre>
+Once again we failed to find a unique hit, so another 10 bp jump and a new _k_-mer:
+<pre>
+GGCAGAGCGA    CGTAAATTAC  GAGTAAAGGAGGGGAGAGCATTAAGC<b>ATGC</b>CTAAACTG
+</pre>
+And search:
+<pre>
+GGCAGAGCGA    CGTAAATTAC  GAGTAAAGGAGGGGAGAGCATTAAGC<b>ATGC</b>CTAAACTG
+GGCAGAGCGCGA  CGTAAATTAC  GAGTAAAAGGAGGGAGGAGCATTAAGCC<b>ATGC</b>CTACTG
+GGCAGAGCGCGA  CTAAATTTAC  GAGTAAAGGAGGGAGGAGCATAGCC<b>ATGC</b>CTAAACTG
+                          --------------------------------------
+                                        lookahead
+</pre>
+And now we've finally found a once-in-each-sequence hit so we have a safe division point:
+```
+GGCAGAGCGA    CGTAAATTAC  GAGTAAAGGAGGGGAGAGCATTAAGCATGC    CTAAACTG
+GGCAGAGCGCGA  CGTAAATTAC  GAGTAAAAGGAGGGAGGAGCATTAAGCCATGC  CTACTG
+GGCAGAGCGCGA  CTAAATTTAC  GAGTAAAGGAGGGAGGAGCATAGCCATGC     CTAAACTG
+```
