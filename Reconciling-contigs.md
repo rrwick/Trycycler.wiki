@@ -32,7 +32,7 @@ trycycler reconcile --reads reads.fastq.gz --cluster_dir trycycler/cluster_007
 trycycler reconcile --reads reads.fastq.gz --cluster_dir trycycler/cluster_008
 ```
 
-Trycycler reconcile should only take a few minutes or less to complete. The slowest step is the global pairwise alignment, so longer sequences and larger numbers of sequences will be slower.
+Trycycler reconcile should only take a few minutes to complete – less for small contigs. The slowest step is the global pairwise alignment, so longer sequences and larger numbers of sequences will be slower.
 
 
 
