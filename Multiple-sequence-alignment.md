@@ -62,6 +62,21 @@ Trycycler msa will typically take a few minutes to complete. Longer sequences an
 
 ## Settings
 
+Trycycler msa's has the following parameters you can adjust:
+* `--kmer`: the _k_-mer size used for sequence partitioning (default = 32).
+* `--step`: the step size used for sequence partitioning (default = 1000).
+* `--lookahead`: the look-ahead margin used for sequence partitioning (default = 10000).
+* `--threads`: this is how many parallel instances of MUSCLE will be used when aligning the sequence partitions.  It will only affect the speed performance, so you'll probably want to use as many threads as you have available.
+)
+You probably won't need to adjust the partitioning parameters (`--kmer`, `--step` and `--lookahead) and can just leave them as the defaults. If you're curious exactly what they are used for, see [How it works](#how-it-works).
+
 
 
 ## Output
+
+When finished, Trycycler reconcile will make `3_msa.fasta` in the cluster directory, a FASTA-formatted multiple sequence alignment of the contigs ready for use in [[generating a consensus]].
+
+
+
+## How it works
+
