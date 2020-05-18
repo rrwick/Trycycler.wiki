@@ -67,7 +67,7 @@ Trycycler msa should take a few minutes to complete – less for small contigs. 
 
 ## Output
 
-When finished, Trycycler reconcile will make `2_all_seqs.fasta` in the cluster directory, a multi-FASTA file containing each of the contigs ready for [[multiple sequence alignment|Multiple sequence alignment]].
+When finished, Trycycler reconcile will make `2_all_seqs.fasta` in the cluster directory, a multi-FASTA file containing each of the contigs ready for [[multiple sequence alignment]].
 
 
 
