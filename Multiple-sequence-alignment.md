@@ -22,30 +22,6 @@ GGCAGAGCGCGACGTAAA-TTACGAGTAAAAGGA-GGGAGGAGCATTAAGCCATGCCT--ACTG
 GGCAGAGCGCGAC-TAAATTTACGAGT-AAAGGA-GGGAGGAGCAT--AGCCATGCCTAAACTG
 ```
 
-Since MUSCLE [cannot handle very long input sequences](http://www.drive5.com/muscle/muscle.html#_Toc81224836), Trycycler msa first partitions the sequence into pieces, then it conducts a multiple sequence alignment on each, and finally it stitches the alignments together, like this:
-```
-Input sequences:
-  GGCAGAGCGACGTAAATTACGAGTAAAGGAGGGGAGAGCATTAAGCATGCCTAAACTG
-  GGCAGAGCGCGACGTAAATTACGAGTAAAAGGAGGGAGGAGCATTAAGCCATGCCTACTG
-  GGCAGAGCGCGACTAAATTTACGAGTAAAGGAGGGAGGAGCATAGCCATGCCTAAACTG
-
-Partitioned sequences:
-  GGCAGAGCGAC     GTAAATTACGAG   TAAAGGAGGGGA   GAGCATTAAGCATG     CCTAAACTG
-  GGCAGAGCGCGAC   GTAAATTACGAG   TAAAAGGAGGGA   GGAGCATTAAGCCATG   CCTACTG
-  GGCAGAGCGCGAC   TAAATTTACGAG   TAAAGGAGGGA    GGAGCATAGCCATG     CCTAAACTG
-
-Aligned partitions:
-  GGCAGAG--CGAC   GTAAA-TTACGAG   T-AAAGGAGGGGA   -GAGCATTAAG-CATG   CCTAAACTG
-  GGCAGAGCGCGAC   GTAAA-TTACGAG   TAAAAGGA-GGGA   GGAGCATTAAGCCATG   CCT--ACTG
-  GGCAGAGCGCGAC   -TAAATTTACGAG   T-AAAGGA-GGGA   GGAGCAT--AGCCATG   CCTAAACTG
-
-Merged alignments:
-  GGCAGAG--CGACGTAAA-TTACGAGT-AAAGGAGGGGA-GAGCATTAAG-CATGCCTAAACTG
-  GGCAGAGCGCGACGTAAA-TTACGAGTAAAAGGA-GGGAGGAGCATTAAGCCATGCCT--ACTG
-  GGCAGAGCGCGAC-TAAATTTACGAGT-AAAGGA-GGGAGGAGCAT--AGCCATGCCTAAACTG
-```
-
-
 
 ## Running Trycycler msa
 
@@ -67,8 +43,8 @@ Trycycler msa's has the following parameters you can adjust:
 * `--step`: the step size used for sequence partitioning (default = 1000).
 * `--lookahead`: the look-ahead margin used for sequence partitioning (default = 10000).
 * `--threads`: this is how many parallel instances of MUSCLE will be used when aligning the sequence partitions.  It will only affect the speed performance, so you'll probably want to use as many threads as you have available.
-)
-You probably won't need to adjust the partitioning parameters (`--kmer`, `--step` and `--lookahead) and can just leave them as the defaults. If you're curious exactly what they are used for, see [How it works](#how-it-works).
+
+You probably won't need to adjust the partitioning parameters (`--kmer`, `--step` and `--lookahead`) and can just leave them as the defaults. If you're curious exactly what they are used for, see [How it works](#how-it-works).
 
 
 
@@ -79,4 +55,47 @@ When finished, Trycycler reconcile will make `3_msa.fasta` in the cluster direct
 
 
 ## How it works
+
+Trycycler msa works 
+
+
+Since MUSCLE [cannot handle very long input sequences](http://www.drive5.com/muscle/muscle.html#_Toc81224836), Trycycler msa first partitions the sequence into pieces, then it conducts a multiple sequence alignment on each, and finally it stitches the alignments together.
+
+The sequence partitioning is done by grabbing a _k_-mer (size determined by `--kmer`) in the first sequence and finding it each of the other sequences (looking a margin ahead as determined by `--lookahead`). If the _k_-mer is found once and only once in each sequence, then it forms the boundary of a partition. Then the sequence jumps ahead by a step (determined by `--step`) and the process repeats.
+
+For example, imagine we had these input sequences:
+```
+GGCAGAGCGACGTAAATTACGAGTAAAGGAGGGGAGAGCATTAAGCATGCCTAAACTG
+GGCAGAGCGCGACGTAAATTACGAGTAAAAGGAGGGAGGAGCATTAAGCCATGCCTACTG
+GGCAGAGCGCGACTAAATTTACGAGTAAAGGAGGGAGGAGCATAGCCATGCCTAAACTG
+```
+and parameters of `--kmer 4 --step 10 --lookahead 20` (unrealistically small but appropriate for this toy example).
+
+The first _k_-mer (`GCGA`)is taken 10 bp into the first sequence:
+<pre>GGCAGA<b>GCGA</b>CGTAAATTACGAGTAAAGGAGGGGAGAGCATTAAGCATGCCTAAACTG</pre>
+And then that _k_-mer is searched for in each of the 
+
+
+
+```
+Input sequences:
+  GGCAGAGCGACGTAAATTACGAGTAAAGGAGGGGAGAGCATTAAGCATGCCTAAACTG
+  GGCAGAGCGCGACGTAAATTACGAGTAAAAGGAGGGAGGAGCATTAAGCCATGCCTACTG
+  GGCAGAGCGCGACTAAATTTACGAGTAAAGGAGGGAGGAGCATAGCCATGCCTAAACTG
+
+Partitioned sequences:
+  GGCAGAGCGAC     GTAAATTACGAG   TAAAGGAGGGGA   GAGCATTAAGCATG     CCTAAACTG
+  GGCAGAGCGCGAC   GTAAATTACGAG   TAAAAGGAGGGA   GGAGCATTAAGCCATG   CCTACTG
+  GGCAGAGCGCGAC   TAAATTTACGAG   TAAAGGAGGGA    GGAGCATAGCCATG     CCTAAACTG
+
+Aligned partitions:
+  GGCAGAG--CGAC   GTAAA-TTACGAG   T-AAAGGAGGGGA   -GAGCATTAAG-CATG   CCTAAACTG
+  GGCAGAGCGCGAC   GTAAA-TTACGAG   TAAAAGGA-GGGA   GGAGCATTAAGCCATG   CCT--ACTG
+  GGCAGAGCGCGAC   -TAAATTTACGAG   T-AAAGGA-GGGA   GGAGCAT--AGCCATG   CCTAAACTG
+
+Merged alignments:
+  GGCAGAG--CGACGTAAA-TTACGAGT-AAAGGAGGGGA-GAGCATTAAG-CATGCCTAAACTG
+  GGCAGAGCGCGACGTAAA-TTACGAGTAAAAGGA-GGGAGGAGCATTAAGCCATGCCT--ACTG
+  GGCAGAGCGCGAC-TAAATTTACGAGT-AAAGGA-GGGAGGAGCAT--AGCCATGCCTAAACTG
+```
 
