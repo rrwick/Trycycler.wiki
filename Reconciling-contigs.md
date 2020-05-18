@@ -33,7 +33,7 @@ trycycler reconcile --reads reads.fastq.gz --cluster_dir trycycler/cluster_007
 trycycler reconcile --reads reads.fastq.gz --cluster_dir trycycler/cluster_008
 ```
 
-Trycycler reconcile should only take a few minutes to complete – less for small contigs. The slowest step is the global pairwise alignment, so longer sequences and larger numbers of sequences will be slower.
+Trycycler msa should take a few minutes to complete – less for small contigs. Longer sequences and larger numbers of sequences will be slower, so a large bacterial chromosome with a lot of input contigs might take 
 
 
 
