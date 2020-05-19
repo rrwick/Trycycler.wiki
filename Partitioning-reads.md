@@ -6,11 +6,9 @@ Before this step, you'll need to have completed the previous step ([[multiple se
 
 ## Concept
 
-Now that you have reconciled sequences for each cluster, the next step is to partition your reads between these clusters. I.e. each read will be assigned to whichever cluster it best aligns and saved into a file for that cluster.
+Now that you have reconciled and aligned sequences for each cluster, this step will partition your reads between these clusters. I.e. each read will be assigned to whichever cluster it best aligns and saved into a file for that cluster.
 
 This step is run once for your entire isolate (i.e. not on a per-cluster basis).
-
-Note that if you have only one cluster (e.g. you're working on a genome that only contains a chromosome but no plasmids) this step is not necessary (but harmless).
 
 
 
@@ -43,10 +41,3 @@ Trycycler partition has the following parameters you can adjust:
 
 After Trycycler partition completes, each of the cluster directories should have a `4_reads.fastq` file which contains its share of the total reads.
 
-
-
-## Subsampling reads
-
-If any of your clusters have a particularly large number of reads, you may want to subsample them at this point. This is entirely optional and will only serve to save time in the next step (Trycycler consensus).
-
-For example, imagine you have a cluster which contains 2.5 Mbp contigs and have 5 Gbp of reads. That equates to about 2000× coverage, a fairly excessive amount which will make Trycycler consensus take a long time to finish. You could use a long-read QC tool like [Filtlong](https://github.com/rrwick/Filtlong) to reduce this to 1 Gbp of reads (which is 400× coverage – still a lot). You can then replace the `4_reads.fastq` file in the cluster directory with your subsampled read set.
