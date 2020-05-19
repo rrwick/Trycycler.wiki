@@ -1,6 +1,6 @@
 ## Requirements
 
-Before this step, you'll need multiple-sequence alignments for each of your good clusters, i.e. a `3_msa.fasta` file (see [[Multiple sequence alignment]]). You'll also need the same long-read set you used in the previous steps.
+Before this step, you'll need to have completed the previous step ([[multiple sequence alignment]]) for each of your good clusters. You'll also need the same long-read set you used in the previous steps.
 
 
 
@@ -14,7 +14,7 @@ Note that if you have only one cluster (e.g. you're working on a genome that onl
 
 
 
-## Run Trycycler partition
+## Running Trycycler partition
 
 This step takes your cluster directories as input, each of which must have the `02_all_seqs.fasta` file made by the previous step (Trycycler reconcile).
 
@@ -27,6 +27,10 @@ Note that the star in that command is a [glob](https://en.wikipedia.org/wiki/Glo
 ```
 trycycler-runner.py partition --cluster_dirs trycycler/cluster_001 trycycler/cluster_007 trycycler/cluster_008 --reads reads.fastq
 ```
+## Settings
+
+
+## Output
 
 After it completes, each of the cluster directories should have a `4_reads.fastq` file which contains its share of the total reads.
 
