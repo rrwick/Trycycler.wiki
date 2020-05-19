@@ -41,3 +41,10 @@ Trycycler partition has the following parameters you can adjust:
 
 After Trycycler partition completes, each of the cluster directories should have a `4_reads.fastq` file which contains its share of the total reads.
 
+
+
+## Unassigned reads
+
+You may notice that when Trycycler partition finishes, not all of the reads have been assigned to a cluster. This is especially apparent when you only have a single cluster (e.g. for a one-chromosome-no-plasmids genome).
+
+This is normal – the missing reads are simply those which failed to meet the `--min_aligned_len` and `--min_read_cov` thresholds.
