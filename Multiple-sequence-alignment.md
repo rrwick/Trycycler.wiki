@@ -33,19 +33,19 @@ trycycler msa --cluster_dir trycycler/cluster_008
 ```
 Unlike in previous steps of Trycycler, the msa step is hands-off. I.e. no manual intervention is required – just run it and wait for it to finish. 
 
-Trycycler msa will typically take a few minutes to complete. Longer sequences and larger numbers of sequences will be slower.
+Trycycler msa will typically take a few minutes. Longer sequences and larger numbers of sequences will be slower.
 
 
 
 ## Settings
 
-Trycycler msa's has the following parameters you can adjust:
+Trycycler msa has the following parameters you can adjust:
 * `--kmer`: the _k_-mer size used for sequence partitioning (default = 32).
 * `--step`: the step size used for sequence partitioning (default = 1000).
 * `--lookahead`: the look-ahead margin used for sequence partitioning (default = 10000).
 * `--threads`: this is how many parallel instances of MUSCLE will be used when aligning the sequence partitions.  It will only affect the speed performance, so you'll probably want to use as many threads as you have available.
 
-You probably won't need to adjust the partitioning parameters (`--kmer`, `--step` and `--lookahead`) and can just leave them as the defaults. If you're curious exactly what they are used for, see [How it works](#how-it-works).
+You probably won't need to adjust the partitioning parameters (`--kmer`, `--step` and `--lookahead`) and can just leave them at the defaults. If you're curious about what they are used for, see [How it works](#how-it-works).
 
 
 
@@ -80,7 +80,10 @@ Merged alignments:
   GGCAGAGCGCGAC-TAAATTTACGAGT-AAAGGA-GGGAGGAGCAT--AGCCATGCCTAAACTG
 ```
 
-The sequence partitioning is done by grabbing a _k_-mer (size determined by `--kmer`) in the first sequence and finding it each of the other sequences (looking a margin ahead as determined by `--lookahead`). If the _k_-mer is found once and only once in each sequence, then it forms the boundary of a partition. Then the position jumps ahead (determined by `--step`) and the process repeats.
+The sequence partitioning is done by grabbing a _k_-mer (size determined by `--kmer`) in the first sequence and finding it each of the other sequences (looking in a chunk of each sequence with size determined by `--lookahead`). If the _k_-mer is found once and only once in each sequence, then it forms the boundary of a partition. Then the position jumps ahead (determined by `--step`) and the process repeats.
+
+This means that the sequence will partitioned into chunks that are typically `--step` bp in size, though sometimes longer in repetitive or low-complexity sequence regions.
+
 
 #### Example partitioning
 
@@ -90,11 +93,11 @@ GGCAGAGCGACGTAAATTACGAGTAAAGGAGGGGAGAGCATTAAGCATGCCTAAACTG
 GGCAGAGCGCGACGTAAATTACGAGTAAAAGGAGGGAGGAGCATTAAGCCATGCCTACTG
 GGCAGAGCGCGACTAAATTTACGAGTAAAGGAGGGAGGAGCATAGCCATGCCTAAACTG
 ```
-and parameters of `--kmer 4 --step 10 --lookahead 20` (unrealistically small but appropriate for a toy example).
+and parameters of `--kmer 4 --step 10 --lookahead 20` (unrealistically small but appropriate for this toy example).
 
 The first _k_-mer (`GCGA`)is taken 10 bp (from `--step`) into the first sequence:
 <pre>GGCAGA<b>GCGA</b>CGTAAATTACGAGTAAAGGAGGGGAGAGCATTAAGCATGCCTAAACTG</pre>
-And then that _k_-mer is searched for in each of the sequences (only looking in a chunk of each sequence defined by the lookahead margin):
+And then that _k_-mer is searched for in each of the sequences (only looking in the part of each sequence defined by the lookahead margin):
 <pre>
 GGCAGA<b>GCGA</b>CGTAAATTACGAGTAAAGGAGGGGAGAGCATTAAGCATGCCTAAACTG
 GGCAGAGC<b>GCGA</b>CGTAAATTACGAGTAAAAGGAGGGAGGAGCATTAAGCCATGCCTACTG
@@ -102,7 +105,7 @@ GGCAGAGC<b>GCGA</b>CTAAATTTACGAGTAAAGGAGGGAGGAGCATAGCCATGCCTAAACTG
 --------------------
      lookahead
 </pre>
-And since that _k_-mer was found once and only once in each sequence, it is considered a safe place to divide the sequences:
+Since that _k_-mer was found once and only once in each sequence, it is considered a safe place to divide the sequences:
 ```
 GGCAGAGCGA    CGTAAATTACGAGTAAAGGAGGGGAGAGCATTAAGCATGCCTAAACTG
 GGCAGAGCGCGA  CGTAAATTACGAGTAAAAGGAGGGAGGAGCATTAAGCCATGCCTACTG
@@ -110,7 +113,7 @@ GGCAGAGCGCGA  CTAAATTTACGAGTAAAGGAGGGAGGAGCATAGCCATGCCTAAACTG
 ```
 We then repeat the process, grabbing a _k_-mer 10 bp further on in the first sequence:
 <pre>GGCAGAGCGA    CGTAAA<b>TTAC</b>GAGTAAAGGAGGGGAGAGCATTAAGCATGCCTAAACTG</pre>
-And search for it in all sequences:
+And searching for it in all sequences:
 <pre>
 GGCAGAGCGA    CGTAAA<b>TTAC</b>GAGTAAAGGAGGGGAGAGCATTAAGCATGCCTAAACTG
 GGCAGAGCGCGA  CGTAAA<b>TTAC</b>GAGTAAAAGGAGGGAGGAGCATTAAGCCATGCCTACTG
@@ -124,7 +127,7 @@ GGCAGAGCGA    CGTAAATTAC  GAGTAAAGGAGGGGAGAGCATTAAGCATGCCTAAACTG
 GGCAGAGCGCGA  CGTAAATTAC  GAGTAAAAGGAGGGAGGAGCATTAAGCCATGCCTACTG
 GGCAGAGCGCGA  CTAAATTTAC  GAGTAAAGGAGGGAGGAGCATAGCCATGCCTAAACTG
 ```
-And again, grab a _k_-mer from the first sequence:
+We then again grab a _k_-mer from the first sequence:
 <pre>
 GGCAGAGCGA    CGTAAATTAC  GAGTAA<b>AGGA</b>GGGGAGAGCATTAAGCATGCCTAAACTG
 </pre>
@@ -136,7 +139,7 @@ GGCAGAGCGCGA  CTAAATTTAC  GAGTAA<b>AGGA</b>GGG<b>AGGA</b>GCATAGCCATGCCTAAACTG
                           --------------------
                                lookahead
 </pre>
-But this time the _k_-mer was not found once and only once in each sequence, so it's not a safe division point. We jump ahead 10 bp and try again with a new _k_-mer:
+But this time the _k_-mer was not found once and only once in each sequence, so it's _not_ a safe division point. We jump ahead 10 bp and try again with a new _k_-mer:
 <pre>
 GGCAGAGCGA    CGTAAATTAC  GAGTAAAGGAGGGGAG<b>AGCA</b>TTAAGCATGCCTAAACTG
 </pre>
