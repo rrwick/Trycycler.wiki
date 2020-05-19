@@ -27,12 +27,21 @@ Note that the star in that command is a [glob](https://en.wikipedia.org/wiki/Glo
 ```
 trycycler-runner.py partition --cluster_dirs trycycler/cluster_001 trycycler/cluster_007 trycycler/cluster_008 --reads reads.fastq
 ```
+
+
+
 ## Settings
+
+Trycycler partition has the following parameters you can adjust:
+* `--min_aligned_len`: reads with less than this many bases aligned (default = 1000) will be ignored.
+* `--min_read_cov`: reads with less than this percentages of their length covered by alignments (default = 90.0) will be ignored.
+* `--threads`: this is how many threads Trycycler will use for read alignment. It will only affect the speed performance, so you'll probably want to use as many threads as you have available.
+
 
 
 ## Output
 
-After it completes, each of the cluster directories should have a `4_reads.fastq` file which contains its share of the total reads.
+After Trycycler partition completes, each of the cluster directories should have a `4_reads.fastq` file which contains its share of the total reads.
 
 
 
