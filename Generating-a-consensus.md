@@ -1,14 +1,16 @@
+## Requirements
+
+Before this step, you'll need to have run the previous ones. If your cluster directories contain `2_all_seqs.fasta`, `3_msa.fasta` and `4_reads.fastq` files, you should be ready!
+
+
+
+## Concept
+
 The final step of Trycycler is to generate a consensus contig sequence for each cluster. It does this by aligning the reads to each of the contig sequences and computing per-base scores across the contigs. It then makes a consensus sequence built from the highest-scoring sequences in the contigs.
 
 
 
-## Requirements
-
-Before this step, you'll need to have run the previous ones. If your cluster directories contain `2_all_seqs.fasta`, `3_pairwise_alignments` and `4_reads.fastq` files, you should be ready!
-
-
-
-## Run Trycycler consensus
+## Running Trycycler consensus
 
 The Trycycler consensus command must be run separately for each of your good clusters.
 
