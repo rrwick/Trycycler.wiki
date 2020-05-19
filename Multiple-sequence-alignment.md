@@ -31,6 +31,7 @@ trycycler msa --cluster_dir trycycler/cluster_001
 trycycler msa --cluster_dir trycycler/cluster_007
 trycycler msa --cluster_dir trycycler/cluster_008
 ```
+Unlike in previous steps of Trycycler, the msa step is hands-off. I.e. no manual intervention is required – just run it and wait for it to finish. 
 
 Trycycler msa will typically take a few minutes to complete. Longer sequences and larger numbers of sequences will be slower.
 
@@ -147,7 +148,7 @@ GGCAGAGCGCGA  CTAAATTTAC  GAGTAAAGGAGGGAGG<b>AGCA</b>TAGCCATGCCTAAACTG
                           ------------------------------
                                     lookahead
 </pre>
-Once again we failed to find a unique hit, so another 10 bp jump and a new _k_-mer:
+Once again we failed to find a unique hit, so we do another 10 bp jump to get a new _k_-mer:
 <pre>
 GGCAGAGCGA    CGTAAATTAC  GAGTAAAGGAGGGGAGAGCATTAAGC<b>ATGC</b>CTAAACTG
 </pre>
@@ -166,4 +167,4 @@ GGCAGAGCGCGA  CGTAAATTAC  GAGTAAAAGGAGGGAGGAGCATTAAGCCATGC  CTACTG
 GGCAGAGCGCGA  CTAAATTTAC  GAGTAAAGGAGGGAGGAGCATAGCCATGC     CTAAACTG
 ```
 
-In this way, Trycycler msa partitions the sequence in separate chunks while avoiding putting chunk boundaries in ambiguous or repetitive parts of the sequence.
+In this way, Trycycler msa partitions the sequence into separate chunks while avoiding putting chunk boundaries in ambiguous or repetitive parts of the sequence.
