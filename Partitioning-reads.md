@@ -1,6 +1,6 @@
 ## Requirements
 
-Before this step, you'll need to have completed the previous step ([[multiple sequence alignment]]) for each of your good clusters. You'll also need the same long-read set you used in the previous steps.
+Before this step, you'll need to have completed the previous step ([[multiple sequence alignment]]) for each of your good clusters. You'll also need the same long-read set you used in previous steps, which I'll assume is in `reads.fastq.gz`
 
 
 
@@ -18,12 +18,12 @@ This step takes your cluster directories as input, each of which must have the `
 
 Assuming you have deleted all of the bad cluster directories (i.e. the only cluster directories left are the good ones on which you've run Trycycler reconcile), this command would do the trick:
 ```
-trycycler-runner.py partition --cluster_dirs trycycler/cluster_* --reads reads.fastq
+trycycler-runner.py partition --reads reads.fastq.gz --cluster_dirs trycycler/cluster_*
 ```
 
 Note that the star in that command is a [glob](https://en.wikipedia.org/wiki/Glob_(programming)) which will expand to all the cluster directories. You could also explicitly list the cluster directories like this (assuming your good clusters are numbers 1, 7 and 8):
 ```
-trycycler-runner.py partition --cluster_dirs trycycler/cluster_001 trycycler/cluster_007 trycycler/cluster_008 --reads reads.fastq
+trycycler-runner.py partition --reads reads.fastq.gz --cluster_dirs trycycler/cluster_001 trycycler/cluster_007 trycycler/cluster_008
 ```
 
 
