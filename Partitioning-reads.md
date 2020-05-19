@@ -1,6 +1,6 @@
 ## Requirements
 
-Before this step, you'll need to have completed the previous step ([[multiple sequence alignment]]) for each of your good clusters. You'll also need the same long-read set you used in previous steps, which I'll assume is in `reads.fastq.gz`
+Before this step, you'll need to have completed the previous step ([[multiple sequence alignment]]) for each of your good clusters. I.e. each cluster directory should have the `02_all_seqs.fasta` and `3_msa.fasta` files. You'll also need the same long-read set you used in previous steps, which I'll assume is in `reads.fastq.gz`
 
 
 
