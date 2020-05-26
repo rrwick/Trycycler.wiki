@@ -25,6 +25,11 @@ trycycler consensus --cluster_dir trycycler/cluster_008
 
 ## Settings
 
+* `--linear`:
+* `--min_aligned_len`:
+* `--min_read_cov`:
+* `--threads`:
+* `--verbose`:
 
 
 
