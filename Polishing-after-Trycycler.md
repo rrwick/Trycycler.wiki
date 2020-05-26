@@ -5,7 +5,7 @@ You could at this point combine their consensus sequences into a single FASTA fi
 cat trycycler/cluster_*/7_final_consensus.fasta > trycycler/consensus.fasta
 ```
 
-### Medaka
+## Medaka
 
 Assuming your long reads are from an Oxford Nanopore sequencer, you can run [Medaka](https://github.com/nanoporetech/medaka) on Trycycler's consensus sequences to further increase their accuracy. Medaka uses fastq reads as input (as opposed to raw-signal fast5 reads) which makes it easy to run on Trycycler's clusters with partitioned reads. And [last time I checked](https://github.com/rrwick/August-2019-consensus-accuracy-update), Medaka gave the highest-identity results for Nanopore-only assemblies.
 
@@ -25,7 +25,7 @@ cat trycycler/cluster_*/8_medaka.fasta > trycycler/consensus.fasta
 ```
 
 
-### Pilon
+## Pilon
 
 If you also have Illumina reads, then you could use [Pilon](https://github.com/broadinstitute/pilon) to polish more.
 
