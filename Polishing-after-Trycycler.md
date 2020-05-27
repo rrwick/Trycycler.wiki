@@ -1,10 +1,3 @@
-Now that you've finished running Trycycler, you should have a cluster directory for each replicon in your genome, each containing a `7_final_consensus.fasta` file.
-
-You could at this point combine their consensus sequences into a single FASTA file like this:
-```bash
-cat trycycler/cluster_*/7_final_consensus.fasta > trycycler/consensus.fasta
-```
-
 ## Medaka
 
 Assuming your long reads are from an Oxford Nanopore sequencer, you can run [Medaka](https://github.com/nanoporetech/medaka) on Trycycler's consensus sequences to further increase their accuracy. Medaka uses fastq reads as input (as opposed to raw-signal fast5 reads) which makes it easy to run on Trycycler's clusters with partitioned reads. And [last time I checked](https://github.com/rrwick/August-2019-consensus-accuracy-update), Medaka gave the highest-identity results for Nanopore-only assemblies.
