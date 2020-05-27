@@ -27,12 +27,16 @@ cat trycycler/cluster_*/8_medaka.fasta > trycycler/consensus.fasta
 
 ## Pilon
 
-If you also have Illumina reads, then you could use [Pilon](https://github.com/broadinstitute/pilon) to polish more.
+If you also have Illumina reads, then you could use [Pilon](https://github.com/broadinstitute/pilon) to polish more. The following instructions show how I do Pilon-polishing of a Trycycler assembly.
 
-The following instructions show how I do Pilon-polishing of a Trycycler assembly. In addition to Pilon, you'll need [fastp](https://github.com/OpenGene/fastp) for Illumina read QC and [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) for Illumina read alignment.
+Software requirements:
+* [fastp](https://github.com/OpenGene/fastp) for Illumina read QC
+* [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) for Illumina read alignment
+* [Samtools](http://www.htslib.org/) for BAM processing
+* [Pilon](https://github.com/broadinstitute/pilon) for assembly polishing
 
-I assume your inputs are called:
-* `consensus.fasta`: the Trycycler assembly (post-Medaka, if possible) to be polished
+I will assume your inputs are called:
+* `consensus.fasta`: the Trycycler assembly to be polished (post-Medaka if possible)
 * `reads_1.fastq.gz`, `reads_2.fastq.gz`: paired Illumina reads
 
 
@@ -51,7 +55,7 @@ Pilon likes to know whether reads aligned in a proper pair or not, so it's impor
 Paired-end insert sizes (a.k.a. fragment lengths) vary between read sets, so we can do an initial alignment to get an estimate of the typical insert range:
 ```bash
 bowtie2-build consensus.fasta consensus.fasta
-bowtie2 -1 1.fastq.gz -2 2.fastq.gz -x consensus.fasta --fast --threads 8 -I 0 -X 5000 -S insert_size_test.sam
+bowtie2 -1 1.fastq.gz -2 2.fastq.gz -x consensus.fasta --fast --threads 16 -I 0 -X 5000 -S insert_size_test.sam
 ```
 
 Then open a Python3 interpreter (run `python3`) and paste in this code to get the 1st and 99th percentiles of the insert size:
@@ -83,4 +87,53 @@ insert_size_99th = get_percentile(insert_sizes, 99.0)
 print(insert_size_1st, insert_size_99th)
 ```
 
-If you're impatient, you can run this Python code before Bowtie2 finishes, and then kill Bowtie2. I.e. you don't need to align _all_ the reads to get a good estimate of the insert size range.
+If you're feeling impatient, you can run this Python code before Bowtie2 finishes, and then kill Bowtie2. I.e. you don't need to align _all_ the reads to get a good estimate of the insert size range.
+
+Now that you've got your values, you can clean up:
+```bash
+rm *.bt2 insert_size_test.sam
+```
+
+#### Step 3: first round of Pilon polishing
+
+To make it easier to reuse this code, we can set some Bash variables before we start:
+```bash
+before=consensus
+after=round_1
+threads=16      # set to the number of alignment threads you want to use
+insert_min=198  # set to the insert size 1st percentile
+insert_max=663  # set to the insert size 99th percentile
+```
+
+We then perform the read alignments, creating two separate BAMs: one for paired reads and one for unpaired reads:
+```bash
+bowtie2-build "$before".fasta "$before".fasta
+bowtie2 -1 1.fastq.gz -2 2.fastq.gz -x "$before".fasta --threads "$threads" -I "$insert_min" -X "$insert_max" --local --very-sensitive-local | samtools sort > illumina_alignments.bam
+bowtie2 -U u.fastq.gz -x "$before".fasta --threads "$threads" --local --very-sensitive-local | samtools sort > illumina_alignments_u.bam
+samtools index illumina_alignments.bam
+samtools index illumina_alignments_u.bam
+```
+
+We then run Pilon:
+```bash
+pilon --genome "$before".fasta --frags illumina_alignments.bam --unpaired illumina_alignments_u.bam --output "$after" --changes
+```
+
+And clean up:
+```bash
+rm *.bam *.bam.bai *.bt2
+sed -i 's/_pilon//' "$after".fasta  # remove "_pilon" from the FASTA headers
+```
+
+#### Step 4: subsequent rounds of Pilon polishing
+
+You can then do another round of Pilon by changing the `$before` and `$after` variables:
+```bash
+before=round_1
+after=round_2
+```
+And then running the code from step 3 again.
+
+The second round will hopefully produce many fewer changes than the first round (perhaps none at all). You can check this by looking in the `*.changes` files that Pilon makes.
+
+How many rounds of Pilon you run is up to you. You can continue to do polish until Pilon stops making any changes. Assuming your input assembly and read sets are good, this will hopefully happen after just a round or two.
