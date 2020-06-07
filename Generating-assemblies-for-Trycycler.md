@@ -69,9 +69,9 @@ miniasm_and_minipolish.sh sample_03.fastq "$threads" > assembly_03.gfa; any2fast
 miniasm_and_minipolish.sh sample_04.fastq "$threads" > assembly_04.gfa; any2fasta assembly_04.gfa > assemblies/assembly_04.fasta; rm assembly_04.gfa
 miniasm_and_minipolish.sh sample_05.fastq "$threads" > assembly_05.gfa; any2fasta assembly_05.gfa > assemblies/assembly_05.fasta; rm assembly_05.gfa
 
-raven --threads "$threads" sample_06.fastq > assemblies/assembly_06.fasta
-raven --threads "$threads" sample_07.fastq > assemblies/assembly_07.fasta
-raven --threads "$threads" sample_08.fastq > assemblies/assembly_08.fasta
+raven --threads "$threads" sample_06.fastq > assemblies/assembly_06.fasta; rm raven.cereal
+raven --threads "$threads" sample_07.fastq > assemblies/assembly_07.fasta; rm raven.cereal
+raven --threads "$threads" sample_08.fastq > assemblies/assembly_08.fasta; rm raven.cereal
 
 wtdbg2.pl -o a09 -g "$genome_size" -t "$threads" -x ont sample_09.fastq; mv a09.cns.fa assemblies/assembly_09.fasta; rm a09.*
 wtdbg2.pl -o a10 -g "$genome_size" -t "$threads" -x ont sample_10.fastq; mv a10.cns.fa assemblies/assembly_10.fasta; rm a10.*
