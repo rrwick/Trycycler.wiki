@@ -3,9 +3,9 @@ Running Trycycler is a multiple-step process involving four separate Trycycler c
 For a brief overview, check out the [[Quick start]] page.
 
 For more detail:
-* Step 0: [[Generating assemblies for Trycycler]]
-* Step 1: [[Clustering contigs]]
-* Step 2: [[Aligning contigs]]
-* Step 3: [[Multiple sequence alignment]]
-* Step 4: [[Partitioning reads]]
-* Step 5: [[Generating a consensus]]
+* Step 1: [[Generating assemblies for Trycycler]]
+* Step 2: [[Clustering contigs]]
+* Step 3: [[Aligning contigs]]
+* Step 4: [[Multiple sequence alignment]]
+* Step 5: [[Partitioning reads]]
+* Step 6: [[Generating a consensus]]
