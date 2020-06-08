@@ -9,3 +9,4 @@ For more detail:
 * Step 4: [[Multiple sequence alignment]]
 * Step 5: [[Partitioning reads]]
 * Step 6: [[Generating a consensus]]
+* Step 7: [[Polishing after Trycycler]]
