@@ -6,9 +6,9 @@ This page describes how I prepare my assemblies, in case you want to copy me. It
 
 ## Requirements
 
-I'm assuming you have long-read sequencing for your isolate which is of decent depth. Ideally at least 50× but more is better. If you have a read set that's more like 200× depth, that's wonderful!
+I'm assuming you have long-read sequencing for your isolate which is of decent depth. Ideally at least 50×, but more is better. If you have a read set that's more like 200× depth, that's wonderful!
 
-I'm also assuming that your reads are sufficiently long. Practically, this means longer than the longest repeat in the genome, as this will allow most assemblies to reach completion. For many bacterial genomes, the longest repeat will be the ribosomal RNA operon which is ~5 kbp, in which case a read N50 of 10 kbp is great. However, some genomes have much longer repeats and assembly will require longer reads. Overly-long reads rarely cause a problem (and can always be artificially chopped up if they do) so try to get the longest reads you reasonably can.
+I'm also assuming that your reads are sufficiently long. Practically, this means longer than the longest repeat in the genome, as this will allow most assemblies to reach completion. For many bacterial genomes, the longest repeat will be the ribosomal RNA operon which is ~5.5 kbp, in which case a read N50 of 10 kbp is great. However, some genomes have much longer repeats and will require longer reads. Overly-long reads rarely cause a problem, so it's a good strategy to aim for the longest reads you reasonably can.
 
 It will also be handy to know the approximate size of your genome. If you're assembling something novel (i.e. you don't know the genome size), you could do a quick initial assembly at this point to get an estimate.
 
@@ -21,26 +21,28 @@ Finally, you'll need a few tools installed:
 
 ## Some light read QC
 
-As I first step, I usually  do a bit of light QC of the reads. By 'light' I mean that I only want to toss out very bad reads. I would rather keep mediocre reads, as a high read depth will help with the next step.
+As I first step, I usually do a bit of light QC of the reads. By "light" I mean that I only want to toss out very bad reads. I would rather keep mediocre reads, as a high read depth will help with the next step.
 
 Something like this should work:
 ```
 filtlong --min_length 1000 --keep_percent 95 all_reads.fastq.gz > reads.fastq
 ```
-This will discard very short reads (less than 1 kbp) and very bad reads (the worst 5%).
+This will discard short reads (less than 1 kbp) and very bad reads (the worst 5%).
 
 
 ## Random subsamples
 
 Now we want to subsample the reads to make multiple different read sets. We'll make each random subsample about 50× deep, as this is a depth most assemblers handle well. If your input reads are sparse (<50× deep) you might need to reduce that value as appropriate.
 
-First we figure out about how many reads equate to 50× depth:
+First we use some Bash to figure out about how many reads equate to 50× depth:
 ```bash
 target_depth=50
 genome_size=4000000  # change as appropriate for your isolate
 mean_length=$(seqtk comp reads.fastq | awk '{count++; bases += $2} END{print bases/count}')
 read_count=$(echo $target_depth"*"$genome_size"/"$mean_length | bc)
 ```
+
+To check that this worked well, try `echo "$mean_length"` and `echo "$read_count"` to make sure these variables have been set to sensible values.
 
 Then this Bash loop will make 12 randomly-subsampled and shuffled sets, each with the same number of reads:
 ```bash
@@ -54,11 +56,11 @@ Since this used random subsampling, these sets won't be completely independent (
 
 ## Assemblies
 
-There are a number of assemblers you can use, but I like to use [Flye](https://github.com/fenderglass/Flye), [Miniasm+Minipolish](https://github.com/rrwick/Minipolish), [Raven](https://github.com/lbcb-sci/raven) and [Redbean](https://github.com/ruanjue/wtdbg2). They all do well with bacterial genomes and are reasonably fast.
+There are [many different assemblers you can use](https://f1000research.com/articles/8-2138), but I like to use [Flye](https://github.com/fenderglass/Flye), [Miniasm+Minipolish](https://github.com/rrwick/Minipolish), [Raven](https://github.com/lbcb-sci/raven) and [Redbean](https://github.com/ruanjue/wtdbg2). They all do well with bacterial genomes and are reasonably fast.
 
 Since I have 12 subsampled read sets and 4 assemblers, it works to do 3 assemblies with each:
 ```bash
-threads=16
+threads=16  # change as appropriate for your system
 mkdir assemblies
 
 flye --nano-raw sample_00.fastq --genome-size "$genome_size" --threads "$threads" --plasmids --out-dir assembly_00; cp assembly_00/assembly.fasta assemblies/assembly_00.fasta; rm -r assembly_00
