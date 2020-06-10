@@ -3,6 +3,7 @@
 * [[Installation]]
 * [[How to run Trycycler]]
   * [[Quick start]]
+  * [[Illustrated pipeline overview]]
   * Step 1: [[Generating assemblies for Trycycler]]
   * Step 2: [[Clustering contigs]]
   * Step 3: [[Reconciling contigs]]
@@ -10,8 +11,5 @@
   * Step 5: [[Partitioning reads]]
   * Step 6: [[Generating a consensus]]
   * Step 7: [[Polishing after Trycycler]]
-* How Trycycler works
-  * [[Illustrated overview]]
-  * [[Circularisation]]
 * [[Miscellaneous tips]]
 * [[FAQ]]
