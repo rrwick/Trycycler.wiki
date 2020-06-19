@@ -33,7 +33,7 @@ trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_002
 trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_003
 ```
 
-Trycycler msa should take a few minutes to complete – less for small contigs. Longer sequences and larger numbers of sequences will be slower, so a large bacterial chromosome with a lot of input contigs might take 
+Trycycler reconcile should take a few minutes to complete – less for small contigs. Longer sequences and larger numbers of sequences will be slower, so a large bacterial chromosome with a lot of input contigs might take 10 minutes or more.
 
 
 
