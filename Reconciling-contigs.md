@@ -2,7 +2,7 @@
 
 Before running this step, you'll need to have completed the previous one ([[clustering contigs]]). I.e. you should have a Trycycler output directory (which I'll assume is called `trycycler`) with subdirectories for each of your good clusters, each of which contains a `1_contigs` subdirectory.
 
-You'll also need the long-read set you used in the previous step, which I'll assume is in `reads.fastq.gz`.
+You'll also need the long-read set you used in the previous step, which I'll assume is in `reads.fastq`.
 
 
 
@@ -28,9 +28,9 @@ If all goes well, this step will run and complete on its own. However, it may no
 
 The Trycycler reconcile command must be run separately for each of your good clusters. Assuming your good clusters are numbers 1, 7 and 8, these are the commands you would run:
 ```
-trycycler reconcile --reads reads.fastq.gz --cluster_dir trycycler/cluster_001
-trycycler reconcile --reads reads.fastq.gz --cluster_dir trycycler/cluster_007
-trycycler reconcile --reads reads.fastq.gz --cluster_dir trycycler/cluster_008
+trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_001
+trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_007
+trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_008
 ```
 
 Trycycler msa should take a few minutes to complete – less for small contigs. Longer sequences and larger numbers of sequences will be slower, so a large bacterial chromosome with a lot of input contigs might take 
