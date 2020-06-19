@@ -20,7 +20,7 @@ If one of the above commands works for you, then you're done! If not, read on...
 
 ## Pip issues
 
-Above, I used the `pip3` command to ensure that the installation is done with Python 3 (as many systems will have both Python 2 and 3 installed). However, depending on how you've installed your copy of Python 3, you may not have `pip3` and could get an error like `Command 'pip3' not found`. If this happens to you, read on.
+Above, I used the `pip3` command to ensure that the installation is done with Python 3 (as many systems will have both Python 2 and 3 installed). However, depending on how your copy of Python 3 is installed, you may not have `pip3` and could get an error like `Command 'pip3' not found`. If this happens to you, read on.
 
 
 ### Use `pip`
