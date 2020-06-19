@@ -19,9 +19,11 @@ While Trycycler was built to work with circular replicons, it should work fine w
 
 
 
-## Will Trycycler work on large/diploid genomes?
+## Will Trycycler work on eukaryote genomes?
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+The short answer is: probably not. This is because Trycycler assumes that long-read assemblers can at least somewhat reliably assemble your genome to completion, i.e. one contig per replicon without any major misassemblies. In my limited experience with eukaryote genomes, this isn't usually the case, due to genome complexity and/or diploidy.
+
+However, if you have very long, very deep read sets and you _can_ reliably get chromosome-scale contigs, then by all means, give Trycycler a try!
 
 
 
