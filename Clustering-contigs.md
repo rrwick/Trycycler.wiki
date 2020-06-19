@@ -2,7 +2,7 @@
 
 Before this step, you'll need multiple separate assemblies for your isolate (see [[Generating assemblies for Trycycler]]). I will assume they can be found here: `assemblies/*.fasta`.
 
-You'll also need the long-read set for your isolate. I'd recommend using the entire long-read set here, not one of the subsampled sets you used for assembly. However, if you have an enormous number of reads, some filtering might be prudent for the sake of speed performance. I'll assume the reads are in a file named `reads.fastq.gz`.
+You'll also need the long-read set for your isolate. I'd recommend using the entire long-read set here, perhaps with some light QC, but not one of the subsampled sets you used for assembly. However, if you have an enormous number of reads, some more QC filtering might be prudent for the sake of speed performance. I'll assume the reads are in a file named `reads.fastq`.
 
 
 ## Concept
@@ -11,12 +11,14 @@ The goal of this step is to cluster the contigs of your input assemblies into pe
 
 For example, let's assume you're assembling a genome with one chromosome and two plasmids. Ideally, each of your input assemblies would have three contigs (one for each of the replicons), but that may not be the case. Perhaps one of the assemblies is missing a plasmid. Perhaps one of the assemblies has a spurious extra contig. Or perhaps one of the assemblies has accidentally assembled the two plasmids together into a single contig. This step will help you to identify three contig clusters (one per replicon) and exclude any problematic contigs.
 
+If your contigs do _not_ form clear clusters, that indicates that the input assemblies are inconsistent and unreliable. If you find yourself in this situation (struggling to identify which clusters are good and which are bad), then you probably need to get better long-read data (longer and/or deeper) and try again.
+
 
 
 ## Running Trycycler cluster
 
 ```
-trycycler cluster --assemblies assemblies/*.fasta --reads reads.fastq.gz --out_dir trycycler
+trycycler cluster --assemblies assemblies/*.fasta --reads reads.fastq --out_dir trycycler
 ```
 
 This command will carry out complete-linkage clustering of all contig sequences based on their [Mash distance](https://mash.readthedocs.io/en/latest/distances.html).
@@ -29,7 +31,7 @@ Most of the time during Trycycler cluster is spent aligning reads to assemblies 
 
 ## Settings
 
-In addition to the required arguments (input assemblies, long reads and an output directory), there are a few parameters you can tweak:
+In addition to the required arguments (input assemblies, a long-read set and an output directory), there are a few parameters you can tweak:
 * `--min_contig_len`: contigs shorter than this are thrown out on the assumption that they are either incomplete or spurious. The default value is 1000, as plasmids smaller than that are very rare. If you are assembling a genome with exceptionally small plasmids ([e.g. _Variovorax_](https://academic.oup.com/femsec/article/92/4/fiw043/2197854)), you should reduce this value as appropriate.
 * `--min_contig_depth`: this controls how Trycycler filters out contigs with a low read depth. It is a multiple of the mean read depth for the assembly. For example, if an assembly has a mean depth of 90× and this setting is 0.1 (the default), then any contig with <9× depth will be removed.
 * `--distance`: this is the Mash distance threshold used when defining clusters, and the default threshold is 0.01. Smaller thresholds (e.g. 0.005) can result in a larger number of tighter clusters. Larger thresholds (e.g. 0.02) can result in a smaller number of looser clusters.
@@ -60,7 +62,7 @@ If and when you decide that a particular cluster is bad, you should delete its e
 
 ## Clustering examples
 
-I'll show a few examples below so you know what kind of things to expect.
+Since this step involves human judgment, I'll show some examples so you know what kind of things to expect.
 
 #### Example 1
 
@@ -68,7 +70,7 @@ I'll show a few examples below so you know what kind of things to expect.
     <tr>
         <td>
             <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_1.png" alt="Clustering example 1" width="400">
-            This is a tidy clustering example. Every contig falls into one of three tight clusters. Cluster 1 contains long sequences and so probably contains the chromosome. Clusters 2 and 3 have shorter sequences and probably contain plasmids.<br><br>
+            This is a tidy clustering example. Every contig falls into one of three tight clusters. Cluster 1 contains long sequences and so probably is the chromosome. Clusters 2 and 3 have shorter sequences and probably are plasmids.<br><br>
             If you look closely, you'll notice some odd contig lengths in cluster 3: two ~6 kbp, one ~9 kbp and two ~12 kbp. Despite these length differences, they have clustered together reasonably well (i.e. they have very similar <i>k</i>-mers according to Mash). The most likely explanation is that there were some circularisation issues with this plasmid – an unfortunately common problem with small plasmids in long-read assemblies. Perhaps the real plasmid size is ~6 kbp, but some assemblies have duplicated it entirely (to ~12 kbp) and one assembly partially duplicated it (to ~9 kbp). This cluster is okay for now, but the length differences will need to be rectified in the next step (Trycycler reconcile).
         </td>
     </tr>
@@ -147,7 +149,7 @@ I'll show a few examples below so you know what kind of things to expect.
             <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_6.png" alt="Clustering example 7" width="400">
             This is a particularly messy example! The chromosome looks to be in cluster 1, though it's unfortunate that only four of the eight assemblies (A, B, C and D) seem to have assembled it cleanly. The other four (E, F, G and H) have created shorter sequences that fell into clusters 2 and 3.<br><br>
             The rest of the contigs are confusing. While there are some comprehensible parts (cluster 6 looks nice), there is a lot of strangeness going on. For example, cluster 7 contains has tons of representatives, often multiple ones from the same assembly (especially D). It's not clear what's going on here, but I don't like it.<br><br>
-            A case like this raises a lot of questions, so I would back up and see if I can get cleaner assemblies, perhaps by tweaking the assembler parameters or by QCing the input reads. Hopefully some assembly strategy would lead to tighter clusters and give me more confidence to continue.
+            A case like this raises a lot of questions, so I would <i>not</i> proceed with the Trycycler pipeline. Perhaps you could get cleaner assemblies by tweaking the assembler parameters or by QCing the input reads. Or it may be that the reads are insufficient, and longer/deeper sequencing will be required to run Trycycler on this genome.
         </td>
     </tr>
 </table>
