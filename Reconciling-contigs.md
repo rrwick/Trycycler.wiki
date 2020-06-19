@@ -29,8 +29,8 @@ If all goes well, this step will run and complete on its own. However, it may no
 The Trycycler reconcile command must be run separately for each of your good clusters. Assuming your good clusters are numbers 1, 7 and 8, these are the commands you would run:
 ```
 trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_001
-trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_007
-trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_008
+trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_002
+trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_003
 ```
 
 Trycycler msa should take a few minutes to complete – less for small contigs. Longer sequences and larger numbers of sequences will be slower, so a large bacterial chromosome with a lot of input contigs might take 
