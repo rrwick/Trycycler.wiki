@@ -1,6 +1,6 @@
 ## Requirements
 
-Before running this step, you'll need to have completed the previous one ([[clustering contigs]]). I.e. you should have a Trycycler output directory (which I'll assume is called `trycycler`) with subdirectories for each of your good clusters, each of which contains a `1_contigs` subdirectory.
+Before running this step, you'll need to have completed the previous one ([[clustering contigs]]). I.e. you should have a Trycycler output directory (which I'll assume is called `trycycler`) with subdirectories for each of your good clusters, each of which contains a `1_contigs` subdirectory. For convenience, you should probably also have deleted any subdirectories for bad clusters.
 
 You'll also need the long-read set you used in the previous step, which I'll assume is in `reads.fastq`.
 
