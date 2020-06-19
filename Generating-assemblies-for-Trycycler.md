@@ -6,33 +6,33 @@ This page describes how I prepare my assemblies, in case you want to copy me. It
 
 ## Requirements
 
-I'm assuming you have long-read sequencing for your isolate which is of decent depth. Ideally at least 50×, but more is better. If you have a read set that's 200× depth or more, that's wonderful!
+I'm assuming you have long-read sequencing for your isolate which is of decent depth. In the commands below, I assume these are in a file named `input_reads.fastq.gz`. Ideally your reads are at least 100×, but more is better. If you have a read set that's 200× depth or more, that's wonderful! If you have only have 50× depth or less, running Trycycler may be more difficult – you've been warned!
 
-I'm also assuming that your reads are sufficiently long. Practically, this means longer than the longest repeat in the genome, as this will allow most assemblies to reach completion. For many bacterial genomes, the longest repeat will be the ribosomal RNA operon which is ~5.5 kbp, in which case a read N50 of 10 kbp is great. However, some genomes have much longer repeats and will require longer reads. Overly-long reads rarely cause a problem, so it's a good strategy to aim for the longest reads you reasonably can.
+I'm also assuming that your reads are sufficiently long. Practically, this means longer than the longest repeat in the genome, as this will allow most assemblies to reach completion. For many bacterial genomes, the longest repeat will be the ribosomal RNA operon which is ~5.5 kbp, in which case a read N50 of 10 kbp is sufficient. However, some genomes have much longer repeats and will require longer reads. Overly-long reads rarely cause a problem, so you should aim for the longest reads you reasonably can.
 
 It will also be handy to know the approximate size of your genome. If you're assembling something novel (i.e. you don't know the genome size), you could do a quick initial assembly at this point to get an estimate.
 
 Finally, you'll need a few tools installed:
 * [Filtlong](https://github.com/rrwick/Filtlong) for read QC
-* [seqtk](https://github.com/lh3/seqtk) for some basic FASTQ processing
+* [seqtk](https://github.com/lh3/seqtk) for FASTQ processing
 * [any2fasta](https://github.com/tseemann/any2fasta) to convert GFA files to FASTA format
 
 
 
 ## Some light read QC
 
-As I first step, I usually do a bit of light QC of the reads. By "light" I mean that I only want to toss out very bad reads. I would rather keep mediocre reads, as a high read depth will help with the next step.
+As I first step, I usually do a bit of light QC of the reads. By "light" I mean that I only want to toss out very bad reads. I would rather keep mediocre reads as high read depth will help with the next step.
 
 Something like this should work:
 ```
-filtlong --min_length 1000 --keep_percent 95 all_reads.fastq.gz > reads.fastq
+filtlong --min_length 1000 --keep_percent 95 input_reads.fastq.gz > reads.fastq
 ```
 This will discard short reads (less than 1 kbp) and very bad reads (the worst 5%).
 
 
 ## Random subsamples
 
-Now we want to subsample the reads to make multiple different read sets. We'll make each random subsample about 50× deep, as this is a depth most assemblers handle well. If your input reads are sparse (<50× deep) you might need to reduce that value as appropriate.
+Now we want to subsample the QC'd reads to make multiple different read sets. We'll make each random subsample about 50× deep, as this is a depth most assemblers handle well. If your input reads are sparse, you might need to reduce that value.
 
 First we use some Bash to figure out about how many reads equate to 50× depth:
 ```bash
@@ -51,7 +51,7 @@ for i in {00..11}; do
 done
 ```
 
-Since this used random subsampling, these sets won't be completely independent (reads will be shared between them). But the deeper your original set was, the more independent the subsampled sets will be (one reason I encourage deeper sequencing).
+Since this used random subsampling, these sets won't be completely independent (i.e. reads will be shared between them). But the deeper your original set was, the more independent the subsampled sets will be (one reason I encourage deeper sequencing).
 
 
 ## Assemblies
@@ -81,3 +81,8 @@ wtdbg2.pl -o a11 -g "$genome_size" -t "$threads" -x ont sample_11.fastq; mv a11.
 ```
 
 If all went well, you will now have 12 assemblies in FASTA format (`assembly_00.fasta` to `assembly_11.fasta`) in a directory named `assemblies`. These should all be reasonably similar (they are of the same genome) and you're now ready to run Trycycler to make a consensus assembly!
+
+Now that your input assemblies are ready, you no longer need the subsampled reads and can clean them up:
+```bash
+rm sample_*.fastq
+```
