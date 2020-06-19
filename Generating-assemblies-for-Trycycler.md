@@ -1,12 +1,12 @@
 There is no single prescribed way to prepare your assemblies. The goal is to have multiple assemblies (~10 is nice) which are reasonably independent of each other. To achieve this independence, you can use different assemblers and/or different subsets of your reads.
 
-This page describes how I prepare my assemblies, in case you want to copy me. It's not the only way to do this, but I hope it gives you a good starting point.
+This page describes how I prepare my assemblies, in case you want to copy me. It's not the only way to do it, but I hope it gives you a good starting point.
 
 
 
 ## Requirements
 
-I'm assuming you have long-read sequencing for your isolate which is of decent depth. Ideally at least 50×, but more is better. If you have a read set that's more like 200× depth, that's wonderful!
+I'm assuming you have long-read sequencing for your isolate which is of decent depth. Ideally at least 50×, but more is better. If you have a read set that's 200× depth or more, that's wonderful!
 
 I'm also assuming that your reads are sufficiently long. Practically, this means longer than the longest repeat in the genome, as this will allow most assemblies to reach completion. For many bacterial genomes, the longest repeat will be the ribosomal RNA operon which is ~5.5 kbp, in which case a read N50 of 10 kbp is great. However, some genomes have much longer repeats and will require longer reads. Overly-long reads rarely cause a problem, so it's a good strategy to aim for the longest reads you reasonably can.
 
