@@ -1,5 +1,5 @@
 * [[Home]]
-* [[Requirements]]
+* [[Software requirements]]
 * [[Installation]]
 * [[How to run Trycycler]]
   * [[Quick start]]
