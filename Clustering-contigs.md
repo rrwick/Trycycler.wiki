@@ -86,7 +86,10 @@ Since this step involves human judgment, I'll show some examples so you know wha
             <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_2.png" alt="Clustering example 2" width="400">
             Clusters 1 and 3 look pretty solid in this example. However, one contig in cluster 3 (G_ctg3) has a bizarre length compared to the rest of the cluster and will need to be fixed/excluded in the next step (Trycycler reconcile).<br><br>
             Cluster 2 looks okay, though there are two closely-related singleton clusters: 4 and 6. Since clusters 4 and 6 only have one sequence each, my best guess is that they represent fragments or misassemblies of the cluster 2 plasmid and should therefore be excluded. Cluster 5 is distant from everything else and has a low read depth, so it should almost certainly be excluded.<br><br>
-            I would therefore consider clusters 1, 2 and 3 to the be the good clusters in this example. Clusters 4, 5 and 6 should be deleted.
+            I would therefore consider clusters 1, 2 and 3 to the be the good clusters in this example. Clusters 4, 5 and 6 should be deleted:
+<pre><code>rm -r trycycler/cluster_004
+rm -r trycycler/cluster_005
+rm -r trycycler/cluster_006</code></pre>
         </td>
     </tr>
 </table>
@@ -103,7 +106,7 @@ Since this step involves human judgment, I'll show some examples so you know wha
             Cluster 2 has a couple oddities: two of its contigs (E_Utg1 and F_Utg0) didn't group with the others as nicely in the tree, and two others (G_ctg2 and H_ctg2) seem a bit shorter than the rest. You could delete the strange contigs now and reduce the cluster to the four other contigs (A_contig_2, B_contig_3, C_utg000003c and D_utg000003c). Or you could just proceed and see if they cause problems later when running Trycycler reconcile (and delete them then if they do).<br><br>
             Cluster 3 looks good. Its closeness to cluster 2 on the tree probably indicates that the cluster 2 plasmid and cluster 3 plasmid share some sequence in common.<br><br>
             Cluster 4 only has two contigs, but it looks like there are two other contigs (A_contig_6 and B_contig_6) which are close but didn't quite make it into the same cluster. It might be worth rerunning Trycycler cluster with a slightly larger <code>--distance</code> value so those combine into a single cluster of four contigs.<br><br>
-            Clusters 5 and 6 look good, though it's a shame that they don't have more contigs. This isn't too surprising though – small plasmids are sometimes tough for long-read assemblers.
+            Clusters 5 and 6 look okay, though it's a shame that they don't have more contigs. This isn't too surprising though – small plasmids are sometimes tough for long-read assemblers.
         </td>
     </tr>
 </table>
@@ -116,8 +119,8 @@ Since this step involves human judgment, I'll show some examples so you know wha
     <tr>
         <td>
             <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_4.png" alt="Clustering example 4" width="400">
-            Cluster 1 in this example looks good. Cluster 2 is close to cluster 1 but contains a shorter contig (probably an incomplete assembly of the chromosome) and can be thrown out.<br><br>
-            A similar situation has happened with clusters 3 and 7: cluster 3 looks good and cluster 7 is an outgroup with a single shorter contig. I would toss out cluster 7.<br><br>
+            Cluster 1 in this example looks good. Cluster 2 is close to cluster 1 but contains a shorter contig (probably an incomplete assembly of the chromosome) and can be thrown out:<pre><code>rm -r trycycler/cluster_002</code></pre>
+            A similar situation has happened with clusters 3 and 7: cluster 3 looks good and cluster 7 is an outgroup with a single shorter contig. I would toss out cluster 7:<pre><code>rm -r trycycler/cluster_007</code></pre>
             Cluster 4 looks good except that the small plasmid duplication problem has shown up again: two of the contigs are double the length of the other two. These will need to be manually fixed up in the next step (Trycycler reconcile).<br><br>
             Clusters 5 and 6 are interesting. My first guess is that they represent the same plasmid but were just a bit too divergent to cluster together (and again had a length duplication). It would be worth investigating a bit to see if this is indeed the case. If it is, I would try running Trycycler cluster again with a slightly larger <code>--distance</code> value to get those two clusters to combine into one.
         </td>
@@ -132,8 +135,10 @@ Since this step involves human judgment, I'll show some examples so you know wha
     <tr>
         <td>
             <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_5.png" alt="Clustering example 6" width="400">
-            Most of the clusters in this example are clean: 1, 2, 3, 4, 5 and 6 all look pretty good. Cluster 7 looks spurious and I would thrown it out. Cluster 8 looks like a not-quite-right assembly of the cluster 6 
- plasmid, and I'd throw it out as well.<br><br>
+            Most of the clusters in this example are clean: 1, 2, 3, 4, 5 and 6 all look pretty good. Cluster 7 looks spurious and I would throw it out. Cluster 8 looks like a not-quite-right assembly of the cluster 6 
+ plasmid, and I'd throw it out as well:
+<pre><code>rm -r trycycler/cluster_007
+rm -r trycycler/cluster_008</code></pre>
             Cluster 9 is a tricky one. It could be a very small plasmid which only showed up in two of the eight input assemblies, in which case it would be legit. Or it could be that assemblies A and B both created the same spurious nonsense. A closer look at those sequences would be warranted to decide which is the case.
         </td>
     </tr>
