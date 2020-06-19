@@ -1,11 +1,3 @@
-## Canu assembly overlap
-
-Canu usually makes good quality assemblies, but it often produces more start-end overlap than other assemblers. [Read more about this here](https://f1000research.com/articles/8-2138). This is especially true when your read N50 is large, sometimes resulting in start-end overlaps in excess of 50 kbp. And sometimes the overlapping regions of a contig (the start and end) can be of lower sequence quality.
-
-This means that contigs from Canu assemblies often need some sequence trimmed from their start/end in order to make Trycycler reconcile complete successfully. So if your Canu contig isn't working with Trycycler reconcile, you can try deleting some sequence (e.g. a couple kbp) from its start and end, and then try again.
-
-
-
 ## Manually fixing overlap
 
 Replicons sometimes suffer from too much start-end overlap for Trycycler reconcile to continue. E.g. an 18 kbp plasmid which has assembled into a 29 kbp contig (~11 kb of duplicated sequence). For smaller plasmids, a complete doubling of the plasmid is possible. This is most common in Canu and Flye assemblies, but it can happen in other assemblers as well.
