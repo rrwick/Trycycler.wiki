@@ -11,5 +11,4 @@
   * Step 6: [[Generating a consensus]]
   * Step 7: [[Polishing after Trycycler]]
 * [[Illustrated pipeline overview]]
-* [[Miscellaneous tips]]
-* [[FAQ]]
+* [[FAQ and miscellaneous tips]]
