@@ -84,9 +84,9 @@ There are a number of reasons Trycycler reconcile might fail listed below, along
 
 Ideally all the contig sequences will be approximately the same length. Some length variation is normal, due to the accumulation of small indels and/or circularisation problems (missing or duplicated sequence at the starts/ends). Trycycler reconcile will tolerate a bit of length difference, but if there is too much, it will refuse to continue. Similarly, if any of the pairwise Mash distances between contigs is too large, Trycycler reconcile will refuse to continue.
 
-If this happens, the simplest is to just delete the offending contig(s) and run Trycycler reconcile again. This option is good if you have lots of input contigs so the loss of one or two won't be a problem. Alternatively, you can try to repair the offending contig(s). For example, if one contig is too long, you can try to fix it (remove the excess sequence) and try again. See [[manually fixing overlap|Miscellaneous-tips#manually-fixing-overlap]] for suggestions on how this might work.
+If this happens, the simplest is to just delete the offending contig(s) and run Trycycler reconcile again. This option is good if you have lots of input contigs so the loss of one or two won't be a problem. Alternatively, you can try to repair the offending contig(s). For example, if one contig is too long, you can try to fix it (remove the excess sequence) and try again. See [[manually fixing overlap|FAQ-and-miscellaneous-tips#manually-fixing-overlap]] for suggestions on how this might work.
 
-Length problems are especially common with [[Canu assemblies|Miscellaneous-tips#canu-assembly-overlap]] and small plasmids. In small plasmids, a modest absolute amount of overlap can create a very large amount of relative overlap, and some assemblers will occasionally duplicate an entire small plasmid sequence in a single contig, making it twice as long as it should be.
+Length problems are especially common with [[Canu assemblies|FAQ-and-miscellaneous-tips#what-about-canu]] and small plasmids. In small plasmids, a modest absolute amount of overlap can create a very large amount of relative overlap, and some assemblers will occasionally duplicate an entire small plasmid sequence in a single contig, making it twice as long as it should be.
 
 
 #### Unable to circularise
