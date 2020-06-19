@@ -12,18 +12,18 @@ So if your read set is particularly challenging to assemble (e.g. it has lots of
 
 
 
+## Will Trycycler work on eukaryote genomes?
+
+The short answer is: probably not. This is related to the previous question – Trycycler assumes that long-read assemblers can at least somewhat reliably assemble your genome to completion, i.e. one contig per replicon without any major misassemblies. In my limited experience with eukaryote genomes, this is usually not the case, due to genome complexity and/or diploidy.
+
+However, if you have very long, very deep read sets and you _can_ reliably get chromosome-scale contigs, then by all means, give Trycycler a try!
+
+
+
 
 ## How do I run Trycycler on linear replicons?
 
 While Trycycler was built to work with circular replicons, it should work fine with linear replicons too! Just use the `--linear` option when running `trycycler reconcile` and `trycycler consensus`. However, if your replicon is linear, you'll probably want to ensure consistent start and end sequences after running `trycycler cluster` and before running `trycycler reconcile`. This will ensure that none of the contig-to-contig alignments start or end with a large indel.
-
-
-
-## Will Trycycler work on eukaryote genomes?
-
-The short answer is: probably not. This is because Trycycler assumes that long-read assemblers can at least somewhat reliably assemble your genome to completion, i.e. one contig per replicon without any major misassemblies. In my limited experience with eukaryote genomes, this isn't usually the case, due to genome complexity and/or diploidy.
-
-However, if you have very long, very deep read sets and you _can_ reliably get chromosome-scale contigs, then by all means, give Trycycler a try!
 
 
 
