@@ -73,9 +73,9 @@ When finished, Trycycler reconcile will make `2_all_seqs.fasta` in the cluster d
 
 ## Manual intervention
 
-Trycycler reconcile may not complete successfully, in which case you will have to intervene and run it again. Usually this means simply excluding whichever contig is causing the problem (by deleting its FASTA file from the `1_contigs` directory) and running `trycycler reconcile` again with the remaining contigs. E.g. if you have eight input contigs for a cluster and one is preventing `trycycler reconcile` from completing (for one of the reasons listed below) you can just delete it and run `trycycler reconcile` with the remaining seven contigs.
+Trycycler reconcile may not complete successfully, in which case you will have to intervene and run it again. Often this simply means excluding whichever contig is causing the problem (by deleting its FASTA file from the `1_contigs` directory) and running `trycycler reconcile` again with the remaining contigs. E.g. if you have eight input contigs for a cluster and one is preventing `trycycler reconcile` from completing (for one of the reasons listed below) you can delete it and run `trycycler reconcile` with the remaining seven contigs. Note that if you don't want to literally _delete_ a contig (perhaps so you can change your mind later), it's sufficient to rename it so that it doesn't end with `.fasta`, e.g. changing `A_contig_1.fasta` to `A_contig_1.excluded`.
 
-Don't let this worry you – throwing out troublesome contigs at this step is normal. One of the reasons you prepared so many redundant assemblies was so you could have enough contigs in our clusters that losing one or two is not a problem.
+Don't let this worry you – throwing out troublesome contigs at this step is normal. One of the reasons you prepared so many redundant assemblies was so you could have enough contigs in your clusters that losing one or two would not be a problem.
 
 There are a number of reasons Trycycler reconcile might fail listed below, along with possible actions to take:
 
@@ -93,6 +93,9 @@ Length problems are especially common with [[Canu assemblies|FAQ-and-miscellaneo
 
 Trycycler reconcile will try to circularise each contig using the other contigs as a reference. It does this by looking for the contig's start and end sequences in the other contig and then deciding if it needs to add or remove sequence to make it circular. If Trycycler reconcile cannot find the start/end sequences in other contigs or if it find multiple instances of those sequences, it will not be able to continue.
 
+How you proceed will depend on the reason for circularisation failure. Excluding the offending contig is an option, especially if you have a large number of contigs. If you _don't_ have a lot of contigs and would therefore rather not discard anything you don't have to, then you can try to repair the circularisation. Sometimes a contig will contain junky sequence at its start/end, so trimming some sequence will allow Trycycler to continue. And sometimes adjusting the `add_seq` or `trim_seq` settings will allow Trycycler to continue.
+
+
 
 #### Failed final check
 
@@ -103,11 +106,11 @@ If this happens, you have two options. If one sequence in particular is causing 
 
 ## Ideal number of contigs
 
-You should aim to have around four to six contigs left after running Trycycler align. Less than that (two or three) will not provide as many variants for the next steps and may affect your consensus sequence quality. More than that (nine or more) is excessive and probably won't be of any benefit.
+You should aim to have around four to eight contigs left after running Trycycler align. Less than that (two or three) will not provide as many variants for the next steps and may affect your consensus sequence quality. More than that (nine or more) is excessive and probably won't be of any benefit.
 
-If you have too few contigs for your cluster, you might want to consider going back to the start and generating more input assemblies.
+If you have too few contigs for your cluster, you might want to consider going back to the start of the pipeline and generating more input assemblies.
 
-If you have too many contigs, you can delete some of the worst ones. Use Trycycler reconcile's final check to guide you: delete the contigs with the lowest identities and largest indels relative to the other contigs.
+If you have plenty of contigs, you can delete some of the worst ones. Use Trycycler reconcile's final check to guide you: delete the contigs with the lowest identities and largest indels relative to the other contigs.
 
 For example, consider a Trycycler reconcile run where the final results look like this:
 ```
