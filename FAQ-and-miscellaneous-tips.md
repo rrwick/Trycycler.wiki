@@ -1,3 +1,13 @@
+## Human judgement and manual intervention
+
+Some steps of Trycycler are _not_ fully automatic. I.e. they require the user to think about the results and possibly manually change things. Specifically, there are two main points in the Trycycler pipeline where judgement/intervention are needed. The first is after the [[Clustering contigs]] step, where users must decide which clusters are "real" (correspond to a replicon in the genome) and which are not. The second is during the [[Reconciling contigs]] step, where users may have to: exclude certain contigs, manually repair circularisation issues or adjust settings.
+
+To make effective judgement calls, it's important that users understand what Trycycler is doing in these steps. To that end, Trycycler's output contains explanatory text and recommendations for how to proceed.
+
+While a fully automatic Trycycler would certainly be nice, I don't know if it's possible. Trycycler, at least in its current state, is not a tool for high-throughput assembly of lots of bacterial genomes. Rather, it's a tool for meticulously getting an assembly just right.
+
+
+
 ## Can Trycycler help me to assemble my difficult genome?
 
 You should think of Trycycler as a tool that helps you take a genome which is reasonably easy to assemble and make it as perfect as possible. It's _not_ a tool that helps you to take a very difficult genome and get it assembled.
