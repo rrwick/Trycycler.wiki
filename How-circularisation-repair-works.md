@@ -47,7 +47,7 @@ Conversely, sequence A's start might come well before sequence A's end in sequen
 
 <p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/circularisation_6_multiple_hits.png" alt="Circularisation - multiple hits" width="50%"></p>
 
-If sequence A's start and end are found in multiple places in sequence B, this will also cause Trycycler to fail circularisation. This suggests that sequence A begins/end in a repeat sequence – not necessarily a problem with the assembly but it does make circularisation difficult. Trycycler can sometimes resolve this (by trimming sequence A's start/end) but not always. In cases where multiple hits cause a circularisation failure, simply excluding sequence A is probably in order.
+If sequence A's start and end are found in multiple places in sequence B, this will also cause Trycycler to fail circularisation. This suggests that sequence A begins/end in a repeat sequence – not necessarily a problem with the assembly but it does make circularisation difficult. In such cases, simply excluding sequence A is probably in order.
 
 
 ### Failed circularisation – missing hits
