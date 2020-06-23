@@ -57,6 +57,13 @@ If sequence A's start or end is found in multiple places in sequence B, this wil
 If sequence A start or end is not found in sequence B, that will also cause a failure to circularise. This suggests that either sequence A contains spurious sequence or sequence B contains missing sequence. When this causes a circularisation failure, it's best to exclude sequence A.
 
 
+### Failed circularisation – same start/end
+
+<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/circularisation_8_same_start_end.png" alt="Circularisation - same start/end" width="50%"></p>
+
+If sequence A and sequence B have the same start/end, then there is no information for fixing A's circularisation.
+
+
 ## Choosing the best circularisation
 
 Trycycler will conduct all pairwise circularisation. For example, if you have 4 input assemblies (A, B, C and D), Trycycler will attempt to circularise sequence A using sequences B, C and D. It will attempt to circularise sequence B using sequences A, C and D. And so on.
