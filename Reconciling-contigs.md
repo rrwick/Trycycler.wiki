@@ -95,6 +95,8 @@ Trycycler reconcile will try to circularise each contig using the other contigs 
 
 How you proceed will depend on the reason for circularisation failure. Excluding the offending contig is an option, especially if you have a large number of contigs. If you _don't_ have a lot of contigs and would therefore rather not discard anything you don't have to, then you can try to repair the circularisation. Sometimes a contig will contain junky sequence at its start/end, so trimming some sequence will allow Trycycler to continue. And sometimes adjusting the `add_seq` or `trim_seq` settings will allow Trycycler to continue.
 
+Having an understanding of how Trycycler repairs circularisation may be of use here, so check out this page: [[How circularisation repair works]].
+
 
 
 #### Failed final check
