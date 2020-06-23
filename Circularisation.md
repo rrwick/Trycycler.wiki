@@ -3,9 +3,9 @@ Most bacterial replicons are circular, which is relevant for Trycycler in two wa
 
 ## Clean circularisation
 
-Trycycler attempts to circularise each contig sequence using each of the other sequences as a reference. Specifically, it searches for the start and end of the contig sequence in the other sequences and uses that to determine whether the contig is already circular, needs sequence added or needs sequence removed.
+Trycycler attempts to circularise each contig sequence using each of the other sequences as a reference. Specifically, it searches for the start and end of the contig in the other sequences and uses that to determine whether the contig is already circular, needs sequence added or needs sequence removed.
 
-In the following examples, sequence A is the one we are trying to circularise and sequence B is the reference sequence.
+In the following examples, sequence A is the one we are trying to circularise and sequence B is the other reference sequence.
 
 
 ### Already circular
@@ -47,7 +47,7 @@ Conversely, sequence A's start might come well before sequence A's end in sequen
 
 <p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/circularisation_6_multiple_hits.png" alt="Circularisation - multiple hits" width="50%"></p>
 
-If sequence A's start or end is found in multiple places in sequence B, this will also cause Trycycler to fail circularisation. This suggests that sequence A begins/end with a repeat sequence – not necessarily a problem with the assembly but it does make circularisation difficult. Trycycler can sometimes resolve this (by trimming sequence A's start/end) but not always. In cases where multiple hits cause a circularisation failure, simply excluding sequence A is probably in order.
+If sequence A's start and end are found in multiple places in sequence B, this will also cause Trycycler to fail circularisation. This suggests that sequence A begins/end in a repeat sequence – not necessarily a problem with the assembly but it does make circularisation difficult. Trycycler can sometimes resolve this (by trimming sequence A's start/end) but not always. In cases where multiple hits cause a circularisation failure, simply excluding sequence A is probably in order.
 
 
 ### Failed circularisation – missing hits
@@ -61,7 +61,7 @@ If sequence A start or end is not found in sequence B, that will also cause a fa
 
 <p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/circularisation_8_same_start_end.png" alt="Circularisation - same start/end" width="50%"></p>
 
-If sequence A and sequence B have the same start/end, then there is no information for fixing A's circularisation.
+If sequence A and sequence B have the same start/end, then there is no information for fixing A's circularisation. This sometimes happens with two input assemblies from the same assembler. It's usually not a problem, as sequence A's circularisation be repaired using one of the other sequences instead.
 
 
 ## Choosing the best circularisation
