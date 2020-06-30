@@ -16,7 +16,7 @@ So imagine that you've done long-read sequencing of a bacterial isolate and asse
 Trycycler is a tool that takes as input multiple separate long-read assemblies of the same genome (e.g. from different assemblers and/or different subsets of the input reads) and produces a _consensus_ long-read assembly.
 
 In brief, Trycycler does the following:
-* Clusters the contig sequences, so the user can distinguish real contigs (i.e. those that correspond to an entire replicon) from spurious and/or incomplete contigs.
+* Clusters the contig sequences, so the user can distinguish nice and complete contigs (i.e. those that correspond to an entire replicon) from spurious and/or incomplete contigs.
 * Reconciles the alternative contig sequences with each other and repairs circularisation issues.
 * Performs a multiple sequence alignment (MSA) of the alternative sequences.
 * Constructs a consensus sequence from the MSA by choosing between alternative options where the sequences differ.
