@@ -11,5 +11,6 @@
   * Step 6: [[Generating a consensus]]
   * Step 7: [[Polishing after Trycycler]]
 * [[Illustrated pipeline overview]]
+* [[Demo datasets]]
 * [[How circularisation repair works]]
 * [[FAQ and miscellaneous tips]]
