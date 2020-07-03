@@ -8,6 +8,14 @@ While a fully automatic Trycycler would certainly be nice, I don't know if it's 
 
 
 
+## How do I run Trycycler on linear replicons?
+
+While Trycycler was mainly built to work with circular replicons, it can work with linear replicons too! Just use the `--linear` option when running `trycycler reconcile` and `trycycler consensus`.
+
+The main problem you might encounter is having to _know_ that your replicon is linear before you begin. For some species (e.g. _Borrelia burgdorferi_), the linear nature of replicon might be known in advance, which makes things easier. But if your genome has a linear plasmid that you weren't aware of in advance, it could be harder. Your first clue will likely be that the corresponding contig cluster will fail to circularise when running `trycycler reconcile`. If this happens, you should dig deeper (e.g. examining a short-read assembly graph in [Bandage](https://github.com/rrwick/Bandage)) to decide whether or not the replicon is linear.
+
+
+
 ## Can Trycycler help me to assemble my difficult genome?
 
 You should think of Trycycler as a tool that helps you take a genome which is reasonably easy to assemble and make it as perfect as possible. It's _not_ a tool that helps you to take a very difficult genome and get it assembled.
@@ -21,13 +29,6 @@ So if your read set is particularly challenging to assemble (e.g. it has lots of
 The short answer is: probably not. This is related to the previous question – Trycycler assumes that long-read assemblers can at least somewhat reliably assemble your genome to completion, i.e. one contig per replicon without any major misassemblies. In my limited experience with eukaryote genomes, this is usually not the case, due to genome complexity and/or diploidy.
 
 However, if you have very long, very deep read sets and you _can_ reliably get chromosome-scale contigs, then by all means, give Trycycler a try!
-
-
-
-
-## How do I run Trycycler on linear replicons?
-
-While Trycycler was mainly built to work with circular replicons, it should work fine with linear replicons too! Just use the `--linear` option when running `trycycler reconcile` and `trycycler consensus`. However, if your replicon is linear, you'll probably want to ensure consistent start and end sequences after running `trycycler cluster` and before running `trycycler reconcile`. This will ensure that none of the contig-to-contig alignments start or end with a large indel.
 
 
 
