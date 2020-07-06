@@ -1,5 +1,6 @@
 Starting Trycycler reconcile (2020-07-06 14:11:40)
-    Trycycler reconcile is a tool for reconciling multiple alternative contigs with each other.
+    Trycycler reconcile is a tool for reconciling multiple alternative contigs
+with each other.
 
 Input reads: reads.fastq.gz
   size = 216,246,191 bytes
@@ -21,8 +22,10 @@ Checking required software:
 
 
 Initial check of contigs (2020-07-06 14:11:40)
-    Before proceeding, Trycycler ensures that the input contigs appear sufficiently close to each other to make a consensus. If not, the
-program will quit and the user must fix the input contigs (make them more similar to each other) or exclude some before trying again.
+    Before proceeding, Trycycler ensures that the input contigs appear
+sufficiently close to each other to make a consensus. If not, the program will
+quit and the user must fix the input contigs (make them more similar to each
+other) or exclude some before trying again.
 
 Relative sequence lengths:
   A_contig_2:   1.000  0.999  0.999  1.001  1.000  1.000  0.999  0.999  1.000  0.999
@@ -52,9 +55,10 @@ Contigs have passed the initial check - they seem sufficiently close to reconcil
 
 
 Normalising strands (2020-07-06 14:11:41)
-    In this step, Trycycler ensures that all sequences are on the same strand. It does this by first finding a sequence that occurs once in
-each contig and then flipping any of the contigs (converting to their reverse complement sequence) which have this sequence on the negative
-strand.
+    In this step, Trycycler ensures that all sequences are on the same strand.
+It does this by first finding a sequence that occurs once in each contig and
+then flipping any of the contigs (converting to their reverse complement
+sequence) which have this sequence on the negative strand.
 
 Randomly-chosen common sequence:
   TTATCCTCAGAAGTTTATGCACTTTCTACAAGAGTACATCGGTCAACGAA
@@ -76,10 +80,14 @@ J_utg000002c: + strand (using original sequence)
 
 
 Circularisation (2020-07-06 14:11:41)
-    Trycycler now compares the contigs to each other to repair any circularisation issues. After this step, each sequence should be cleanly
-circularised - i.e. the first base in the contig immediately follows the last base. Each contig will be circularised by looking for the
-position of its start and end in the other contigs. If necessary, additional sequence will be added or duplicated sequence will be removed.
-If there are multiple possible ways to fix a contig's circularisation, then Trycycler will use read alignments to choose the best one.
+    Trycycler now compares the contigs to each other to repair any
+circularisation issues. After this step, each sequence should be cleanly
+circularised - i.e. the first base in the contig immediately follows the last
+base. Each contig will be circularised by looking for the position of its start
+and end in the other contigs. If necessary, additional sequence will be added
+or duplicated sequence will be removed. If there are multiple possible ways to
+fix a contig's circularisation, then Trycycler will use read alignments to
+choose the best one.
 
 Circularising A_contig_2:
   using B_contig_2:
@@ -293,9 +301,11 @@ Circularising J_utg000002c:
 
 
 Finding starting sequence (2020-07-06 14:11:43)
-    In this step, Trycycler finds a sequence to use as a starting point for each of the contigs. This can be a standard starting point
-(e.g. the dnaA gene) or if one is not found, then a randomly-chosen unique sequence will be used. If necessary, the sequences will be
-flipped (converted to their reverse complement sequence) to ensure that the starting sequence is on the positive strand.
+    In this step, Trycycler finds a sequence to use as a starting point for
+each of the contigs. This can be a standard starting point (e.g. the dnaA gene)
+or if one is not found, then a randomly-chosen unique sequence will be used. If
+necessary, the sequences will be flipped (converted to their reverse complement
+sequence) to ensure that the starting sequence is on the positive strand.
 
 Looking for known starting sequences in each contig...
 
@@ -321,9 +331,11 @@ J_utg000002c: + strand (using original sequence)
 
 
 Rotating contigs to starting sequence (2020-07-06 14:11:44)
-    For a circular contig, any point in the sequence is a valid starting position and it can thus be 'rotated' by moving sequence from the
-contig start to the contig end. In this step, Trycycler rotates each contig such that it begins with the starting sequence, ensuring that
-all contigs begin and end together so they can be aligned to each other.
+    For a circular contig, any point in the sequence is a valid starting
+position and it can thus be 'rotated' by moving sequence from the contig start
+to the contig end. In this step, Trycycler rotates each contig such that it
+begins with the starting sequence, ensuring that all contigs begin and end
+together so they can be aligned to each other.
 
 A_contig_2: rotating by 1,831 bp
    CAGAAGTTTATGCACTTTCT...GGATTATTATAACTTATCCT (7,504 bp)
@@ -357,9 +369,11 @@ J_utg000002c: rotating by 638 bp
 
 
 Pairwise global alignments (2020-07-06 14:11:44)
-    Trycycler uses the edlib aligner to get global alignments between all pairs of sequences. This can help you to spot any problematic
-sequences that should be excluded before continuing. If you see any sequences with notably worse identities or max indels, you can remove
-them (delete the contig's FASTA) and run this command again.
+    Trycycler uses the edlib aligner to get global alignments between all pairs
+of sequences. This can help you to spot any problematic sequences that should
+be excluded before continuing. If you see any sequences with notably worse
+identities or max indels, you can remove them (delete the contig's FASTA) and
+run this command again.
 
   A_contig_2 vs B_contig_2...   99.91% identity, max indel = 1
   A_contig_2 vs C_contig_2...   99.89% identity, max indel = 2
@@ -433,6 +447,7 @@ Maximum insertion/deletion sizes:
 
 
 Finished! (2020-07-06 14:11:44)
-    All contig sequences are now reconciled and ready for the next step in the pipeline: trycycler msa.
+    All contig sequences are now reconciled and ready for the next step in the
+pipeline: trycycler msa.
 
 Saving sequences to file: trycycler/cluster_002/2_all_seqs.fasta
