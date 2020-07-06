@@ -49,7 +49,7 @@ All of these steps ran without any problem!
 
 I then concatenated each cluster's consensus into a single FASTA for the genome:
 ```
-cat trycycler/cluster_*/7_final_consensus.fasta > assembly.fastas
+cat trycycler/cluster_*/7_final_consensus.fasta > assembly.fasta
 ```
 
 
