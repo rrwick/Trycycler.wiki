@@ -1,7 +1,6 @@
-
-[93m[1m[4mStarting Trycycler reconcile[0m [2m(2020-07-06 14:10:17)[0m
-[2m    Trycycler reconcile is a tool for reconciling multiple alternative contigs[0m
-[2mwith each other.[0m
+Starting Trycycler reconcile (2020-07-06 14:10:17)
+    Trycycler reconcile is a tool for reconciling multiple alternative contigs
+with each other.
 
 Input reads: reads.fastq.gz
   size = 216,246,191 bytes
@@ -22,44 +21,44 @@ Checking required software:
   minimap2: v2.17-r954-dirty
 
 
-[93m[1m[4mInitial check of contigs[0m [2m(2020-07-06 14:10:17)[0m
-[2m    Before proceeding, Trycycler ensures that the input contigs appear[0m
-[2msufficiently close to each other to make a consensus. If not, the program will[0m
-[2mquit and the user must fix the input contigs (make them more similar to each[0m
-[2mother) or exclude some before trying again.[0m
+Initial check of contigs (2020-07-06 14:10:17)
+    Before proceeding, Trycycler ensures that the input contigs appear
+sufficiently close to each other to make a consensus. If not, the program will
+quit and the user must fix the input contigs (make them more similar to each
+other) or exclude some before trying again.
 
 Relative sequence lengths:
-  A_contig_1:   [2m1.000[0m  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000
-  B_contig_1:   1.000  [2m1.000[0m  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000
-  C_contig_1:   1.000  1.000  [2m1.000[0m  1.000  1.000  1.000  1.000  1.000  1.000  1.000
-  D_contig_1:   1.000  1.000  1.000  [2m1.000[0m  1.000  1.000  1.000  1.000  1.000  1.000
-  E_contig_1:   1.000  1.000  1.000  1.000  [2m1.000[0m  1.000  1.000  1.000  1.000  1.000
-  F_utg000001c: 1.000  1.000  1.000  1.000  1.000  [2m1.000[0m  1.000  1.000  1.000  1.000
-  G_utg000001c: 1.000  1.000  1.000  1.000  1.000  1.000  [2m1.000[0m  1.000  1.000  1.000
-  H_utg000001c: 1.000  1.000  1.000  1.000  1.000  1.000  1.000  [2m1.000[0m  1.000  1.000
-  I_utg000001c: 1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  [2m1.000[0m  1.000
-  J_utg000001c: 1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  [2m1.000[0m
+  A_contig_1:   1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000
+  B_contig_1:   1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000
+  C_contig_1:   1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000
+  D_contig_1:   1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000
+  E_contig_1:   1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000
+  F_utg000001c: 1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000
+  G_utg000001c: 1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000
+  H_utg000001c: 1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000
+  I_utg000001c: 1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000
+  J_utg000001c: 1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000
 
 Mash distances:
-  A_contig_1:   [2m0.000[0m  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
-  B_contig_1:   0.000  [2m0.000[0m  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
-  C_contig_1:   0.000  0.000  [2m0.000[0m  0.000  0.000  0.000  0.000  0.000  0.000  0.000
-  D_contig_1:   0.000  0.000  0.000  [2m0.000[0m  0.000  0.000  0.000  0.000  0.000  0.000
-  E_contig_1:   0.000  0.000  0.000  0.000  [2m0.000[0m  0.000  0.000  0.000  0.000  0.000
-  F_utg000001c: 0.000  0.000  0.000  0.000  0.000  [2m0.000[0m  0.000  0.000  0.000  0.000
-  G_utg000001c: 0.000  0.000  0.000  0.000  0.000  0.000  [2m0.000[0m  0.000  0.000  0.000
-  H_utg000001c: 0.000  0.000  0.000  0.000  0.000  0.000  0.000  [2m0.000[0m  0.000  0.000
-  I_utg000001c: 0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  [2m0.000[0m  0.000
-  J_utg000001c: 0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  [2m0.000[0m
+  A_contig_1:   0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+  B_contig_1:   0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+  C_contig_1:   0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+  D_contig_1:   0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+  E_contig_1:   0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+  F_utg000001c: 0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+  G_utg000001c: 0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+  H_utg000001c: 0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+  I_utg000001c: 0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+  J_utg000001c: 0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
 
 Contigs have passed the initial check - they seem sufficiently close to reconcile.
 
 
-[93m[1m[4mNormalising strands[0m [2m(2020-07-06 14:10:20)[0m
-[2m    In this step, Trycycler ensures that all sequences are on the same strand.[0m
-[2mIt does this by first finding a sequence that occurs once in each contig and[0m
-[2mthen flipping any of the contigs (converting to their reverse complement[0m
-[2msequence) which have this sequence on the negative strand.[0m
+Normalising strands (2020-07-06 14:10:20)
+    In this step, Trycycler ensures that all sequences are on the same strand.
+It does this by first finding a sequence that occurs once in each contig and
+then flipping any of the contigs (converting to their reverse complement
+sequence) which have this sequence on the negative strand.
 
 Randomly-chosen common sequence:
   CTCAATTTCTACCGCATAGGGATACTTATCGGAAGAAAGAGGATTGTGGA
@@ -80,15 +79,15 @@ I_utg000001c: - strand (using reverse complement)
 J_utg000001c: - strand (using reverse complement)
 
 
-[93m[1m[4mCircularisation[0m [2m(2020-07-06 14:10:22)[0m
-[2m    Trycycler now compares the contigs to each other to repair any[0m
-[2mcircularisation issues. After this step, each sequence should be cleanly[0m
-[2mcircularised - i.e. the first base in the contig immediately follows the last[0m
-[2mbase. Each contig will be circularised by looking for the position of its start[0m
-[2mand end in the other contigs. If necessary, additional sequence will be added[0m
-[2mor duplicated sequence will be removed. If there are multiple possible ways to[0m
-[2mfix a contig's circularisation, then Trycycler will use read alignments to[0m
-[2mchoose the best one.[0m
+Circularisation (2020-07-06 14:10:22)
+    Trycycler now compares the contigs to each other to repair any
+circularisation issues. After this step, each sequence should be cleanly
+circularised - i.e. the first base in the contig immediately follows the last
+base. Each contig will be circularised by looking for the position of its start
+and end in the other contigs. If necessary, additional sequence will be added
+or duplicated sequence will be removed. If there are multiple possible ways to
+fix a contig's circularisation, then Trycycler will use read alignments to
+choose the best one.
 
 Circularising A_contig_1:
   using B_contig_1:
@@ -306,12 +305,12 @@ Circularising J_utg000001c:
   circularisation complete (1,044,416 bp)
 
 
-[93m[1m[4mFinding starting sequence[0m [2m(2020-07-06 14:10:58)[0m
-[2m    In this step, Trycycler finds a sequence to use as a starting point for[0m
-[2meach of the contigs. This can be a standard starting point (e.g. the dnaA gene)[0m
-[2mor if one is not found, then a randomly-chosen unique sequence will be used. If[0m
-[2mnecessary, the sequences will be flipped (converted to their reverse complement[0m
-[2msequence) to ensure that the starting sequence is on the positive strand.[0m
+Finding starting sequence (2020-07-06 14:10:58)
+    In this step, Trycycler finds a sequence to use as a starting point for
+each of the contigs. This can be a standard starting point (e.g. the dnaA gene)
+or if one is not found, then a randomly-chosen unique sequence will be used. If
+necessary, the sequences will be flipped (converted to their reverse complement
+sequence) to ensure that the starting sequence is on the positive strand.
 
 Looking for known starting sequences in each contig...
 
@@ -330,12 +329,12 @@ I_utg000001c: - strand (using reverse complement)
 J_utg000001c: - strand (using reverse complement)
 
 
-[93m[1m[4mRotating contigs to starting sequence[0m [2m(2020-07-06 14:11:01)[0m
-[2m    For a circular contig, any point in the sequence is a valid starting[0m
-[2mposition and it can thus be 'rotated' by moving sequence from the contig start[0m
-[2mto the contig end. In this step, Trycycler rotates each contig such that it[0m
-[2mbegins with the starting sequence, ensuring that all contigs begin and end[0m
-[2mtogether so they can be aligned to each other.[0m
+Rotating contigs to starting sequence (2020-07-06 14:11:01)
+    For a circular contig, any point in the sequence is a valid starting
+position and it can thus be 'rotated' by moving sequence from the contig start
+to the contig end. In this step, Trycycler rotates each contig such that it
+begins with the starting sequence, ensuring that all contigs begin and end
+together so they can be aligned to each other.
 
 A_contig_1: rotating by 578,391 bp
    ATGCGAGCTTGGGAAGAGTT...TATTTAGCTGAGATAGTTTT (1,044,291 bp)
@@ -368,12 +367,12 @@ J_utg000001c: rotating by 991,401 bp
    ATGCGAGCTTGGGAAGAGTT...TATTTAGCTGAGATAGTTTT (1,044,416 bp)
 
 
-[93m[1m[4mPairwise global alignments[0m [2m(2020-07-06 14:11:02)[0m
-[2m    Trycycler uses the edlib aligner to get global alignments between all pairs[0m
-[2mof sequences. This can help you to spot any problematic sequences that should[0m
-[2mbe excluded before continuing. If you see any sequences with notably worse[0m
-[2midentities or max indels, you can remove them (delete the contig's FASTA) and[0m
-[2mrun this command again.[0m
+Pairwise global alignments (2020-07-06 14:11:02)
+    Trycycler uses the edlib aligner to get global alignments between all pairs
+of sequences. This can help you to spot any problematic sequences that should
+be excluded before continuing. If you see any sequences with notably worse
+identities or max indels, you can remove them (delete the contig's FASTA) and
+run this command again.
 
   A_contig_1 vs B_contig_1...   99.98% identity, max indel = 2
   A_contig_1 vs C_contig_1...   99.98% identity, max indel = 2
@@ -422,33 +421,32 @@ H_utg000001c vs J_utg000001c... 99.99% identity, max indel = 3
 I_utg000001c vs J_utg000001c... 99.99% identity, max indel = 3
 
 Pairwise identities:
-  A_contig_1:   [2m100.00%[0m   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%
-  B_contig_1:    99.98%  [2m100.00%[0m   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%
-  C_contig_1:    99.98%   99.98%  [2m100.00%[0m   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%
-  D_contig_1:    99.98%   99.98%   99.98%  [2m100.00%[0m   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%
-  E_contig_1:    99.98%   99.98%   99.98%   99.98%  [2m100.00%[0m   99.98%   99.98%   99.98%   99.98%   99.98%
-  F_utg000001c:  99.98%   99.98%   99.98%   99.98%   99.98%  [2m100.00%[0m   99.99%   99.99%   99.99%   99.99%
-  G_utg000001c:  99.98%   99.98%   99.98%   99.98%   99.98%   99.99%  [2m100.00%[0m   99.99%   99.99%   99.99%
-  H_utg000001c:  99.98%   99.98%   99.98%   99.98%   99.98%   99.99%   99.99%  [2m100.00%[0m   99.99%   99.99%
-  I_utg000001c:  99.98%   99.98%   99.98%   99.98%   99.98%   99.99%   99.99%   99.99%  [2m100.00%[0m   99.99%
-  J_utg000001c:  99.98%   99.98%   99.98%   99.98%   99.98%   99.99%   99.99%   99.99%   99.99%  [2m100.00%[0m
+  A_contig_1:   100.00%   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%
+  B_contig_1:    99.98%  100.00%   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%
+  C_contig_1:    99.98%   99.98%  100.00%   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%
+  D_contig_1:    99.98%   99.98%   99.98%  100.00%   99.98%   99.98%   99.98%   99.98%   99.98%   99.98%
+  E_contig_1:    99.98%   99.98%   99.98%   99.98%  100.00%   99.98%   99.98%   99.98%   99.98%   99.98%
+  F_utg000001c:  99.98%   99.98%   99.98%   99.98%   99.98%  100.00%   99.99%   99.99%   99.99%   99.99%
+  G_utg000001c:  99.98%   99.98%   99.98%   99.98%   99.98%   99.99%  100.00%   99.99%   99.99%   99.99%
+  H_utg000001c:  99.98%   99.98%   99.98%   99.98%   99.98%   99.99%   99.99%  100.00%   99.99%   99.99%
+  I_utg000001c:  99.98%   99.98%   99.98%   99.98%   99.98%   99.99%   99.99%   99.99%  100.00%   99.99%
+  J_utg000001c:  99.98%   99.98%   99.98%   99.98%   99.98%   99.99%   99.99%   99.99%   99.99%  100.00%
 
 Maximum insertion/deletion sizes:
-  A_contig_1:   [2m 0[0m   2   2  14   2   3   3   3   3   3
-  B_contig_1:    2  [2m 0[0m   2   7   2   3   3   3   3   3
-  C_contig_1:    2   2  [2m 0[0m   7   2   3   3   3   2   3
-  D_contig_1:   14   7   7  [2m 0[0m  11   7   7   7   7   7
-  E_contig_1:    2   2   2  11  [2m 0[0m   3   3   3   3   3
-  F_utg000001c:  3   3   3   7   3  [2m 0[0m   3   3   3   3
-  G_utg000001c:  3   3   3   7   3   3  [2m 0[0m   3   3   3
-  H_utg000001c:  3   3   3   7   3   3   3  [2m 0[0m   3   3
-  I_utg000001c:  3   3   2   7   3   3   3   3  [2m 0[0m   3
-  J_utg000001c:  3   3   3   7   3   3   3   3   3  [2m 0[0m
+  A_contig_1:    0   2   2  14   2   3   3   3   3   3
+  B_contig_1:    2   0   2   7   2   3   3   3   3   3
+  C_contig_1:    2   2   0   7   2   3   3   3   2   3
+  D_contig_1:   14   7   7   0  11   7   7   7   7   7
+  E_contig_1:    2   2   2  11   0   3   3   3   3   3
+  F_utg000001c:  3   3   3   7   3   0   3   3   3   3
+  G_utg000001c:  3   3   3   7   3   3   0   3   3   3
+  H_utg000001c:  3   3   3   7   3   3   3   0   3   3
+  I_utg000001c:  3   3   2   7   3   3   3   3   0   3
+  J_utg000001c:  3   3   3   7   3   3   3   3   3   0
 
 
-[93m[1m[4mFinished![0m [2m(2020-07-06 14:11:25)[0m
-[2m    All contig sequences are now reconciled and ready for the next step in the[0m
-[2mpipeline: trycycler msa.[0m
+Finished! (2020-07-06 14:11:25)
+    All contig sequences are now reconciled and ready for the next step in the
+pipeline: trycycler msa.
 
 Saving sequences to file: trycycler/cluster_001/2_all_seqs.fasta
-

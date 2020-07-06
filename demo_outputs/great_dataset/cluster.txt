@@ -1,8 +1,7 @@
-
-[93m[1m[4mStarting Trycycler clustering[0m [2m(2020-07-06 14:06:14)[0m
-[2m    Trycycler cluster is a tool for clustering the contigs from multiple[0m
-[2mdifferent assemblies (e.g. from different assemblers) into highly-similar[0m
-[2mgroups.[0m
+Starting Trycycler clustering (2020-07-06 14:06:14)
+    Trycycler cluster is a tool for clustering the contigs from multiple
+different assemblies (e.g. from different assemblers) into highly-similar
+groups.
 
 Input assemblies:
   A: assemblies/assembly_00.fasta (1,051,794 bp, 2 contigs)
@@ -29,10 +28,10 @@ Checking required software:
   phangorn: v2.5.5
 
 
-[93m[1m[4mGetting contig depths[0m [2m(2020-07-06 14:06:17)[0m
-[2m    Trycycler now aligns the reads to each of the assemblies to assign a read[0m
-[2mdepth value to each of the contigs. Contigs displayed in red have a low read[0m
-[2mdepth and will be filtered out.[0m
+Getting contig depths (2020-07-06 14:06:17)
+    Trycycler now aligns the reads to each of the assemblies to assign a read
+depth value to each of the contigs. Contigs displayed in red have a low read
+depth and will be filtered out.
 
 A (assemblies/assembly_00.fasta):
   42,334 alignments, mean depth = 201.7x
@@ -85,9 +84,9 @@ J (assemblies/assembly_09.fasta):
   J_utg000002c:     7,511 bp, 1201.5x
 
 
-[93m[1m[4mFiltering contigs[0m [2m(2020-07-06 14:08:49)[0m
-[2m    Contigs are now filtered out if they are too short (<1,000 bp) or too low[0m
-[2mdepth (<0.1 times the mean depth).[0m
+Filtering contigs (2020-07-06 14:08:49)
+    Contigs are now filtered out if they are too short (<1,000 bp) or too low
+depth (<0.1 times the mean depth).
 
 A (assemblies/assembly_00.fasta):
   all contigs passed filtering
@@ -120,34 +119,34 @@ J (assemblies/assembly_09.fasta):
   all contigs passed filtering
 
 
-[93m[1m[4mBuilding distance matrix[0m [2m(2020-07-06 14:08:49)[0m
-[2m    Mash is used to build a distance matrix of all contigs in the assemblies.[0m
+Building distance matrix (2020-07-06 14:08:49)
+    Mash is used to build a distance matrix of all contigs in the assemblies.
 
-A_contig_1:   [2m0.000[0m  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m
-A_contig_2:   [31m0.250[0m  [2m0.000[0m  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001
-B_contig_1:   0.000  [31m0.250[0m  [2m0.000[0m  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m
-B_contig_2:   [31m0.250[0m  0.001  [31m0.250[0m  [2m0.000[0m  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.001  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.001  [31m0.250[0m  0.000  [31m0.250[0m  0.000
-C_contig_1:   0.000  [31m0.250[0m  0.000  [31m0.250[0m  [2m0.000[0m  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m
-C_contig_2:   [31m0.250[0m  0.001  [31m0.250[0m  0.000  [31m0.250[0m  [2m0.000[0m  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.000
-D_contig_1:   0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  [2m0.000[0m  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m
-D_contig_2:   [31m0.250[0m  0.001  [31m0.250[0m  0.000  [31m0.250[0m  0.001  [31m0.250[0m  [2m0.000[0m  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001
-E_contig_1:   0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  [2m0.000[0m  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m
-E_contig_2:   [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  [2m0.000[0m  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001
-F_utg000001c: 0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  [2m0.000[0m  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m
-F_utg000002c: [31m0.250[0m  0.001  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  [2m0.000[0m  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.000  [31m0.250[0m  0.001
-G_utg000001c: 0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  [2m0.000[0m  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m
-G_utg000002c: [31m0.250[0m  0.001  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  [2m0.000[0m  [31m0.250[0m  0.001  [31m0.250[0m  0.000  [31m0.250[0m  0.001
-H_utg000001c: 0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  [2m0.000[0m  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m
-H_utg000002c: [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  [2m0.000[0m  [31m0.250[0m  0.001  [31m0.250[0m  0.001
-I_utg000001c: 0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  [2m0.000[0m  [31m0.250[0m  0.000  [31m0.250[0m
-I_utg000002c: [31m0.250[0m  0.001  [31m0.250[0m  0.000  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  [2m0.000[0m  [31m0.250[0m  0.000
-J_utg000001c: 0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  [2m0.000[0m  [31m0.250[0m
-J_utg000002c: [31m0.250[0m  0.001  [31m0.250[0m  0.000  [31m0.250[0m  0.000  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.001  [31m0.250[0m  0.000  [31m0.250[0m  [2m0.000[0m
+A_contig_1:   0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250
+A_contig_2:   0.250  0.000  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001
+B_contig_1:   0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250
+B_contig_2:   0.250  0.001  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.001  0.250  0.000  0.250  0.000  0.250  0.001  0.250  0.000  0.250  0.000
+C_contig_1:   0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250
+C_contig_2:   0.250  0.001  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.001  0.250  0.001  0.250  0.000
+D_contig_1:   0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250
+D_contig_2:   0.250  0.001  0.250  0.000  0.250  0.001  0.250  0.000  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001
+E_contig_1:   0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250
+E_contig_2:   0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.000  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001
+F_utg000001c: 0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250
+F_utg000002c: 0.250  0.001  0.250  0.000  0.250  0.000  0.250  0.001  0.250  0.001  0.250  0.000  0.250  0.001  0.250  0.001  0.250  0.000  0.250  0.001
+G_utg000001c: 0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250
+G_utg000002c: 0.250  0.001  0.250  0.000  0.250  0.000  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.000  0.250  0.001  0.250  0.000  0.250  0.001
+H_utg000001c: 0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250
+H_utg000002c: 0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.000  0.250  0.001  0.250  0.001
+I_utg000001c: 0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250
+I_utg000002c: 0.250  0.001  0.250  0.000  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.000  0.250  0.000
+J_utg000001c: 0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250  0.000  0.250
+J_utg000002c: 0.250  0.001  0.250  0.000  0.250  0.000  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.001  0.250  0.000  0.250  0.000
 
 
-[93m[1m[4mClustering[0m [2m(2020-07-06 14:08:55)[0m
-[2m    The contigs are now split into clusters using a complete-linkage[0m
-[2mhierarchical approach.[0m
+Clustering (2020-07-06 14:08:55)
+    The contigs are now split into clusters using a complete-linkage
+hierarchical approach.
 
 trycycler/cluster_001/1_contigs:
   trycycler/cluster_001/1_contigs/A_contig_1.fasta:   1,044,289 bp,  194.5x
@@ -174,17 +173,16 @@ trycycler/cluster_002/1_contigs:
   trycycler/cluster_002/1_contigs/J_utg000002c.fasta:     7,511 bp, 1201.5x
 
 
-[93m[1m[4mBuilding FastME tree[0m [2m(2020-07-06 14:08:55)[0m
-[2m    R (ape and phangorn) are used to build a FastME tree of the relationships[0m
-[2mbetween the contigs.[0m
+Building FastME tree (2020-07-06 14:08:55)
+    R (ape and phangorn) are used to build a FastME tree of the relationships
+between the contigs.
 
 saving distance matrix: trycycler/contigs.phylip
 saving tree: trycycler/contigs.newick
 
 
-[93m[1m[4mFinished![0m [2m(2020-07-06 14:08:56)[0m
-[2m    Now you must decide which clusters are good (i.e. contain well-assembled[0m
-[2mcontigs for replicons in the genome) and which are bad (i.e. contain incomplete[0m
-[2mor spurious contigs). You can then delete the directories corresponding to the[0m
-[2mbad clusters and proceed to the next step in the pipeline: trycycler reconcile.[0m
-
+Finished! (2020-07-06 14:08:56)
+    Now you must decide which clusters are good (i.e. contain well-assembled
+contigs for replicons in the genome) and which are bad (i.e. contain incomplete
+or spurious contigs). You can then delete the directories corresponding to the
+bad clusters and proceed to the next step in the pipeline: trycycler reconcile.

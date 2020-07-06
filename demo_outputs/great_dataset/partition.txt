@@ -1,7 +1,6 @@
-
-[93m[1m[4mStarting Trycycler partitioning[0m [2m(2020-07-06 14:22:06)[0m
-[2m    Trycycler partition is a tool for partitioning reads by cluster. I.e. each[0m
-[2mread will be assigned to one cluster and saved in a file for that cluster.[0m
+Starting Trycycler partitioning (2020-07-06 14:22:06)
+    Trycycler partition is a tool for partitioning reads by cluster. I.e. each
+read will be assigned to one cluster and saved in a file for that cluster.
 
 Input reads: reads.fastq.gz
   43,662 reads (210,403,674 bp)
@@ -15,9 +14,9 @@ Checking required software:
   minimap2: v2.17-r954-dirty
 
 
-[93m[1m[4mAligning reads to each contig[0m [2m(2020-07-06 14:22:09)[0m
-[2m    The reads are independently aligned to each of the contigs and Trycycler[0m
-[2mwill remember the single best alignment for each read.[0m
+Aligning reads to each contig (2020-07-06 14:22:09)
+    The reads are independently aligned to each of the contigs and Trycycler
+will remember the single best alignment for each read.
 
   A_contig_1 (1,044,291 bp): 39,801 alignments
   B_contig_1 (1,044,295 bp): 39,800 alignments
@@ -42,9 +41,9 @@ I_utg000002c (7,506 bp): 3,042 alignments
 J_utg000002c (7,511 bp): 3,045 alignments
 
 
-[93m[1m[4mSaving reads to cluster directories[0m [2m(2020-07-06 14:23:36)[0m
-[2m    Reads are now saved in a file in the cluster directory to which they[0m
-[2maligned best.[0m
+Saving reads to cluster directories (2020-07-06 14:23:36)
+    Reads are now saved in a file in the cluster directory to which they
+aligned best.
 
 trycycler/cluster_001/4_reads.fastq:
   31,959 reads (73.20%)
@@ -53,4 +52,3 @@ trycycler/cluster_001/4_reads.fastq:
 trycycler/cluster_002/4_reads.fastq:
   2,229 reads (5.11%)
   10,440,509 bases (4.96%)
-
