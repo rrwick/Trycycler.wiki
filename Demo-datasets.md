@@ -5,15 +5,10 @@ Each of these demos is made from simulated reads of a [_Chlamydia trachomatis_ g
 I have made demo sets of varying degrees of quality/ease. Each includes reads and pre-generated input assemblies, so you can begin the process at the [[Clustering contigs]] step. I would recommend that you try running Trycycler on each _before_ reading my analyses. I.e. first have a go running Trycycler on each dataset, and then read my analysis of the same set so you can compare your results to mine.
 
 Here are the datasets, in order of increasing difficulty:
-* Great dataset:
-  * [download data](TBA)
-  * [[my analysis|Great dataset analysis]]
-* Good dataset
-  * [download data](TBA)
-  * [[my analysis|Good dataset analysis]]
-* Mediocre dataset
-  * [download data](TBA)
-  * [[my analysis|Mediocre dataset analysis]]
-* Bad dataset
-  * [download data](TBA)
-  * [[my analysis|Bad dataset analysis]]
+
+| Download link           | My analysis                   |
+| :---------------------- | :---------------------------- |
+| [Great dataset](TBA)    | [[Great dataset analysis]]    |
+| [Good dataset](TBA)     | [[Good dataset analysis]]     |
+| [Mediocre dataset](TBA) | [[Mediocre dataset analysis]] |
+| [Bad dataset](TBA)      | [[Bad dataset analysis]]      |
