@@ -4,7 +4,7 @@ To begin, I ran Trycycler cluster on the assemblies:
 ```bash
 trycycler cluster --reads reads.fastq.gz --assemblies assemblies/*.fasta --out_dir trycycler
 ```
-Which produced [this output](TBA).
+Which produced [this output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/great_dataset/cluster.out).
 
 This is an extremely clean result: every input assembly had two contigs with one going into cluster 1 and the other going into cluster 2. The two resulting clusters both look legit!
 
