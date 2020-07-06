@@ -1,0 +1,78 @@
+
+[93m[1m[4mStarting Trycycler consensus[0m [2m(2020-07-06 14:25:25)[0m
+[2m    Trycycler consensus is the final stage of the Trycycler pipeline. It[0m
+[2moperates on one replicon (i.e. cluster) at a time. It takes the multiple[0m
+[2msequence alignment of alternative contig sequences and combines them into a[0m
+[2msingle consensus sequence. Where needed, it will use read alignments to help[0m
+[2mchoose which variants to include/exclude from the consensus sequence. If all[0m
+[2mgoes well, the final consensus will be free of any large-scale errors.[0m
+
+Input reads: trycycler/cluster_002/4_reads.fastq
+  2,229 reads (10,440,509 bp)
+  N50 = 6,729 bp
+
+Input contigs: trycycler/cluster_002/2_all_seqs.fasta
+  A_contig_2: 7,504 bp
+  B_contig_2: 7,509 bp
+  C_contig_2: 7,512 bp
+  D_contig_2: 7,508 bp
+  E_contig_2: 7,508 bp
+  F_utg000002c: 7,523 bp
+  G_utg000002c: 7,509 bp
+  H_utg000002c: 7,509 bp
+  I_utg000002c: 7,506 bp
+  J_utg000002c: 7,511 bp
+
+Checking required software:
+  minimap2: v2.17-r954-dirty
+
+
+[93m[1m[4mPartitioning MSA[0m [2m(2020-07-06 14:25:25)[0m
+[2m    The multiple sequence alignment is now partitioned into chunks. Chunks[0m
+[2mwhere the input contig sequences are all in agreement are called "same" chunks,[0m
+[2mand those where the input contig sequences disagree are called "different"[0m
+[2mchunks. The consensus sequence will be made by choosing a best option for each[0m
+[2mof the different chunks.[0m
+
+chunks: 51 (26 same, 25 different)
+combining small chunks: 41 (21 same, 20 different)
+
+Saving sequences to graph: trycycler/cluster_002/5_chunked_sequence.gfa
+
+
+[93m[1m[4mInitial consensus[0m [2m(2020-07-06 14:25:25)[0m
+[2m    Trycycler now makes an initial consensus sequence by choosing a sequence[0m
+[2mfor each of the different chunks. The chosen sequence is the one with the[0m
+[2mlowest total Hamming distance to the other sequences. For example, a chunk with[0m
+[2moptions of TT, TT, CC, CC and TA will give a consensus of TT. If the total[0m
+[2mHamming distances fail to break a tie or if all sequences differ, the chunk[0m
+[2mwill be flagged for read-based assessment.[0m
+
+Consensus length: 7,510 bp
+
+Different chunks needing assessment:     0
+Different chunks not needing assessment: 20
+
+Saving sequence to file: trycycler/cluster_002/6_initial_consensus.fasta
+
+
+[93m[1m[4mIndexing reads[0m [2m(2020-07-06 14:25:25)[0m
+[2m    Trycycler now aligns all reads to the initial consensus to form an index of[0m
+[2mwhich reads span each of the chunks. This makes the following step faster, as[0m
+[2monly relevant reads will be used when conducting read-based assessment of[0m
+[2mchunks.[0m
+
+No chunks need read-based assessment. Skipping this step.
+
+
+[93m[1m[4mChoosing best options with reads[0m [2m(2020-07-06 14:25:25)[0m
+[2m    For each of the chunks to be assessed, Trycycler now aligns the relevant[0m
+[2mreads to each alternative sequence. Whichever option gives the strongest read[0m
+[2malignments (defined as the total alignment score for each of the read's best[0m
+[2malignment) is chosen as the best. This should result in a consensus sequence[0m
+[2mwhich is more accurate than the initial consensus.[0m
+
+No chunks need read-based assessment. Skipping this step.
+
+Saving sequence to file: trycycler/cluster_002/7_final_consensus.fasta
+
