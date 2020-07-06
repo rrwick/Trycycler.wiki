@@ -4,7 +4,7 @@ To begin, I ran Trycycler cluster on the assemblies:
 ```bash
 trycycler cluster --reads reads.fastq.gz --assemblies assemblies/*.fasta --out_dir trycycler
 ```
-Which produced [this output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/great_dataset/cluster.out).
+Which produced [this output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/great_dataset/cluster.txt).
 
 This is an extremely clean result: every input assembly had two contigs with one going into cluster 1 and the other going into cluster 2. The two resulting clusters both look legit!
 
@@ -17,7 +17,7 @@ I then ran Trycycler reconcile on each cluster:
 trycycler reconcile --reads reads.fastq.gz --cluster_dir trycycler/cluster_001
 trycycler reconcile --reads reads.fastq.gz --cluster_dir trycycler/cluster_002
 ```
-Which produced [this output for cluster 1](TBA) and [this output for cluster 2](TBA).
+Which produced [this output for cluster 1](https://github.com/rrwick/Trycycler/wiki/demo_outputs/great_dataset/cluster_1_reconcile.txt) and [this output for cluster 2](https://github.com/rrwick/Trycycler/wiki/demo_outputs/great_dataset/cluster_2_reconcile.txt).
 
 Once again, a very clean result. Some contigs needed a little bit of sequence added/removed to circular them and others were already circular. The final checks (pairwise identities and maximum indels) look very clean for both clusters. This tells me that every contig sequence is solid – I didn't need to exclude any contigs and re-run Trycycler reconcile.
 
@@ -30,20 +30,20 @@ The remaining steps are more hands-off. First running Trycycler MSA for each clu
 trycycler msa --cluster_dir trycycler/cluster_001
 trycycler msa --cluster_dir trycycler/cluster_002
 ```
-([cluster 1 MSA output](TBA) and [cluster 2 MSA output](TBA))
+([cluster 1 MSA output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/great_dataset/cluster_1_msa.txt) and [cluster 2 MSA output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/great_dataset/cluster_2_msa.txt))
 
 Then Trycycler partition:
 ```bash
 trycycler partition --reads reads.fastq.gz --cluster_dirs trycycler/cluster_*
 ```
-([partition output](TBA))
+([partition output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/great_dataset/partition.txt))
 
 Then Trycycler consensus on each cluster:
 ```bash
 trycycler consensus --cluster_dir trycycler/cluster_001
 trycycler consensus --cluster_dir trycycler/cluster_002
 ```
-([cluster 1 consensus output](TBA) and [cluster 2 consensus output](TBA))
+([cluster 1 consensus output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/great_dataset/cluster_1_consensus.txt) and [cluster 2 consensus output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/great_dataset/cluster_2_consensus.txt))
 
 All of these steps ran without any problem!
 
