@@ -61,4 +61,10 @@ I then tried running Trycycler reconcile again:
 ```bash
 trycycler reconcile --reads reads.fastq.gz --cluster_dir trycycler/cluster_002
 ```
-Which produced [this output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/good_dataset/cluster_2_reconcile_2.txt).
+Which produced [this output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/good_dataset/cluster_2_reconcile_2.txt), and this time it finished!
+
+You can see in the output that during the circularisation step, `D_contig_2` was deemed already circular – consistent with our manual intervention for that sequence.
+
+This cluster's final alignment check looks okay. One sequence (`G_utg000002c`) is a bit messier than the rest, but it's not too bad so I'll leave it in. Whether I leave or remove slightly-worse-than-the-rest contig depends on how many sequences I have in the cluster. E.g. if there were 12 sequences in the cluster and one looks a bit messy, I would exclude it (and then re-run Trycycler reconcile) because 11 sequences is still plenty. But in this case we only have six sequences in the cluster, so I'm more inclined to leave it in.
+
+
