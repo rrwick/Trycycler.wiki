@@ -60,6 +60,17 @@ If and when you decide that a particular cluster is bad, you should delete its e
 
 
 
+## Generating more assemblies (if needed)
+
+If some of your input assemblies look quite bad (i.e. their contigs do not neatly cluster with contigs from other assemblies), you might want to:
+* throw out the bad assemblies (delete their FASTA files)
+* generate some fresh input assemblies using different read subsets and/or assemblers
+* run `trycycler cluster` again and hopefully get better clusters
+
+It's your judgement call as to whether it's worth going down this road. As a rough guide, if I had 12 input assemblies and one looked quite bad, I would just choose my clusters and move on. But if I had 12 input assemblies and five were bad, I would throw out the bad ones, generate some fresh assemblies and try clustering again.
+
+
+
 ## Clustering examples
 
 Since this step involves human judgment, I'll show some examples so you know what kind of things to expect.
