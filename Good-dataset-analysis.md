@@ -39,16 +39,26 @@ I then ran Trycycler reconcile again:
 ```bash
 trycycler reconcile --reads reads.fastq.gz --cluster_dir trycycler/cluster_001
 ```
-Which produced [this output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/good_dataset/cluster_1_reconcile_2.txt).
-
-This time it completed without error and everything looks good!
+Which produced [this output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/good_dataset/cluster_1_reconcile_2.txt). This time it completed without error and everything looks good!
 
 
 
 ## Trycycler reconcile – cluster 2
 
-I then ran Trycycler reconcile on the first (chromosomal) cluster:
+I then ran Trycycler reconcile on the second (plasmid) cluster:
 ```bash
 trycycler reconcile --reads reads.fastq.gz --cluster_dir trycycler/cluster_002
 ```
 Which produced [this output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/good_dataset/cluster_2_reconcile_1.txt).
+
+The command stops with an error almost immediately because one of the sequences (`D_contig_2`) is much longer than the rest – about twice as long. This makes me suspect a common mistake that assemblers make with small plasmids: doubling the sequence in a single contig.
+
+At this point we could just remove `D_contig_2.fasta` (by renaming it to end with `.bad` like we did in cluster 1), but since we only have six sequences in this cluster, I'm going to try to repair the sequence instead.
+
+To do so, I open the sequence in a text editor and randomly select a piece of sequence near the start (avoiding the region very close the start of the contig, as sometimes contig sequences are less reliable near their start/end). I ended up using the 30-mer `CCAAACTCTACAAAAGAGTTTCAATCGATC` but plenty of other sequences would of course work too. Searching for this sequence reveals two hits: near the start where originally got the sequence and another hit in the second half of the contig. The spacing between these two is ~7.5 kbp, which happens to be the length of the other contigs in cluster 2. This all supports my suspicion that `D_contig_2` is a doubled version of the plasmid. I therefore fix the sequence by deleting everything before the first hit (1476 bp) and everything after the second hit (including the second hit itself, 5994 bp). This resulted in a fixed `D_contig_2` sequence of 7471 bp.
+
+I then tried running Trycycler reconcile again:
+```bash
+trycycler reconcile --reads reads.fastq.gz --cluster_dir trycycler/cluster_002
+```
+Which produced [this output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/good_dataset/cluster_2_reconcile_2.txt).
