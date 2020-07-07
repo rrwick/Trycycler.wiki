@@ -13,7 +13,7 @@ So imagine that you've done long-read sequencing of a bacterial isolate and asse
 
 ## The solution
 
-Trycycler is a tool that takes as input multiple separate long-read assemblies of the same genome (e.g. from different assemblers and/or different subsets of the input reads) and produces a _consensus_ long-read assembly.
+Trycycler is a tool that takes as input _multiple_ separate long-read assemblies of the same genome (e.g. from different assemblers and/or different subsets of the input reads) and produces a _consensus_ long-read assembly.
 
 In brief, Trycycler does the following:
 * Clusters the contig sequences, so the user can distinguish nice and complete contigs (i.e. those that correspond to an entire replicon) from spurious and/or incomplete contigs.
@@ -21,12 +21,12 @@ In brief, Trycycler does the following:
 * Performs a multiple sequence alignment (MSA) of the alternative sequences.
 * Constructs a consensus sequence from the MSA by choosing between alternative options where the sequences differ.
 
-The end result is a long-read assembly which you can trust!
+The end result is a long-read assembly you can trust!
 
 
 
 ## An important caveat
 
-Trycycler does not ensure a _perfect_ assembly of the underlying genome. This is because systematic basecalling errors can create small-scale sequence errors. Incorrect homopolymers lengths are a common example of this problem, e.g. `AAAAAAAA` becoming `AAAAAAA` ([read more here](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1727-y)).
+Trycycler does not ensure a _perfect_ assembly of the underlying genome. This is because systematic basecalling errors can create small-scale sequence errors. Incorrect homopolymer lengths are a common example of this problem, e.g. `AAAAAAAA` becoming `AAAAAAA` ([read more here](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1727-y)).
 
 But if all goes well when running Trycycler, small-scale errors will be the _only_ type of error in its consensus long-read assembly. You can then [[polish your Trycycler assembly|Polishing after Trycycler]] to repair these small-scale errors, e.g. long-read polishing with [Medaka](https://github.com/nanoporetech/medaka) then short-read polishing with [Pilon](https://github.com/broadinstitute/pilon). A Trycycler-Medaka-Pilon approach to assembly can therefore yield the best possible bacterial genome: Trycycler fixes the medium-to-large-scale errors and Medaka/Pilon fix the small-scale errors.
