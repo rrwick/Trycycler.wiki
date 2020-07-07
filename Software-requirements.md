@@ -56,3 +56,15 @@ To verify that you have MUSCLE installed, try running this command:
 muscle
 ```
 If you see its usage instructions printed to terminal, it's installed!
+
+
+
+### Assemblers
+
+Trycycler does not require any genome assemblers, but you will need to use assemblers to generate input assemblies for Trycycler.
+
+Which you use is up to you, but my favourites are:
+* [Flye](https://github.com/fenderglass/Flye)
+* [Miniasm+Minipolish](https://github.com/rrwick/Minipolish)
+* [Raven](https://github.com/lbcb-sci/raven)
+* [Redbean](https://github.com/ruanjue/wtdbg2)
