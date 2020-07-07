@@ -8,7 +8,10 @@ Which produced [this output](https://github.com/rrwick/Trycycler/wiki/demo_outpu
 
 Four clusters were made, the first of which seems to be the the chromosome (10 contigs, one from each input assembly) and the second cluster (six contigs) seems to be the plasmid. Clusters 3 and 4 are singletons with only one contig each, both from assembly B.
 
-Looking at the tree helps to see what happened here. Clusters 3 and 4 are both near cluster 2, implying that they share a lot of _k_-mers in common with the plasmid. I would therefore conclude that they are fragmented/incomplete versions of the plasmid, i.e. assembly B botched the plasmid sequence.
+Looking at the tree helps to see what happened here:
+<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/good_dataset_tree.png" alt="Good dataset tree" width="40%"></p>
+
+Clusters 3 and 4 are both near cluster 2, implying that they share a lot of _k_-mers in common with the plasmid. I would therefore conclude that they are fragmented/incomplete versions of the plasmid, i.e. assembly B botched the plasmid sequence.
 
 I would like to keep clusters 1 and 2 but not 3 and 4, so I rename the bad ones to get them out of the way:
 ```bash
