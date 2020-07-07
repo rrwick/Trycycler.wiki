@@ -1,4 +1,4 @@
-Running Trycycler is a multiple-step process involving four separate Trycycler commands. It's not all automated into a single command because there are some judgment calls and/or human interventions to be done between the steps.
+Running Trycycler is a multi-step process involving five separate Trycycler commands. It's not all automated into a single command because there are some judgement calls and/or human interventions to be done between the steps.
 
 For a brief overview, check out the [[Quick start]] page.
 
