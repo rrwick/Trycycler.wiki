@@ -30,7 +30,8 @@ and those where the input contig sequences disagree are called "different"
 chunks. The consensus sequence will be made by choosing a best option for each
 of the different chunks.
 
-chunks: 100chunks: 153 (77 same, 76 different)
+chunks: 100
+chunks: 153 (77 same, 76 different)
 combining small chunks: 99 (50 same, 49 different)
 
 Saving sequences to graph: trycycler/cluster_002/5_chunked_sequence.gfa
@@ -64,7 +65,7 @@ Aligning reads to the initial consensus:
 Filtering for best alignment per read:
   1,600 alignments
 
-Gathering reads for chunks: 1 / 10Gathering reads for chunks: 2 / 10Gathering reads for chunks: 3 / 10Gathering reads for chunks: 4 / 10Gathering reads for chunks: 5 / 10Gathering reads for chunks: 6 / 10Gathering reads for chunks: 7 / 10Gathering reads for chunks: 8 / 10Gathering reads for chunks: 9 / 10Gathering reads for chunks: 10 / 10
+Gathering reads for chunks: 10 / 10
 
 
 Choosing best options with reads (2020-07-07 10:03:41)
@@ -74,11 +75,10 @@ alignments (defined as the total alignment score for each of the read's best
 alignment) is chosen as the best. This should result in a consensus sequence
 which is more accurate than the initial consensus.
 
-Processing chunks: 1 / 10Processing chunks: 2 / 10Processing chunks: 3 / 10Processing chunks: 4 / 10Processing chunks: 5 / 10Processing chunks: 6 / 10Processing chunks: 7 / 10Processing chunks: 8 / 10Processing chunks: 9 / 10Processing chunks: 10 / 10
+Processing chunks: 10 / 10
 
 Chunks where sequence is...
   the same as in the initial consensus: 4
   different to the initial consensus:   6
 
 Saving sequence to file: trycycler/cluster_002/7_final_consensus.fasta
-

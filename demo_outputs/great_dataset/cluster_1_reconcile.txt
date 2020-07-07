@@ -1,3 +1,4 @@
+
 Starting Trycycler reconcile (2020-07-06 14:10:17)
     Trycycler reconcile is a tool for reconciling multiple alternative contigs
 with each other.

@@ -38,4 +38,3 @@ exclude or repair the offending contig sequences and then try running trycycler
 reconcile again. If one of the sequences is too long, it could be due to
 excessive circularisation overlap, and trimming that overlap may allow
 trycycler reconcile to continue.
-

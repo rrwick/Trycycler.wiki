@@ -440,4 +440,3 @@ Pairwise identities:
 Error: some pairwise identities are below the minimum allowed value of 98.0%.
 Please remove offending sequences or lower the --min_identity threshold and try
 again.
-

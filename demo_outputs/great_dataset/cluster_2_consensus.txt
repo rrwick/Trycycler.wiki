@@ -1,3 +1,4 @@
+
 Starting Trycycler consensus (2020-07-06 14:25:25)
     Trycycler consensus is the final stage of the Trycycler pipeline. It
 operates on one replicon (i.e. cluster) at a time. It takes the multiple

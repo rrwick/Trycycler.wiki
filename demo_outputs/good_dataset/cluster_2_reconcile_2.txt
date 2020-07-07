@@ -250,4 +250,3 @@ Finished! (2020-07-07 09:47:23)
 pipeline: trycycler msa.
 
 Saving sequences to file: trycycler/cluster_002/2_all_seqs.fasta
-

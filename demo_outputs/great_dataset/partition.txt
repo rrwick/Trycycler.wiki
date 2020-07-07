@@ -1,3 +1,4 @@
+
 Starting Trycycler partitioning (2020-07-06 14:22:06)
     Trycycler partition is a tool for partitioning reads by cluster. I.e. each
 read will be assigned to one cluster and saved in a file for that cluster.

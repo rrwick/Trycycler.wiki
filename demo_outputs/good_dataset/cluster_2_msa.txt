@@ -19,7 +19,7 @@ Partitioning sequences (2020-07-07 09:53:24)
     The sequences are now partitioned into smaller chunks to make the multiple
 sequence alignment more tractable.
 
-pieces: 1pieces: 2pieces: 3pieces: 4pieces: 5
+pieces: 5
 
 median piece size: 1,000 bp
 max piece size:    3,000 bp
@@ -29,7 +29,7 @@ Running Muscle (2020-07-07 09:53:24)
     Trycycler now runs Muscle on each of the pieces to turn them into multiple
 sequence alignments.
 
-pieces: 1pieces: 2pieces: 3pieces: 4pieces: 5
+pieces: 5
 
 
 Merging MSA (2020-07-07 09:53:33)
@@ -37,4 +37,3 @@ Merging MSA (2020-07-07 09:53:33)
 
 MSA length: 7,563 bp
 Saving to: trycycler/cluster_002/3_msa.fasta
-

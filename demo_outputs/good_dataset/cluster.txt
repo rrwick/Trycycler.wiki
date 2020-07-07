@@ -1,3 +1,4 @@
+
 Starting Trycycler clustering (2020-07-07 08:48:11)
     Trycycler cluster is a tool for clustering the contigs from multiple
 different assemblies (e.g. from different assemblers) into highly-similar

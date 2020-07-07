@@ -48,4 +48,3 @@ trycycler/cluster_001/4_reads.fastq:
 trycycler/cluster_002/4_reads.fastq:
   1,650 reads (4.07%)
   7,869,393 bases (3.74%)
-
