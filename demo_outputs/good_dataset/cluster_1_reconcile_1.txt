@@ -1,0 +1,443 @@
+
+Starting Trycycler reconcile (2020-07-07 09:02:43)
+    Trycycler reconcile is a tool for reconciling multiple alternative contigs
+with each other.
+
+Input reads: reads.fastq.gz
+  size = 216,308,624 bytes
+
+Input contigs:
+  trycycler/cluster_001/1_contigs/A_contig_1.fasta (1,038,291 bp)
+  trycycler/cluster_001/1_contigs/B_contig_2.fasta (1,038,268 bp)
+  trycycler/cluster_001/1_contigs/C_contig_1.fasta (1,038,377 bp)
+  trycycler/cluster_001/1_contigs/D_contig_1.fasta (1,038,378 bp)
+  trycycler/cluster_001/1_contigs/E_contig_1.fasta (1,038,428 bp)
+  trycycler/cluster_001/1_contigs/F_utg000001c.fasta (1,065,018 bp)
+  trycycler/cluster_001/1_contigs/G_utg000001c.fasta (1,042,913 bp)
+  trycycler/cluster_001/1_contigs/H_utg000001c.fasta (1,042,821 bp)
+  trycycler/cluster_001/1_contigs/I_utg000001c.fasta (1,042,868 bp)
+  trycycler/cluster_001/1_contigs/J_utg000001c.fasta (1,042,500 bp)
+
+Checking required software:
+  minimap2: v2.17-r954-dirty
+
+
+Initial check of contigs (2020-07-07 09:02:43)
+    Before proceeding, Trycycler ensures that the input contigs appear
+sufficiently close to each other to make a consensus. If not, the program will
+quit and the user must fix the input contigs (make them more similar to each
+other) or exclude some before trying again.
+
+Relative sequence lengths:
+  A_contig_1:   1.000  1.000  1.000  1.000  1.000  0.975  0.996  0.996  0.996  0.996
+  B_contig_2:   1.000  1.000  1.000  1.000  1.000  0.975  0.996  0.996  0.996  0.996
+  C_contig_1:   1.000  1.000  1.000  1.000  1.000  0.975  0.996  0.996  0.996  0.996
+  D_contig_1:   1.000  1.000  1.000  1.000  1.000  0.975  0.996  0.996  0.996  0.996
+  E_contig_1:   1.000  1.000  1.000  1.000  1.000  0.975  0.996  0.996  0.996  0.996
+  F_utg000001c: 1.026  1.026  1.026  1.026  1.026  1.000  1.021  1.021  1.021  1.022
+  G_utg000001c: 1.004  1.004  1.004  1.004  1.004  0.979  1.000  1.000  1.000  1.000
+  H_utg000001c: 1.004  1.004  1.004  1.004  1.004  0.979  1.000  1.000  1.000  1.000
+  I_utg000001c: 1.004  1.004  1.004  1.004  1.004  0.979  1.000  1.000  1.000  1.000
+  J_utg000001c: 1.004  1.004  1.004  1.004  1.004  0.979  1.000  1.000  1.000  1.000
+
+Mash distances:
+  A_contig_1:   0.000  0.003  0.003  0.003  0.003  0.005  0.005  0.005  0.005  0.005
+  B_contig_2:   0.003  0.000  0.003  0.003  0.003  0.006  0.005  0.005  0.004  0.005
+  C_contig_1:   0.003  0.003  0.000  0.003  0.003  0.005  0.005  0.004  0.004  0.004
+  D_contig_1:   0.003  0.003  0.003  0.000  0.003  0.006  0.005  0.005  0.005  0.004
+  E_contig_1:   0.003  0.003  0.003  0.003  0.000  0.005  0.005  0.005  0.005  0.005
+  F_utg000001c: 0.006  0.006  0.005  0.006  0.005  0.000  0.004  0.003  0.003  0.003
+  G_utg000001c: 0.005  0.005  0.005  0.004  0.005  0.004  0.000  0.004  0.003  0.003
+  H_utg000001c: 0.005  0.005  0.004  0.005  0.005  0.003  0.004  0.000  0.003  0.003
+  I_utg000001c: 0.005  0.005  0.005  0.005  0.005  0.003  0.003  0.003  0.000  0.003
+  J_utg000001c: 0.005  0.005  0.004  0.004  0.005  0.003  0.003  0.003  0.003  0.000
+
+Contigs have passed the initial check - they seem sufficiently close to reconcile.
+
+
+Normalising strands (2020-07-07 09:02:46)
+    In this step, Trycycler ensures that all sequences are on the same strand.
+It does this by first finding a sequence that occurs once in each contig and
+then flipping any of the contigs (converting to their reverse complement
+sequence) which have this sequence on the negative strand.
+
+Randomly-chosen common sequence:
+  GAGGAGAAAAGGACGCCCAGCAAGTTTTTTATTTGTTTGCATGAGCGTTG
+  ATAACGCAGAAGGCTTGGGTGTCATATCTAAGATTTGAGCATGCTTAGCT
+  ATGTCCCGAATCGCTGCGCCTTCCATTTGGATTTCTTTACGGAAGTCATT
+  AACAAGCTTGTTCGTAGAGCTGTGTTTCTCGTATACCGAGGTACTATAGT
+  TAAAAATTTCGACCATAAGTTTCCCTTGAGAGGCTCACAATCTCAATCAT
+
+A_contig_1:   - strand (using reverse complement)
+B_contig_2:   + strand (using original sequence)
+C_contig_1:   + strand (using original sequence)
+D_contig_1:   + strand (using original sequence)
+E_contig_1:   - strand (using reverse complement)
+F_utg000001c: + strand (using original sequence)
+G_utg000001c: - strand (using reverse complement)
+H_utg000001c: - strand (using reverse complement)
+I_utg000001c: - strand (using reverse complement)
+J_utg000001c: + strand (using original sequence)
+
+
+Circularisation (2020-07-07 09:02:48)
+    Trycycler now compares the contigs to each other to repair any
+circularisation issues. After this step, each sequence should be cleanly
+circularised - i.e. the first base in the contig immediately follows the last
+base. Each contig will be circularised by looking for the position of its start
+and end in the other contigs. If necessary, additional sequence will be added
+or duplicated sequence will be removed. If there are multiple possible ways to
+fix a contig's circularisation, then Trycycler will use read alignments to
+choose the best one.
+
+Circularising A_contig_1:
+  using B_contig_2:
+    no adjustment needed (A_contig_1 is already circular)
+  using C_contig_1:
+    no adjustment needed (A_contig_1 is already circular)
+  using D_contig_1:
+    no adjustment needed (A_contig_1 is already circular)
+  using E_contig_1:
+    no adjustment needed (A_contig_1 is already circular)
+  using F_utg000001c:
+    no adjustment needed (A_contig_1 is already circular)
+  using G_utg000001c:
+    no adjustment needed (A_contig_1 is already circular)
+  using H_utg000001c:
+    no adjustment needed (A_contig_1 is already circular)
+  using I_utg000001c:
+    no adjustment needed (A_contig_1 is already circular)
+  using J_utg000001c:
+    no adjustment needed (A_contig_1 is already circular)
+  circularisation complete (1,038,291 bp)
+
+Circularising B_contig_2:
+  using A_contig_1:
+    circularising B_contig_2 by adding 1 bp of sequence from A_contig_1 (423576-423577)
+  using C_contig_1:
+    circularising B_contig_2 by adding 1 bp of sequence from C_contig_1 (987070-987071)
+  using D_contig_1:
+    circularising B_contig_2 by adding 1 bp of sequence from D_contig_1 (244909-244910)
+  using E_contig_1:
+    circularising B_contig_2 by adding 1 bp of sequence from E_contig_1 (699105-699106)
+  using F_utg000001c:
+    circularising B_contig_2 by adding 1 bp of sequence from F_utg000001c (594669-594670)
+  using G_utg000001c:
+    circularising B_contig_2 by adding 1 bp of sequence from G_utg000001c (58227-58228)
+  using H_utg000001c:
+    circularising B_contig_2 by adding 1 bp of sequence from H_utg000001c (531683-531684)
+  using I_utg000001c:
+    circularising B_contig_2 by adding 1 bp of sequence from I_utg000001c (42644-42645)
+  using J_utg000001c:
+    circularising B_contig_2 by adding 1 bp of sequence from J_utg000001c (998006-998007)
+  circularisation complete (1,038,269 bp)
+
+Circularising C_contig_1:
+  using A_contig_1:
+    circularising C_contig_1 by adding 2 bp of sequence from A_contig_1 (474890-474892)
+  using B_contig_2:
+    circularising C_contig_1 by adding 2 bp of sequence from B_contig_2 (51294-51296)
+  using D_contig_1:
+    circularising C_contig_1 by adding 2 bp of sequence from D_contig_1 (296165-296167)
+  using E_contig_1:
+    circularising C_contig_1 by adding 2 bp of sequence from E_contig_1 (750386-750388)
+  using F_utg000001c:
+    circularising C_contig_1 by adding 2 bp of sequence from F_utg000001c (646227-646229)
+  using G_utg000001c:
+    circularising C_contig_1 by adding 2 bp of sequence from G_utg000001c (109795-109797)
+  using H_utg000001c:
+    circularising C_contig_1 by adding 2 bp of sequence from H_utg000001c (583243-583245)
+  using I_utg000001c:
+    circularising C_contig_1 by adding 2 bp of sequence from I_utg000001c (94259-94261)
+  using J_utg000001c:
+    circularising C_contig_1 by adding 2 bp of sequence from J_utg000001c (7058-7060)
+  circularisation complete (1,038,379 bp)
+
+Circularising D_contig_1:
+  using A_contig_1:
+    circularising D_contig_1 by adding 6 bp of sequence from A_contig_1 (178619-178625)
+  using B_contig_2:
+    circularising D_contig_1 by adding 6 bp of sequence from B_contig_2 (793462-793468)
+  using C_contig_1:
+    circularising D_contig_1 by adding 6 bp of sequence from C_contig_1 (742153-742159)
+  using E_contig_1:
+    circularising D_contig_1 by adding 6 bp of sequence from E_contig_1 (454150-454156)
+  using F_utg000001c:
+    circularising D_contig_1 by adding 6 bp of sequence from F_utg000001c (326571-326577)
+  using G_utg000001c:
+    circularising D_contig_1 by adding 6 bp of sequence from G_utg000001c (855189-855195)
+  using H_utg000001c:
+    circularising D_contig_1 by adding 6 bp of sequence from H_utg000001c (285725-285731)
+  using I_utg000001c:
+    circularising D_contig_1 by adding 6 bp of sequence from I_utg000001c (839554-839560)
+  using J_utg000001c:
+    circularising D_contig_1 by adding 6 bp of sequence from J_utg000001c (752031-752037)
+  circularisation complete (1,038,384 bp)
+
+Circularising E_contig_1:
+  using A_contig_1:
+    circularising E_contig_1 by adding 5 bp of sequence from A_contig_1 (762888-762893)
+  using B_contig_2:
+    circularising E_contig_1 by adding 5 bp of sequence from B_contig_2 (339414-339419)
+  using C_contig_1:
+    circularising E_contig_1 by adding 5 bp of sequence from C_contig_1 (288065-288070)
+  using D_contig_1:
+    circularising E_contig_1 by adding 5 bp of sequence from D_contig_1 (584292-584297)
+  using F_utg000001c:
+    circularising E_contig_1 by adding 5 bp of sequence from F_utg000001c (935479-935484)
+  using G_utg000001c:
+    circularising E_contig_1 by adding 5 bp of sequence from G_utg000001c (399072-399077)
+  using H_utg000001c:
+    circularising E_contig_1 by adding 5 bp of sequence from H_utg000001c (872481-872486)
+  using I_utg000001c:
+    circularising E_contig_1 by adding 5 bp of sequence from I_utg000001c (383537-383542)
+  using J_utg000001c:
+    circularising E_contig_1 by adding 5 bp of sequence from J_utg000001c (296297-296302)
+  circularisation complete (1,038,433 bp)
+
+Circularising F_utg000001c:
+  using A_contig_1:
+    circularising F_utg000001c by adding 40 bp of sequence from A_contig_1 (891819-891859)
+  using B_contig_2:
+    no adjustment needed (F_utg000001c is already circular)
+  using C_contig_1:
+    no adjustment needed (F_utg000001c is already circular)
+  using D_contig_1:
+    no adjustment needed (F_utg000001c is already circular)
+  using E_contig_1:
+    circularising F_utg000001c by adding 40 bp of sequence from E_contig_1 (128945-128985)
+  using G_utg000001c:
+    no adjustment needed (F_utg000001c is already circular)
+  using H_utg000001c:
+    circularising F_utg000001c by adding 40 bp of sequence from H_utg000001c (1001973-1002013)
+  using I_utg000001c:
+    circularising F_utg000001c by adding 40 bp of sequence from I_utg000001c (513056-513096)
+  using J_utg000001c:
+    circularising F_utg000001c by adding 40 bp of sequence from J_utg000001c (425802-425842)
+  choosing best circularisation of 2 alternatives
+    alternative 1 (1,065,058 bp): score = 186,766,895
+    alternative 2 (1,065,018 bp): score = 186,766,875
+    best alternative: 1
+  circularisation complete (1,065,058 bp)
+
+Circularising G_utg000001c:
+  using A_contig_1:
+    no adjustment needed (G_utg000001c is already circular)
+  using B_contig_2:
+    no adjustment needed (G_utg000001c is already circular)
+  using C_contig_1:
+    no adjustment needed (G_utg000001c is already circular)
+  using D_contig_1:
+    no adjustment needed (G_utg000001c is already circular)
+  using E_contig_1:
+    no adjustment needed (G_utg000001c is already circular)
+  using F_utg000001c:
+    no adjustment needed (G_utg000001c is already circular)
+  using H_utg000001c:
+    no adjustment needed (G_utg000001c is already circular)
+  using I_utg000001c:
+    no adjustment needed (G_utg000001c is already circular)
+  using J_utg000001c:
+    no adjustment needed (G_utg000001c is already circular)
+  circularisation complete (1,042,913 bp)
+
+Circularising H_utg000001c:
+  using A_contig_1:
+    no adjustment needed (H_utg000001c is already circular)
+  using B_contig_2:
+    no adjustment needed (H_utg000001c is already circular)
+  using C_contig_1:
+    no adjustment needed (H_utg000001c is already circular)
+  using D_contig_1:
+    no adjustment needed (H_utg000001c is already circular)
+  using E_contig_1:
+    no adjustment needed (H_utg000001c is already circular)
+  using F_utg000001c:
+    no adjustment needed (H_utg000001c is already circular)
+  using G_utg000001c:
+    no adjustment needed (H_utg000001c is already circular)
+  using I_utg000001c:
+    no adjustment needed (H_utg000001c is already circular)
+  using J_utg000001c:
+    no adjustment needed (H_utg000001c is already circular)
+  circularisation complete (1,042,821 bp)
+
+Circularising I_utg000001c:
+  using A_contig_1:
+    circularising I_utg000001c by adding 3 bp of sequence from A_contig_1 (381123-381126)
+  using B_contig_2:
+    no adjustment needed (I_utg000001c is already circular)
+  using C_contig_1:
+    circularising I_utg000001c by adding 3 bp of sequence from C_contig_1 (944616-944619)
+  using D_contig_1:
+    no adjustment needed (I_utg000001c is already circular)
+  using E_contig_1:
+    no adjustment needed (I_utg000001c is already circular)
+  using F_utg000001c:
+    no adjustment needed (I_utg000001c is already circular)
+  using G_utg000001c:
+    no adjustment needed (I_utg000001c is already circular)
+  using H_utg000001c:
+    circularising I_utg000001c by adding 3 bp of sequence from H_utg000001c (489061-489064)
+  using J_utg000001c:
+    no adjustment needed (I_utg000001c is already circular)
+  choosing best circularisation of 2 alternatives
+    alternative 1 (1,042,871 bp): score = 186,770,857
+    alternative 2 (1,042,868 bp): score = 186,770,605
+    best alternative: 1
+  circularisation complete (1,042,871 bp)
+
+Circularising J_utg000001c:
+  using A_contig_1:
+    no adjustment needed (J_utg000001c is already circular)
+  using B_contig_2:
+    no adjustment needed (J_utg000001c is already circular)
+  using C_contig_1:
+    no adjustment needed (J_utg000001c is already circular)
+  using D_contig_1:
+    no adjustment needed (J_utg000001c is already circular)
+  using E_contig_1:
+    no adjustment needed (J_utg000001c is already circular)
+  using F_utg000001c:
+    no adjustment needed (J_utg000001c is already circular)
+  using G_utg000001c:
+    no adjustment needed (J_utg000001c is already circular)
+  using H_utg000001c:
+    no adjustment needed (J_utg000001c is already circular)
+  using I_utg000001c:
+    no adjustment needed (J_utg000001c is already circular)
+  circularisation complete (1,042,500 bp)
+
+
+Finding starting sequence (2020-07-07 09:04:37)
+    In this step, Trycycler finds a sequence to use as a starting point for
+each of the contigs. This can be a standard starting point (e.g. the dnaA gene)
+or if one is not found, then a randomly-chosen unique sequence will be used. If
+necessary, the sequences will be flipped (converted to their reverse complement
+sequence) to ensure that the starting sequence is on the positive strand.
+
+Looking for known starting sequences in each contig...
+
+Found starting sequence 0145_A363_RS01345 (chromosomal replication initiator protein DnaA)
+  ATGCGAGCTTGGGAAGAGTTCCTTTTGCTTCAAGAAAAAGAAATTGGAGT...
+
+A_contig_1:   + strand (using original sequence)
+B_contig_2:   + strand (using original sequence)
+C_contig_1:   + strand (using original sequence)
+D_contig_1:   + strand (using original sequence)
+E_contig_1:   + strand (using original sequence)
+F_utg000001c: + strand (using original sequence)
+G_utg000001c: + strand (using original sequence)
+H_utg000001c: + strand (using original sequence)
+I_utg000001c: + strand (using original sequence)
+J_utg000001c: + strand (using original sequence)
+
+
+Rotating contigs to starting sequence (2020-07-07 09:04:39)
+    For a circular contig, any point in the sequence is a valid starting
+position and it can thus be 'rotated' by moving sequence from the contig start
+to the contig end. In this step, Trycycler rotates each contig such that it
+begins with the starting sequence, ensuring that all contigs begin and end
+together so they can be aligned to each other.
+
+A_contig_1: rotating by 893,220 bp
+   ATGCGAGCTTGGGAAGAGTT...TATTTAGCTGAGATAGTTTT (1,038,291 bp)
+
+B_contig_2: rotating by 469,750 bp
+   ATGCGAGCTTGGGAAGAGTT...TATTTAGCTGAGATAGTTTT (1,038,269 bp)
+
+C_contig_1: rotating by 418,393 bp
+   ATGCGAGCTTGGGAAGAGTT...TATTTAGCTGAGATAGTTTT (1,038,379 bp)
+
+D_contig_1: rotating by 714,626 bp
+   ATGCGAGCTTGGGAAGAGTT...TATTTAGCTGAGATAGTTTT (1,038,384 bp)
+
+E_contig_1: rotating by 130,345 bp
+   ATGCGAGCTTGGGAAGAGTT...TATTTAGCTGAGATAGTTTT (1,038,433 bp)
+
+F_utg000001c: rotating by 1,364 bp
+   ATGCGAGCTTGGAAGAGTTC...TATTTAGCTGAGATAGTTTT (1,065,058 bp)
+
+G_utg000001c: rotating by 530,005 bp
+   ATGCGAGCTTGGGAAGAGTT...TATTTAGCTGAGATAGTTTT (1,042,913 bp)
+
+H_utg000001c: rotating by 1,003,378 bp
+   ATGCGAGCTTGGGAAGAGTT...TATTTAGCTGAGATAGTTTT (1,042,821 bp)
+
+I_utg000001c: rotating by 514,459 bp
+   ATGCGAGCTTGGGAAGAGTT...TATTTAGCTGAGATAGTTTT (1,042,871 bp)
+
+J_utg000001c: rotating by 427,214 bp
+   ATGCGAGCTTTGGGAAGAGT...TATTTAGCTGAGATAGTTTT (1,042,500 bp)
+
+
+Pairwise global alignments (2020-07-07 09:04:39)
+    Trycycler uses the edlib aligner to get global alignments between all pairs
+of sequences. This can help you to spot any problematic sequences that should
+be excluded before continuing. If you see any sequences with notably worse
+identities or max indels, you can remove them (delete the contig's FASTA) and
+run this command again.
+
+  A_contig_1 vs B_contig_2...   99.60% identity, max indel = 2
+  A_contig_1 vs C_contig_1...   99.61% identity, max indel = 2
+  A_contig_1 vs D_contig_1...   99.60% identity, max indel = 2
+  A_contig_1 vs E_contig_1...   99.61% identity, max indel = 2
+  A_contig_1 vs F_utg000001c... 97.28% identity, max indel = 1576
+  A_contig_1 vs G_utg000001c... 99.36% identity, max indel = 7
+  A_contig_1 vs H_utg000001c... 99.36% identity, max indel = 5
+  A_contig_1 vs I_utg000001c... 99.32% identity, max indel = 8
+  A_contig_1 vs J_utg000001c... 99.33% identity, max indel = 10
+  B_contig_2 vs C_contig_1...   99.61% identity, max indel = 2
+  B_contig_2 vs D_contig_1...   99.61% identity, max indel = 2
+  B_contig_2 vs E_contig_1...   99.60% identity, max indel = 2
+  B_contig_2 vs F_utg000001c... 97.28% identity, max indel = 682
+  B_contig_2 vs G_utg000001c... 99.35% identity, max indel = 7
+  B_contig_2 vs H_utg000001c... 99.35% identity, max indel = 5
+  B_contig_2 vs I_utg000001c... 99.31% identity, max indel = 8
+  B_contig_2 vs J_utg000001c... 99.32% identity, max indel = 10
+  C_contig_1 vs D_contig_1...   99.61% identity, max indel = 2
+  C_contig_1 vs E_contig_1...   99.61% identity, max indel = 2
+  C_contig_1 vs F_utg000001c... 97.29% identity, max indel = 335
+  C_contig_1 vs G_utg000001c... 99.36% identity, max indel = 7
+  C_contig_1 vs H_utg000001c... 99.36% identity, max indel = 5
+  C_contig_1 vs I_utg000001c... 99.33% identity, max indel = 8
+  C_contig_1 vs J_utg000001c... 99.33% identity, max indel = 10
+  D_contig_1 vs E_contig_1...   99.61% identity, max indel = 2
+  D_contig_1 vs F_utg000001c... 97.28% identity, max indel = 1576
+  D_contig_1 vs G_utg000001c... 99.36% identity, max indel = 7
+  D_contig_1 vs H_utg000001c... 99.37% identity, max indel = 5
+  D_contig_1 vs I_utg000001c... 99.32% identity, max indel = 8
+  D_contig_1 vs J_utg000001c... 99.33% identity, max indel = 10
+  E_contig_1 vs F_utg000001c... 97.29% identity, max indel = 1576
+  E_contig_1 vs G_utg000001c... 99.36% identity, max indel = 7
+  E_contig_1 vs H_utg000001c... 99.36% identity, max indel = 4
+  E_contig_1 vs I_utg000001c... 99.33% identity, max indel = 8
+  E_contig_1 vs J_utg000001c... 99.34% identity, max indel = 10
+F_utg000001c vs G_utg000001c... 97.48% identity, max indel = 31
+F_utg000001c vs H_utg000001c... 97.48% identity, max indel = 65
+F_utg000001c vs I_utg000001c... 97.45% identity, max indel = 56
+F_utg000001c vs J_utg000001c... 97.44% identity, max indel = 59
+G_utg000001c vs H_utg000001c... 99.57% identity, max indel = 7
+G_utg000001c vs I_utg000001c... 99.53% identity, max indel = 8
+G_utg000001c vs J_utg000001c... 99.53% identity, max indel = 10
+H_utg000001c vs I_utg000001c... 99.52% identity, max indel = 8
+H_utg000001c vs J_utg000001c... 99.53% identity, max indel = 11
+I_utg000001c vs J_utg000001c... 99.49% identity, max indel = 12
+
+Pairwise identities:
+  A_contig_1:   100.00%   99.60%   99.61%   99.60%   99.61%   97.28%   99.36%   99.36%   99.32%   99.33%
+  B_contig_2:    99.60%  100.00%   99.61%   99.61%   99.60%   97.28%   99.35%   99.35%   99.31%   99.32%
+  C_contig_1:    99.61%   99.61%  100.00%   99.61%   99.61%   97.29%   99.36%   99.36%   99.33%   99.33%
+  D_contig_1:    99.60%   99.61%   99.61%  100.00%   99.61%   97.28%   99.36%   99.37%   99.32%   99.33%
+  E_contig_1:    99.61%   99.60%   99.61%   99.61%  100.00%   97.29%   99.36%   99.36%   99.33%   99.34%
+  F_utg000001c:  97.28%   97.28%   97.29%   97.28%   97.29%  100.00%   97.48%   97.48%   97.45%   97.44%
+  G_utg000001c:  99.36%   99.35%   99.36%   99.36%   99.36%   97.48%  100.00%   99.57%   99.53%   99.53%
+  H_utg000001c:  99.36%   99.35%   99.36%   99.37%   99.36%   97.48%   99.57%  100.00%   99.52%   99.53%
+  I_utg000001c:  99.32%   99.31%   99.33%   99.32%   99.33%   97.45%   99.53%   99.52%  100.00%   99.49%
+  J_utg000001c:  99.33%   99.32%   99.33%   99.33%   99.34%   97.44%   99.53%   99.53%   99.49%  100.00%
+
+
+Error: some pairwise identities are below the minimum allowed value of 98.0%.
+Please remove offending sequences or lower the --min_identity threshold and try
+again.
+

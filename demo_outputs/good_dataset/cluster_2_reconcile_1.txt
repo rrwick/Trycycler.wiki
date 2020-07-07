@@ -1,0 +1,41 @@
+
+Starting Trycycler reconcile (2020-07-07 09:29:59)
+    Trycycler reconcile is a tool for reconciling multiple alternative contigs
+with each other.
+
+Input reads: reads.fastq.gz
+  size = 216,308,624 bytes
+
+Input contigs:
+  trycycler/cluster_002/1_contigs/A_contig_2.fasta (7,452 bp)
+  trycycler/cluster_002/1_contigs/C_contig_2.fasta (7,449 bp)
+  trycycler/cluster_002/1_contigs/D_contig_2.fasta (14,941 bp)
+  trycycler/cluster_002/1_contigs/E_contig_2.fasta (7,457 bp)
+  trycycler/cluster_002/1_contigs/G_utg000002c.fasta (7,513 bp)
+  trycycler/cluster_002/1_contigs/I_utg000002c.fasta (7,517 bp)
+
+Checking required software:
+  minimap2: v2.17-r954-dirty
+
+
+Initial check of contigs (2020-07-07 09:29:59)
+    Before proceeding, Trycycler ensures that the input contigs appear
+sufficiently close to each other to make a consensus. If not, the program will
+quit and the user must fix the input contigs (make them more similar to each
+other) or exclude some before trying again.
+
+Relative sequence lengths:
+  A_contig_2:   1.000  1.000  0.499  0.999  0.992  0.991
+  C_contig_2:   1.000  1.000  0.499  0.999  0.991  0.991
+  D_contig_2:   2.005  2.006  1.000  2.004  1.989  1.988
+  E_contig_2:   1.001  1.001  0.499  1.000  0.993  0.992
+  G_utg000002c: 1.008  1.009  0.503  1.008  1.000  0.999
+  I_utg000002c: 1.009  1.009  0.503  1.008  1.001  1.000
+
+
+Error: there is too much length difference between contigs. You must either
+exclude or repair the offending contig sequences and then try running trycycler
+reconcile again. If one of the sequences is too long, it could be due to
+excessive circularisation overlap, and trimming that overlap may allow
+trycycler reconcile to continue.
+

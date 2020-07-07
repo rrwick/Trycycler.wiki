@@ -1,0 +1,40 @@
+
+Starting Trycycler MSA (2020-07-07 09:53:24)
+    Trycycler MSA is a tool for conducting global multiple sequence alignment
+of contig sequences.
+
+Input sequences:
+  A_contig_2: 7,454 bp
+  C_contig_2: 7,449 bp
+  D_contig_2: 7,471 bp
+  E_contig_2: 7,456 bp
+  G_utg000002c: 7,529 bp
+  I_utg000002c: 7,543 bp
+
+Checking required software:
+   MUSCLE: v3.8.1551
+
+
+Partitioning sequences (2020-07-07 09:53:24)
+    The sequences are now partitioned into smaller chunks to make the multiple
+sequence alignment more tractable.
+
+pieces: 1pieces: 2pieces: 3pieces: 4pieces: 5
+
+median piece size: 1,000 bp
+max piece size:    3,000 bp
+
+
+Running Muscle (2020-07-07 09:53:24)
+    Trycycler now runs Muscle on each of the pieces to turn them into multiple
+sequence alignments.
+
+pieces: 1pieces: 2pieces: 3pieces: 4pieces: 5
+
+
+Merging MSA (2020-07-07 09:53:33)
+    Each of the MSA pieces are now merged together and saved to file.
+
+MSA length: 7,563 bp
+Saving to: trycycler/cluster_002/3_msa.fasta
+

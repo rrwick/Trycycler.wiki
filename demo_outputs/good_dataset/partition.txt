@@ -1,0 +1,51 @@
+
+Starting Trycycler partitioning (2020-07-07 10:01:27)
+    Trycycler partition is a tool for partitioning reads by cluster. I.e. each
+read will be assigned to one cluster and saved in a file for that cluster.
+
+Input reads: reads.fastq.gz
+  40,520 reads (210,398,632 bp)
+  N50 = 8,463 bp
+
+Input clusters:
+  trycycler/cluster_001/2_all_seqs.fasta: 9 contigs, mean length = 1,040,317 bp
+  trycycler/cluster_002/2_all_seqs.fasta: 6 contigs, mean length = 7,483 bp
+
+Checking required software:
+  minimap2: v2.17-r954-dirty
+
+
+Aligning reads to each contig (2020-07-07 10:01:29)
+    The reads are independently aligned to each of the contigs and Trycycler
+will remember the single best alignment for each read.
+
+  A_contig_1 (1,038,291 bp): 38,534 alignments
+  B_contig_2 (1,038,269 bp): 38,552 alignments
+  C_contig_1 (1,038,379 bp): 38,544 alignments
+  D_contig_1 (1,038,384 bp): 38,541 alignments
+  E_contig_1 (1,038,433 bp): 38,549 alignments
+G_utg000001c (1,042,913 bp): 38,533 alignments
+H_utg000001c (1,042,821 bp): 38,541 alignments
+I_utg000001c (1,042,871 bp): 38,534 alignments
+J_utg000001c (1,042,500 bp): 38,526 alignments
+
+  A_contig_2 (7,454 bp): 3,058 alignments
+  C_contig_2 (7,449 bp): 3,057 alignments
+  D_contig_2 (7,471 bp): 3,056 alignments
+  E_contig_2 (7,456 bp): 3,067 alignments
+G_utg000002c (7,529 bp): 3,060 alignments
+I_utg000002c (7,543 bp): 3,054 alignments
+
+
+Saving reads to cluster directories (2020-07-07 10:02:30)
+    Reads are now saved in a file in the cluster directory to which they
+aligned best.
+
+trycycler/cluster_001/4_reads.fastq:
+  25,220 reads (62.24%)
+  172,159,763 bases (81.83%)
+
+trycycler/cluster_002/4_reads.fastq:
+  1,650 reads (4.07%)
+  7,869,393 bases (3.74%)
+
