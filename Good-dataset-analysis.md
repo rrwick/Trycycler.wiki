@@ -9,7 +9,7 @@ Which produced [this output](https://github.com/rrwick/Trycycler/wiki/demo_outpu
 Four clusters were made, the first of which seems to be the the chromosome (10 contigs, one from each input assembly) and the second cluster (six contigs) seems to be the plasmid. Clusters 3 and 4 are singletons with only one contig each, both from assembly B.
 
 Looking at the tree helps to see what happened here:
-<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/good_dataset_tree.png" alt="Good dataset tree" width="60%"></p>
+<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/demo_outputs/good_dataset/tree.png" alt="Good dataset tree" width="60%"></p>
 
 Clusters 3 and 4 are both near cluster 2, indicating that they share a lot of _k_-mers in common with cluster 2. I would therefore conclude that they are fragmented/incomplete versions of the plasmid, i.e. assembly B botched the plasmid sequence.
 
