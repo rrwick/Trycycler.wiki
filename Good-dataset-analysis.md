@@ -65,6 +65,41 @@ Which produced [this output](https://github.com/rrwick/Trycycler/wiki/demo_outpu
 
 You can see in the output that during the circularisation step, `D_contig_2` was deemed already circular – consistent with our manual intervention for that sequence.
 
-This cluster's final alignment check looks okay. One sequence (`G_utg000002c`) is a bit messier than the rest, but it's not too bad so I'll leave it in. Whether I leave or remove slightly-worse-than-the-rest contig depends on how many sequences I have in the cluster. E.g. if there were 12 sequences in the cluster and one looks a bit messy, I would exclude it (and then re-run Trycycler reconcile) because 11 sequences is still plenty. But in this case we only have six sequences in the cluster, so I'm more inclined to leave it in.
+This cluster's final alignment check looks okay. Two sequences (`G_utg000002c` and `I_utg000002c`) are a bit messier than the rest, but they aren't too bad so I'll leave them in. Whether I leave or remove slightly-worse-than-the-rest contigs depends on how many sequences I have in the cluster. E.g. if there were 12 sequences in the cluster and two look a bit messy, I would exclude them (and then re-run Trycycler reconcile) because 10 sequences is still plenty. But in this case we only have six sequences in the cluster and removing them would take us down to only four, so I'm inclined to leave them in.
 
 
+
+## Trycycler MSA, partition and consensus
+
+The hard work is now behind us! Time to run Trycycler MSA on each cluster:
+```bash
+trycycler msa --cluster_dir trycycler/cluster_001
+trycycler msa --cluster_dir trycycler/cluster_002
+```
+([cluster 1 MSA output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/good_dataset/cluster_1_msa.txt) and [cluster 2 MSA output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/good_dataset/cluster_2_msa.txt))
+
+In case you're curious, you can peak inside the MSA for cluster 2 and see why those two contigs (`G_utg000002c` and `I_utg000002c`) had worse alignments: they each contain a modest insertion. `I_utg000002c`'s insertion is ~1150 bp into the alignment and `G_utg000002c`'s insertion is ~6400 bp in.
+
+Then Trycycler partition:
+```bash
+trycycler partition --reads reads.fastq.gz --cluster_dirs trycycler/cluster_*
+```
+([partition output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/good_dataset/partition.txt))
+
+Then Trycycler consensus on each cluster:
+```bash
+trycycler consensus --cluster_dir trycycler/cluster_001
+trycycler consensus --cluster_dir trycycler/cluster_002
+```
+([cluster 1 consensus output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/good_dataset/cluster_1_consensus.txt) and [cluster 2 consensus output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/good_dataset/cluster_2_consensus.txt))
+
+All of these steps ran without any problem!
+
+I then concatenated each cluster's consensus into a single FASTA for the genome:
+```
+cat trycycler/cluster_*/7_final_consensus.fasta > assembly.fasta
+```
+
+
+
+## Final thoughts
