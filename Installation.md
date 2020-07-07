@@ -20,7 +20,7 @@ If one of the above commands works for you, then you're done! If not, read on...
 
 ## Pip issues
 
-Above, I used the `pip3` command to ensure that the installation is done with Python 3 (as many systems will have both Python 2 and 3 installed). However, depending on how your copy of Python 3 is installed, you may not have `pip3` and could get an error like `Command 'pip3' not found`. If this happens to you, read on.
+Above, I used the `pip3` command to ensure that the installation is done with Python 3 (as many systems will have both Python 2 and Python 3 installed). However, depending on how your copy of Python 3 is installed, you may not have `pip3` and could get an error like `Command 'pip3' not found`. If this happens to you, read on.
 
 
 ### Use `pip`
@@ -35,7 +35,7 @@ pip install git+https://github.com/rrwick/Trycycler.git
 
 ### Use `python3 -m pip`
 
-If you don't have `pip3` and you can't use `pip` (because your `pip` is for Python 2), then you try using the slightly more verbose `python3 -m pip` instead.
+If you don't have `pip3` and you can't use `pip` (e.g. because your `pip` is for Python 2), then you try using the slightly more verbose `python3 -m pip` instead.
 
 Your installation command would then look like this:
 ```
@@ -57,12 +57,12 @@ Trycycler requires the [Edlib](https://github.com/Martinsos/edlib/tree/master/bi
 
 ### Installing GCC on Linux
 
-If you are using Ubuntu (or a closely related distribution), then you can use the [apt package manager](https://wiki.debian.org/Apt) to get things set up:
+If you are using Ubuntu (or a related distribution), then you can use the [apt package manager](https://wiki.debian.org/Apt) to get things set up:
 ```
 sudo apt install build-essential
 ```
 
-If you are using CentOS (or a closely related distribution), then this command should do the trick:
+If you are using CentOS (or a related distribution), then this command should do the trick:
 ```
 sudo yum groupinstall "Development Tools"
 ```
