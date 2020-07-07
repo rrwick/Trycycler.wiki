@@ -103,3 +103,5 @@ cat trycycler/cluster_*/7_final_consensus.fasta > assembly.fasta
 
 
 ## Final thoughts
+
+This example involved a bit of manual intervention and judgement, but we were still able to get a clean assembly. Comparing the resulting consensus assembly back to the reference reveals plenty of homopolymer-length errors (created by systematic errors in the input reads) but other than that, the assembly looks great!
