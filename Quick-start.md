@@ -1,10 +1,10 @@
 In brief, the steps involved in getting a Trycycler consensus assembly are:
 * Prepare the input files:
   * Create multiple independent assemblies of the same isolate from a long-read set. Save these as `assemblies/*.fasta`.
-  * Save the long reads used to generate those assemblies as `reads.fastq`.
+  * Save the long reads used to generate those assemblies as `reads.fastq` (gzipped reads also work).
 * Run Trycycler cluster to group similar contigs together:
   * `trycycler cluster --assemblies assemblies/*.fasta --reads reads.fastq --out_dir trycycler`
-* Manually inspect the clusters and decide which are valid:
+* Manually inspect the clusters to decide which are valid:
   * For this example, we'll assume `cluster_001`, `cluster_002` and `cluster_003` are the good clusters which represent replicons for which we want a consensus.
   * Delete or rename all other cluster directories (so you can [glob](https://en.wikipedia.org/wiki/Glob_(programming)) for the good clusters with `trycycler/cluster_*`).
 * Run Trycycler reconcile on each of the clusters:
@@ -26,3 +26,5 @@ In brief, the steps involved in getting a Trycycler consensus assembly are:
   * `cat trycycler/cluster_*/7_final_consensus.fasta > trycycler/consensus.fasta`
 
 For more information, please look at the wiki pages for each of the steps involved.
+
+If you're new to Trycycler, I'd recommend trying it out on the [[Demo datasets]].
