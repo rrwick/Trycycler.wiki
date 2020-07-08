@@ -7,14 +7,14 @@ groups.
 Input assemblies:
   A: assemblies/assembly_00.fasta (1,531,437 bp, 49 contigs)
   B: assemblies/assembly_01.fasta (1,337,537 bp, 44 contigs)
-  C: assemblies/assembly_03.fasta (1,352,371 bp, 35 contigs)
-  D: assemblies/assembly_05.fasta (1,443,339 bp, 52 contigs)
-  E: assemblies/assembly_08.fasta (1,345,227 bp, 39 contigs)
-  F: assemblies/assembly_15.fasta (  982,904 bp,  3 contigs)
-  G: assemblies/assembly_17.fasta (  992,164 bp,  3 contigs)
-  H: assemblies/assembly_19.fasta (1,040,141 bp,  1 contig)
-  I: assemblies/assembly_22.fasta (  984,430 bp,  3 contigs)
-  J: assemblies/assembly_23.fasta (1,041,166 bp,  1 contig)
+  C: assemblies/assembly_02.fasta (1,352,371 bp, 35 contigs)
+  D: assemblies/assembly_03.fasta (1,443,339 bp, 52 contigs)
+  E: assemblies/assembly_04.fasta (1,345,227 bp, 39 contigs)
+  F: assemblies/assembly_05.fasta (  982,904 bp,  3 contigs)
+  G: assemblies/assembly_06.fasta (  992,164 bp,  3 contigs)
+  H: assemblies/assembly_07.fasta (1,040,141 bp,  1 contig)
+  I: assemblies/assembly_08.fasta (  984,430 bp,  3 contigs)
+  J: assemblies/assembly_09.fasta (1,041,166 bp,  1 contig)
 
 Creating output directory: trycycler
 
@@ -133,7 +133,7 @@ B (assemblies/assembly_01.fasta):
   B_contig_60:     9,340 bp,   17.6x
   B_contig_7:      6,138 bp,    3.3x
 
-C (assemblies/assembly_03.fasta):
+C (assemblies/assembly_02.fasta):
   35,015 alignments, mean depth = 138.9x
   C_contig_10:   8,512 bp,   12.8x
   C_contig_11:  27,383 bp,  116.3x
@@ -171,7 +171,7 @@ C (assemblies/assembly_03.fasta):
   C_contig_8:    2,791 bp,    1.6x
   C_contig_9:  304,457 bp,  147.3x
 
-D (assemblies/assembly_05.fasta):
+D (assemblies/assembly_03.fasta):
   35,093 alignments, mean depth = 131.1x
   D_contig_10:  79,416 bp,  148.1x
   D_contig_11:   1,406 bp,    1.0x
@@ -226,7 +226,7 @@ D (assemblies/assembly_05.fasta):
   D_contig_8:    4,439 bp,    2.8x
   D_contig_9:    4,114 bp,    2.8x
 
-E (assemblies/assembly_08.fasta):
+E (assemblies/assembly_04.fasta):
   35,056 alignments, mean depth = 141.3x
   E_contig_1:  745,096 bp, 166.6x
   E_contig_10:  10,555 bp,  41.7x
@@ -268,29 +268,29 @@ E (assemblies/assembly_08.fasta):
   E_contig_8:    2,728 bp,   0.9x
   E_contig_9:    3,396 bp,   1.4x
 
-F (assemblies/assembly_15.fasta):
+F (assemblies/assembly_05.fasta):
   31,388 alignments, mean depth = 175.9x
   F_utg000001l: 596,164 bp, 176.2x
   F_utg000002l: 366,132 bp, 175.8x
   F_utg000003l:  20,608 bp, 169.4x
 
-G (assemblies/assembly_17.fasta):
+G (assemblies/assembly_06.fasta):
   31,495 alignments, mean depth = 175.5x
   G_utg000001l: 121,225 bp, 175.1x
   G_utg000002l: 454,180 bp, 175.1x
   G_utg000003l: 416,759 bp, 176.1x
 
-H (assemblies/assembly_19.fasta):
+H (assemblies/assembly_07.fasta):
   32,782 alignments, mean depth = 175.1x
   H_utg000001l: 1,040,141 bp, 175.1x
 
-I (assemblies/assembly_22.fasta):
+I (assemblies/assembly_08.fasta):
   31,318 alignments, mean depth = 174.4x
   I_utg000001l: 217,819 bp, 176.5x
   I_utg000002l: 425,204 bp, 174.7x
   I_utg000003l: 341,407 bp, 172.8x
 
-J (assemblies/assembly_23.fasta):
+J (assemblies/assembly_09.fasta):
   32,801 alignments, mean depth = 175.2x
   J_utg000001c: 1,041,166 bp, 175.2x
 
@@ -308,34 +308,34 @@ B (assemblies/assembly_01.fasta):
   removed for short length: B_contig_47
   removed for low depth:    B_contig_10, B_contig_11, B_contig_12, B_contig_13, B_contig_14, B_contig_15, B_contig_16, B_contig_17, B_contig_18, B_contig_19, B_contig_2, B_contig_20, B_contig_23, B_contig_26, B_contig_29, B_contig_3, B_contig_31, B_contig_35, B_contig_36, B_contig_37, B_contig_38, B_contig_39, B_contig_40, B_contig_43, B_contig_45, B_contig_46, B_contig_50, B_contig_52, B_contig_54, B_contig_56, B_contig_57, B_contig_58, B_contig_59, B_contig_6, B_contig_7
 
-C (assemblies/assembly_03.fasta):
+C (assemblies/assembly_02.fasta):
   passed filtering:         C_contig_11, C_contig_16, C_contig_2, C_contig_20, C_contig_22, C_contig_33, C_contig_34, C_contig_39, C_contig_42, C_contig_48, C_contig_50, C_contig_9
   removed for short length: C_contig_38, C_contig_40, C_contig_41
   removed for low depth:    C_contig_10, C_contig_12, C_contig_19, C_contig_23, C_contig_28, C_contig_29, C_contig_30, C_contig_31, C_contig_32, C_contig_35, C_contig_37, C_contig_4, C_contig_43, C_contig_44, C_contig_45, C_contig_47, C_contig_49, C_contig_5, C_contig_51, C_contig_8
 
-D (assemblies/assembly_05.fasta):
+D (assemblies/assembly_03.fasta):
   passed filtering:         D_contig_10, D_contig_13, D_contig_22, D_contig_28, D_contig_3, D_contig_42, D_contig_53, D_contig_56, D_contig_57, D_contig_61, D_contig_63, D_contig_65, D_contig_68, D_contig_69, D_contig_70
   removed for short length: D_contig_2, D_contig_62
   removed for low depth:    D_contig_11, D_contig_14, D_contig_17, D_contig_18, D_contig_19, D_contig_21, D_contig_27, D_contig_29, D_contig_30, D_contig_31, D_contig_32, D_contig_33, D_contig_37, D_contig_38, D_contig_39, D_contig_4, D_contig_40, D_contig_43, D_contig_46, D_contig_47, D_contig_48, D_contig_49, D_contig_5, D_contig_50, D_contig_52, D_contig_54, D_contig_55, D_contig_58, D_contig_59, D_contig_6, D_contig_60, D_contig_64, D_contig_7, D_contig_8, D_contig_9
 
-E (assemblies/assembly_08.fasta):
+E (assemblies/assembly_04.fasta):
   passed filtering:         E_contig_1, E_contig_10, E_contig_12, E_contig_2, E_contig_39, E_contig_40, E_contig_42, E_contig_45, E_contig_5, E_contig_6
   removed for short length: E_contig_20, E_contig_34
   removed for low depth:    E_contig_11, E_contig_13, E_contig_14, E_contig_15, E_contig_16, E_contig_17, E_contig_18, E_contig_21, E_contig_22, E_contig_25, E_contig_26, E_contig_29, E_contig_3, E_contig_31, E_contig_32, E_contig_33, E_contig_35, E_contig_4, E_contig_41, E_contig_43, E_contig_44, E_contig_46, E_contig_47, E_contig_48, E_contig_7, E_contig_8, E_contig_9
 
-F (assemblies/assembly_15.fasta):
+F (assemblies/assembly_05.fasta):
   all contigs passed filtering
 
-G (assemblies/assembly_17.fasta):
+G (assemblies/assembly_06.fasta):
   all contigs passed filtering
 
-H (assemblies/assembly_19.fasta):
+H (assemblies/assembly_07.fasta):
   all contigs passed filtering
 
-I (assemblies/assembly_22.fasta):
+I (assemblies/assembly_08.fasta):
   all contigs passed filtering
 
-J (assemblies/assembly_23.fasta):
+J (assemblies/assembly_09.fasta):
   all contigs passed filtering
 
 
