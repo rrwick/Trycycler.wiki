@@ -1,0 +1,230 @@
+
+Starting Trycycler clustering (2020-07-08 15:09:13)
+    Trycycler cluster is a tool for clustering the contigs from multiple
+different assemblies (e.g. from different assemblers) into highly-similar
+groups.
+
+Input assemblies:
+  A: assemblies/assembly_00.fasta (1,059,199 bp,  8 contigs)
+  B: assemblies/assembly_01.fasta (1,071,270 bp,  7 contigs)
+  C: assemblies/assembly_02.fasta (1,077,419 bp,  4 contigs)
+  D: assemblies/assembly_03.fasta (1,051,761 bp,  2 contigs)
+  E: assemblies/assembly_04.fasta (1,102,092 bp, 14 contigs)
+  F: assemblies/assembly_05.fasta (1,042,360 bp,  1 contig)
+  G: assemblies/assembly_06.fasta (1,042,247 bp,  1 contig)
+  H: assemblies/assembly_07.fasta (1,042,318 bp,  1 contig)
+  I: assemblies/assembly_08.fasta (  958,895 bp,  1 contig)
+  J: assemblies/assembly_09.fasta (1,042,635 bp,  1 contig)
+
+Creating output directory: trycycler
+
+Input reads: reads.fastq.gz
+  40,290 reads (210,394,620 bp)
+  N50 = 8,512 bp
+
+Checking required software:
+      Mash: v2.1.1
+         R: v3.6.2
+       ape: v5.3
+  phangorn: v2.5.5
+
+
+Getting contig depths (2020-07-08 15:09:17)
+    Trycycler now aligns the reads to each of the assemblies to assign a read
+depth value to each of the contigs. Contigs displayed in red have a low read
+depth and will be filtered out.
+
+A (assemblies/assembly_00.fasta):
+  35,863 alignments, mean depth = 182.4x
+  A_contig_1:  1,037,018 bp,  178.9x
+  A_contig_10:     7,455 bp, 1031.5x
+  A_contig_2:      2,526 bp,    2.9x
+  A_contig_4:      2,468 bp,    0.8x
+  A_contig_5:      2,289 bp,    1.7x
+  A_contig_7:      2,171 bp,    1.4x
+  A_contig_8:      2,664 bp,    0.4x
+  A_contig_9:      2,608 bp,    3.5x
+
+B (assemblies/assembly_01.fasta):
+  35,870 alignments, mean depth = 180.5x
+  B_contig_2:     1,634 bp,    1.0x
+  B_contig_3: 1,036,565 bp,  178.1x
+  B_contig_4:    10,184 bp,   79.6x
+  B_contig_5:     2,862 bp,    3.2x
+  B_contig_7:     3,803 bp,    1.2x
+  B_contig_8:     7,455 bp, 1040.5x
+  B_contig_9:     8,767 bp,   19.5x
+
+C (assemblies/assembly_02.fasta):
+  35,883 alignments, mean depth = 178.5x
+  C_contig_3: 998,838 bp,  176.1x
+  C_contig_4:   7,535 bp, 1035.8x
+  C_contig_5:  31,482 bp,   65.5x
+  C_contig_6:  39,564 bp,  165.2x
+
+D (assemblies/assembly_03.fasta):
+  35,898 alignments, mean depth = 185.6x
+  D_contig_1: 1,036,820 bp, 178.8x
+  D_contig_2:    14,941 bp, 654.7x
+
+E (assemblies/assembly_04.fasta):
+  35,872 alignments, mean depth = 175.4x
+  E_contig_10:     3,337 bp,    0.6x
+  E_contig_14:     2,265 bp,    1.7x
+  E_contig_15:     8,819 bp,   36.4x
+  E_contig_16:     6,344 bp,   18.3x
+  E_contig_17:     3,157 bp,    2.3x
+  E_contig_18:     7,450 bp, 1034.5x
+  E_contig_2:      2,029 bp,    1.4x
+  E_contig_3:  1,036,795 bp,  178.3x
+  E_contig_4:      3,265 bp,   11.9x
+  E_contig_5:      7,181 bp,    6.6x
+  E_contig_6:      7,932 bp,    5.3x
+  E_contig_7:      5,814 bp,    7.9x
+  E_contig_8:      3,092 bp,    1.1x
+  E_contig_9:      4,612 bp,   20.4x
+
+F (assemblies/assembly_05.fasta):
+  33,665 alignments, mean depth = 179.1x
+  F_utg000001c: 1,042,360 bp, 179.1x
+
+G (assemblies/assembly_06.fasta):
+  33,671 alignments, mean depth = 178.9x
+  G_utg000001c: 1,042,247 bp, 178.9x
+
+H (assemblies/assembly_07.fasta):
+  33,670 alignments, mean depth = 178.9x
+  H_utg000001c: 1,042,318 bp, 178.9x
+
+I (assemblies/assembly_08.fasta):
+  31,356 alignments, mean depth = 180.0x
+  I_utg000001l: 958,895 bp, 180.0x
+
+J (assemblies/assembly_09.fasta):
+  33,660 alignments, mean depth = 178.9x
+  J_utg000001c: 1,042,635 bp, 178.9x
+
+
+Filtering contigs (2020-07-08 15:13:48)
+    Contigs are now filtered out if they are too short (<1,000 bp) or too low
+depth (<0.1 times the mean depth).
+
+A (assemblies/assembly_00.fasta):
+  passed filtering:         A_contig_1, A_contig_10
+  removed for low depth:    A_contig_2, A_contig_4, A_contig_5, A_contig_7, A_contig_8, A_contig_9
+
+B (assemblies/assembly_01.fasta):
+  passed filtering:         B_contig_3, B_contig_4, B_contig_8, B_contig_9
+  removed for low depth:    B_contig_2, B_contig_5, B_contig_7
+
+C (assemblies/assembly_02.fasta):
+  all contigs passed filtering
+
+D (assemblies/assembly_03.fasta):
+  all contigs passed filtering
+
+E (assemblies/assembly_04.fasta):
+  passed filtering:         E_contig_15, E_contig_16, E_contig_18, E_contig_3, E_contig_9
+  removed for low depth:    E_contig_10, E_contig_14, E_contig_17, E_contig_2, E_contig_4, E_contig_5, E_contig_6, E_contig_7, E_contig_8
+
+F (assemblies/assembly_05.fasta):
+  all contigs passed filtering
+
+G (assemblies/assembly_06.fasta):
+  all contigs passed filtering
+
+H (assemblies/assembly_07.fasta):
+  all contigs passed filtering
+
+I (assemblies/assembly_08.fasta):
+  all contigs passed filtering
+
+J (assemblies/assembly_09.fasta):
+  all contigs passed filtering
+
+
+Building distance matrix (2020-07-08 15:13:48)
+    Mash is used to build a distance matrix of all contigs in the assemblies.
+
+A_contig_1:   0.000  0.250  0.004  0.182  0.250  0.230  0.005  0.250  0.142  0.130  0.004  0.250  0.230  0.204  0.250  0.004  0.250  0.006  0.006  0.006  0.008  0.006
+A_contig_10:  0.250  0.000  0.250  0.250  0.003  0.250  0.250  0.002  0.250  0.250  0.250  0.003  0.250  0.250  0.003  0.250  0.250  0.250  0.250  0.250  0.250  0.250
+B_contig_3:   0.004  0.250  0.000  0.220  0.250  0.171  0.005  0.250  0.142  0.126  0.004  0.250  0.192  0.211  0.250  0.004  0.244  0.006  0.006  0.006  0.008  0.006
+B_contig_4:   0.204  0.250  0.220  0.000  0.250  0.250  0.204  0.250  0.250  0.250  0.211  0.250  0.250  0.250  0.250  0.204  0.250  0.220  0.211  0.211  0.197  0.204
+B_contig_8:   0.250  0.003  0.250  0.250  0.000  0.250  0.250  0.003  0.250  0.250  0.250  0.003  0.250  0.250  0.003  0.250  0.250  0.250  0.250  0.250  0.250  0.250
+B_contig_9:   0.171  0.250  0.171  0.250  0.250  0.000  0.171  0.250  0.250  0.250  0.171  0.250  0.250  0.250  0.250  0.171  0.250  0.171  0.174  0.171  0.204  0.178
+C_contig_3:   0.005  0.250  0.005  0.182  0.250  0.220  0.000  0.250  0.140  0.250  0.005  0.250  0.211  0.204  0.250  0.005  0.250  0.007  0.006  0.007  0.009  0.007
+C_contig_4:   0.250  0.003  0.250  0.250  0.003  0.250  0.250  0.000  0.250  0.250  0.250  0.003  0.250  0.250  0.003  0.250  0.250  0.250  0.250  0.250  0.250  0.250
+C_contig_5:   0.139  0.250  0.142  0.250  0.250  0.250  0.139  0.250  0.000  0.250  0.142  0.250  0.250  0.250  0.250  0.140  0.250  0.142  0.144  0.140  0.139  0.144
+C_contig_6:   0.126  0.250  0.126  0.250  0.250  0.250  0.250  0.250  0.250  0.000  0.124  0.250  0.250  0.250  0.250  0.124  0.250  0.126  0.128  0.126  0.123  0.126
+D_contig_1:   0.004  0.250  0.004  0.182  0.250  0.220  0.005  0.250  0.142  0.130  0.000  0.250  0.211  0.204  0.250  0.004  0.250  0.006  0.006  0.006  0.008  0.006
+D_contig_2:   0.250  0.003  0.250  0.250  0.003  0.250  0.250  0.002  0.250  0.250  0.250  0.000  0.250  0.250  0.003  0.250  0.250  0.250  0.250  0.250  0.250  0.250
+E_contig_15:  0.192  0.250  0.192  0.250  0.250  0.250  0.192  0.250  0.250  0.250  0.192  0.250  0.000  0.250  0.250  0.192  0.250  0.192  0.192  0.197  0.250  0.192
+E_contig_16:  0.204  0.250  0.211  0.250  0.250  0.250  0.204  0.250  0.250  0.250  0.204  0.250  0.250  0.000  0.250  0.220  0.250  0.204  0.211  0.211  0.211  0.211
+E_contig_18:  0.250  0.003  0.250  0.250  0.003  0.250  0.250  0.003  0.250  0.250  0.250  0.003  0.250  0.250  0.000  0.250  0.250  0.250  0.250  0.250  0.250  0.250
+E_contig_3:   0.003  0.250  0.004  0.204  0.250  0.171  0.005  0.250  0.140  0.124  0.003  0.250  0.192  0.220  0.250  0.000  0.250  0.006  0.005  0.005  0.008  0.006
+E_contig_9:   0.244  0.250  0.244  0.250  0.250  0.250  0.244  0.250  0.250  0.250  0.244  0.250  0.250  0.250  0.250  0.250  0.000  0.244  0.244  0.244  0.230  0.244
+F_utg000001c: 0.006  0.250  0.006  0.182  0.250  0.220  0.007  0.250  0.144  0.135  0.006  0.250  0.220  0.204  0.250  0.006  0.250  0.000  0.004  0.004  0.006  0.004
+G_utg000001c: 0.006  0.250  0.006  0.187  0.250  0.220  0.006  0.250  0.146  0.134  0.006  0.250  0.220  0.204  0.250  0.005  0.250  0.004  0.000  0.004  0.006  0.004
+H_utg000001c: 0.006  0.250  0.007  0.182  0.250  0.220  0.007  0.250  0.148  0.135  0.006  0.250  0.230  0.204  0.250  0.006  0.250  0.004  0.004  0.000  0.006  0.004
+I_utg000001l: 0.008  0.250  0.008  0.182  0.250  0.250  0.009  0.250  0.142  0.132  0.008  0.250  0.250  0.204  0.250  0.008  0.250  0.006  0.006  0.006  0.000  0.006
+J_utg000001c: 0.006  0.250  0.006  0.204  0.250  0.178  0.007  0.250  0.144  0.126  0.006  0.250  0.192  0.211  0.250  0.006  0.244  0.004  0.004  0.004  0.006  0.000
+
+
+Clustering (2020-07-08 15:13:54)
+    The contigs are now split into clusters using a complete-linkage
+hierarchical approach.
+
+trycycler/cluster_001/1_contigs:
+  trycycler/cluster_001/1_contigs/A_contig_1.fasta:   1,037,018 bp,  178.9x
+  trycycler/cluster_001/1_contigs/B_contig_3.fasta:   1,036,565 bp,  178.1x
+  trycycler/cluster_001/1_contigs/C_contig_3.fasta:     998,838 bp,  176.1x
+  trycycler/cluster_001/1_contigs/D_contig_1.fasta:   1,036,820 bp,  178.8x
+  trycycler/cluster_001/1_contigs/E_contig_3.fasta:   1,036,795 bp,  178.3x
+  trycycler/cluster_001/1_contigs/F_utg000001c.fasta: 1,042,360 bp,  179.1x
+  trycycler/cluster_001/1_contigs/G_utg000001c.fasta: 1,042,247 bp,  178.9x
+  trycycler/cluster_001/1_contigs/H_utg000001c.fasta: 1,042,318 bp,  178.9x
+  trycycler/cluster_001/1_contigs/I_utg000001l.fasta:   958,895 bp,  180.0x
+  trycycler/cluster_001/1_contigs/J_utg000001c.fasta: 1,042,635 bp,  178.9x
+
+trycycler/cluster_002/1_contigs:
+  trycycler/cluster_002/1_contigs/A_contig_10.fasta:      7,455 bp, 1031.5x
+  trycycler/cluster_002/1_contigs/B_contig_8.fasta:       7,455 bp, 1040.5x
+  trycycler/cluster_002/1_contigs/C_contig_4.fasta:       7,535 bp, 1035.8x
+  trycycler/cluster_002/1_contigs/D_contig_2.fasta:      14,941 bp,  654.7x
+  trycycler/cluster_002/1_contigs/E_contig_18.fasta:      7,450 bp, 1034.5x
+
+trycycler/cluster_003/1_contigs:
+  trycycler/cluster_003/1_contigs/C_contig_6.fasta:      39,564 bp,  165.2x
+
+trycycler/cluster_004/1_contigs:
+  trycycler/cluster_004/1_contigs/C_contig_5.fasta:      31,482 bp,   65.5x
+
+trycycler/cluster_005/1_contigs:
+  trycycler/cluster_005/1_contigs/B_contig_4.fasta:      10,184 bp,   79.6x
+
+trycycler/cluster_006/1_contigs:
+  trycycler/cluster_006/1_contigs/E_contig_15.fasta:      8,819 bp,   36.4x
+
+trycycler/cluster_007/1_contigs:
+  trycycler/cluster_007/1_contigs/B_contig_9.fasta:       8,767 bp,   19.5x
+
+trycycler/cluster_008/1_contigs:
+  trycycler/cluster_008/1_contigs/E_contig_16.fasta:      6,344 bp,   18.3x
+
+trycycler/cluster_009/1_contigs:
+  trycycler/cluster_009/1_contigs/E_contig_9.fasta:       4,612 bp,   20.4x
+
+
+Building FastME tree (2020-07-08 15:13:54)
+    R (ape and phangorn) are used to build a FastME tree of the relationships
+between the contigs.
+
+saving distance matrix: trycycler/contigs.phylip
+saving tree: trycycler/contigs.newick
+
+
+Finished! (2020-07-08 15:13:55)
+    Now you must decide which clusters are good (i.e. contain well-assembled
+contigs for replicons in the genome) and which are bad (i.e. contain incomplete
+or spurious contigs). You can then delete the directories corresponding to the
+bad clusters and proceed to the next step in the pipeline: trycycler reconcile.

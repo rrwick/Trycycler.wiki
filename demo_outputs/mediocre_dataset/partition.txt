@@ -1,0 +1,47 @@
+
+Starting Trycycler partitioning (2020-07-08 17:59:32)
+    Trycycler partition is a tool for partitioning reads by cluster. I.e. each
+read will be assigned to one cluster and saved in a file for that cluster.
+
+Input reads: reads.fastq.gz
+  40,290 reads (210,394,620 bp)
+  N50 = 8,512 bp
+
+Input clusters:
+  trycycler/cluster_001/2_all_seqs.fasta: 7 contigs, mean length = 1,039,172 bp
+  trycycler/cluster_002/2_all_seqs.fasta: 5 contigs, mean length = 7,464 bp
+
+Checking required software:
+  minimap2: v2.17-r954-dirty
+
+
+Aligning reads to each contig (2020-07-08 17:59:35)
+    The reads are independently aligned to each of the contigs and Trycycler
+will remember the single best alignment for each read.
+
+  A_contig_1 (1,037,020 bp): 37,560 alignments
+  B_contig_3 (1,036,225 bp): 37,570 alignments
+  D_contig_1 (1,036,829 bp): 37,558 alignments
+  E_contig_3 (1,036,935 bp): 37,536 alignments
+G_utg000001c (1,042,247 bp): 37,506 alignments
+H_utg000001c (1,042,318 bp): 37,508 alignments
+J_utg000001c (1,042,635 bp): 37,480 alignments
+
+A_contig_10 (7,459 bp): 2,910 alignments
+ B_contig_8 (7,455 bp): 2,917 alignments
+ C_contig_4 (7,471 bp): 2,913 alignments
+ D_contig_2 (7,482 bp): 2,913 alignments
+E_contig_18 (7,457 bp): 2,912 alignments
+
+
+Saving reads to cluster directories (2020-07-08 18:00:20)
+    Reads are now saved in a file in the cluster directory to which they
+aligned best.
+
+trycycler/cluster_001/4_reads.fastq:
+  23,819 reads (59.12%)
+  165,636,003 bases (78.73%)
+
+trycycler/cluster_002/4_reads.fastq:
+  1,485 reads (3.69%)
+  7,250,649 bases (3.45%)
