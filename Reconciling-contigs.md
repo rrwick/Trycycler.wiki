@@ -18,7 +18,7 @@ Trycycler reconcile will:
 * If the replicon is circular:
   * Fix any circularisation issues (i.e. add/remove sequence at each contig's start/end as necessary)
   * Rotate the contigs to a common starting sequence
-* Perform a final check to make sure the normalised/circularised contigs are sufficiently similar to each other for the [[next step|Multiple sequence alignment]]
+* Perform a final alignment check to make sure the normalised/circularised contigs are sufficiently similar to each other for the [[next step|Multiple sequence alignment]]
 
 If all goes well, this step will run and complete on its own. However, it may not and you'll need to manually intervene, for example deleting a contig sequence that is causing problems.
 
