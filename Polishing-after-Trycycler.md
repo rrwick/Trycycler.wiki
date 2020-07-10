@@ -4,10 +4,10 @@ Assuming your long reads are from an [Oxford Nanopore](https://nanoporetech.com)
 
 The commands could look something like this:
 ```bash
-for cluster in trycycler/cluster_*; do
-    medaka_consensus -i "$cluster"/4_reads.fastq -d "$cluster"/7_final_consensus.fasta -o "$cluster"/medaka -m r941_min_high_g360
-    mv "$cluster"/medaka/consensus.fasta "$cluster"/8_medaka.fasta
-    rm -r "$cluster"/medaka "$cluster"/*.fai "$cluster"/*.mmi
+for c in trycycler/cluster_*; do
+    medaka_consensus -i "$c"/4_reads.fastq -d "$c"/7_final_consensus.fasta -o "$c"/medaka -m r941_min_high_g360
+    mv "$c"/medaka/consensus.fasta "$c"/8_medaka.fasta
+    rm -r "$c"/medaka "$c"/*.fai "$c"/*.mmi
 done
 ```
 Note that you need to change the model parameter to whatever is most appropriate for your basecalling.
