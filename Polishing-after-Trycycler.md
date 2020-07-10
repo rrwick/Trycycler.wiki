@@ -1,6 +1,6 @@
 ## Medaka
 
-Assuming your long reads are from an Oxford Nanopore sequencer, you can run [Medaka](https://github.com/nanoporetech/medaka) on Trycycler's consensus sequences to further increase their accuracy. Medaka uses fastq reads as input (as opposed to raw-signal fast5 reads) which makes it easy to run on Trycycler's clusters with partitioned reads. And [last time I checked](https://github.com/rrwick/August-2019-consensus-accuracy-update), Medaka gave the highest-identity results for Nanopore-only assemblies.
+Assuming your long reads are from an [Oxford Nanopore](https://nanoporetech.com) sequencer, you can run [Medaka](https://github.com/nanoporetech/medaka) on Trycycler's consensus sequences to further increase their accuracy. Medaka uses fastq reads as input (as opposed to raw-signal fast5 reads) which makes it easy to run on Trycycler's clusters with partitioned reads. And [last time I checked](https://github.com/rrwick/August-2019-consensus-accuracy-update), Medaka gave the highest-identity results for Nanopore-only assemblies.
 
 The commands could look something like this:
 ```bash
@@ -22,13 +22,16 @@ cat trycycler/cluster_*/8_medaka.fasta > trycycler/consensus.fasta
 
 If you also have Illumina reads, then you could use [Pilon](https://github.com/broadinstitute/pilon) to polish more. The following instructions show how I do Pilon-polishing of a Trycycler assembly.
 
-Software requirements:
+#### Software requirements
+
 * [fastp](https://github.com/OpenGene/fastp) for Illumina read QC
 * [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) for Illumina read alignment
 * [Samtools](http://www.htslib.org/) for BAM processing
 * [Pilon](https://github.com/broadinstitute/pilon) for assembly polishing
 
-I will assume your inputs are called:
+
+#### Input files
+
 * `consensus.fasta`: the Trycycler assembly to be polished (post-Medaka if possible)
 * `reads_1.fastq.gz`, `reads_2.fastq.gz`: paired Illumina reads
 
@@ -48,10 +51,10 @@ Pilon likes to know whether reads aligned in a proper pair or not, so it's impor
 Paired-end insert sizes (a.k.a. fragment lengths) vary between read sets, so we can do an initial alignment to get an estimate of the typical insert range:
 ```bash
 bowtie2-build consensus.fasta consensus.fasta
-bowtie2 -1 1.fastq.gz -2 2.fastq.gz -x consensus.fasta --fast --threads 16 -I 0 -X 5000 -S insert_size_test.sam
+bowtie2 -1 1.fastq.gz -2 2.fastq.gz -x consensus.fasta --fast --threads 16 -I 0 -X 1000 -S insert_size_test.sam
 ```
 
-Then open a Python3 interpreter (run `python3`) and paste in this code to get the 1st and 99th percentiles of the insert size:
+Then open a Python interpreter (run `python3`) and paste in this code to get the 1st and 99th percentiles of the insert size:
 ```python
 import math
 
