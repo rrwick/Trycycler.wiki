@@ -2,7 +2,7 @@
 
 Before this step, you'll need multiple separate assemblies for your isolate (see [[Generating assemblies for Trycycler]]). I will assume they can be found here: `assemblies/*.fasta`.
 
-You'll also need the long-read set for your isolate. I'd recommend using the entire long-read set here, perhaps with some light QC, but not one of the subsampled sets you used for assembly. However, if you have an enormous number of reads, some more QC filtering might be prudent for the sake of speed performance. I'll assume the reads are in a file named `reads.fastq`.
+You'll also need the long-read set for your isolate. I'd recommend using the entire long-read set here, perhaps with some light QC, but not one of the subsampled sets you used for assembly. However, if you have an enormous number of reads, some additional QC filtering might be prudent for the sake of speed performance. I'll assume the reads are in a file named `reads.fastq`.
 
 
 ## Concept
@@ -50,22 +50,22 @@ Trycycler cluster will create an output directory (`trycycler` in the example ab
 
 ## Choose your clusters
 
-It is now up to you to choose which of the clusters are good and which are bad. This can be somewhat subjective, so there is not an exact procedure for you to follow.
+After running Trycycler cluster, it is up to you to choose which of the clusters are good and which are bad. This can be somewhat subjective, so there is not an exact procedure for you to follow.
 
-Generally speaking, a good cluster contains many contigs (ideally one from each assembly) which are all very close to each other. A poor cluster contains a small number of contigs (maybe just one). The tree may be useful in making these decisions, though interpret it with a grain of salt, as the contig sequences are not necessarily related in a tree-like manner.
+Generally speaking, a good cluster contains many contigs (ideally one from each assembly) which are all very close to each other. A bad cluster contains a small number of contigs (maybe just one). The tree may be useful in making these decisions, though interpret it with a grain of salt, as the contig sequences are not necessarily related in a tree-like manner.
 
-If you have prior knowledge about what your genome should look like, that information might be useful in deciding which clusters are good. E.g. if you happened to know that your genome contains a 150 kbp plasmid, then you can expect one of your good clusters to contain contigs of about that size.
+If you have prior knowledge about what your genome should look like, that information can be quite useful in deciding which clusters are good. E.g. if you happened to know that your genome contains a 150 kbp plasmid, then you can expect one of your good clusters to contain contigs of about that size.
 
-If and when you decide that a particular cluster is bad, you should delete its entire directory (e.g. `cluster_002`) at this point. You can also delete individual contigs from a cluster (e.g. `trycycler/cluster_002/1_contigs/A_contig_3.fasta`) that you do not want to use. You should be left with only the good clusters before proceeding to the next step (Trycycler reconcile).
+If and when you decide that a particular cluster is bad, you should delete its entire directory (e.g. `cluster_002`) at this point. Alternatively, you can rename the directory (e.g. changing it to `bad_cluster_002`) so we can later glob for good clusters with `cluster_*`. You can also delete individual contigs from a cluster (e.g. `trycycler/cluster_002/1_contigs/A_contig_3.fasta`) that you do not want to use. You should be left with only the good clusters before proceeding to the next step ([[Trycycler reconcile|Reconciling contigs]]).
 
 
 
 ## Generating more assemblies (if needed)
 
 If some of your input assemblies look quite bad (i.e. their contigs do not neatly cluster with contigs from other assemblies), you might want to:
-* throw out the bad assemblies (delete their FASTA files)
-* generate some fresh input assemblies using different read subsets and/or assemblers
-* run `trycycler cluster` again and hopefully get better clusters
+* Throw out the bad assemblies (delete their FASTA files).
+* Generate some fresh input assemblies using different read subsets and/or assemblers.
+* Run `trycycler cluster` again and hopefully get better clusters.
 
 It's up to you as to whether it's worth going down this road. As a rough guide, if I had 12 input assemblies and one looked quite bad, I would just choose my clusters and move on. But if I had 12 input assemblies and five were bad, I would throw out the bad ones, generate some fresh assemblies and try clustering again.
 
@@ -82,7 +82,7 @@ Since this step involves human judgement, I'll show some examples so you know wh
         <td>
             <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_1.png" alt="Clustering example 1" width="400">
             This is a tidy clustering example. Every contig falls into one of three tight clusters. Cluster 1 contains long sequences and so probably is the chromosome. Clusters 2 and 3 have shorter sequences and probably are plasmids.<br><br>
-            If you look closely, you'll notice some odd contig lengths in cluster 3: two ~6 kbp, one ~9 kbp and two ~12 kbp. Despite these length differences, they have clustered together reasonably well (i.e. they have very similar <i>k</i>-mers according to Mash). The most likely explanation is that there were some circularisation issues with this plasmid – an unfortunately common problem with small plasmids in long-read assemblies. Perhaps the real plasmid size is ~6 kbp, but some assemblies have duplicated it entirely (to ~12 kbp) and one assembly partially duplicated it (to ~9 kbp). This cluster is okay for now, but the length differences will need to be rectified in the next step (Trycycler reconcile).
+            If you look closely, you'll notice some odd contig lengths in cluster 3: two ~6 kbp, one ~9 kbp and two ~12 kbp. Despite these length differences, they have clustered tightly together (i.e. they have very similar <i>k</i>-mers according to Mash). The most likely explanation is that there were some circularisation issues with this plasmid – an unfortunately common problem with small plasmids in long-read assemblies. Perhaps the real plasmid size is ~6 kbp, but some assemblies have duplicated it entirely (to ~12 kbp) and one assembly partially duplicated it (to ~9 kbp). This cluster is okay for now, but the length differences will need to be rectified in the next step (Trycycler reconcile).
         </td>
     </tr>
 </table>
@@ -96,7 +96,7 @@ Since this step involves human judgement, I'll show some examples so you know wh
         <td>
             <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_2.png" alt="Clustering example 2" width="400">
             Clusters 1 and 3 look pretty solid in this example. However, one contig in cluster 3 (G_ctg3) has a bizarre length compared to the rest of the cluster and will need to be fixed/excluded in the next step (Trycycler reconcile).<br><br>
-            Cluster 2 looks okay, though there are two closely-related singleton clusters: 4 and 6. Since clusters 4 and 6 only have one sequence each, my best guess is that they represent fragments or misassemblies of the cluster 2 plasmid and should therefore be excluded. Cluster 5 is distant from everything else and has a low read depth, so it should almost certainly be excluded.<br><br>
+            Cluster 2 looks okay, though there are two closely-related singleton clusters: 4 and 6. Since clusters 4 and 6 only have one sequence each, my best guess is that they represent fragments or misassemblies of the cluster 2 plasmid and should therefore be excluded. Cluster 5 is distant from everything else and has a low read depth, so it should certainly be excluded.<br><br>
             I would therefore consider clusters 1, 2 and 3 to the be the good clusters in this example. Clusters 4, 5 and 6 should be deleted:
 <pre><code>rm -r trycycler/cluster_004
 rm -r trycycler/cluster_005
