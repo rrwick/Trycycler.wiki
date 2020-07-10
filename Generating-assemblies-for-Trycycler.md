@@ -21,13 +21,16 @@ Finally, you'll need a few tools installed:
 
 ## Some light read QC
 
-As I first step, I usually do a bit of light QC of the reads. By "light" I mean that I only want to toss out very bad reads. I would rather keep mediocre reads as high read depth will help with the next step.
+As I first step, I usually do a bit of light QC of the reads. By "light" I mean that I only want to toss out very bad reads. I would rather keep mediocre reads because high read depth will help with the next step.
 
 Something like this should work:
 ```
 filtlong --min_length 1000 --keep_percent 95 input_reads.fastq.gz > reads.fastq
 ```
 This will discard short reads (less than 1 kbp) and very bad reads (the worst 5%).
+
+If you have a very deep read set, you might be able to do more aggressive QC here, but small plasmids can be a problem. Filtlong prefers longer reads to shorter reads, so if you filter aggressively with Filtlong, you might lose your small plasmid reads. I would therefore recommend that any aggressive QC filtering be done on read _quality_ more than read _length_.
+
 
 
 ## Random subsamples
@@ -42,7 +45,7 @@ mean_length=$(seqtk comp reads.fastq | awk '{count++; bases += $2} END{print bas
 read_count=$(echo $target_depth"*"$genome_size"/"$mean_length | bc)
 ```
 
-To check that this worked well, try `echo "$mean_length"` and `echo "$read_count"` to make sure these variables have been set to sensible values.
+To check that this worked, try `echo "$mean_length"` and `echo "$read_count"` to make sure these variables have been set to sensible values.
 
 Then this Bash loop will make 12 randomly-subsampled and shuffled sets, each with the same number of reads:
 ```bash
@@ -82,7 +85,7 @@ wtdbg2.pl -o a11 -g "$genome_size" -t "$threads" -x ont sample_11.fastq; mv a11.
 
 If all went well, you will now have 12 assemblies in FASTA format (`assembly_00.fasta` to `assembly_11.fasta`) in a directory named `assemblies`. These should all be reasonably similar (they are of the same genome) and you're now ready to run Trycycler to make a consensus assembly!
 
-Now that your input assemblies are ready, you no longer need the subsampled reads and can clean them up:
+Now that you have your input assemblies, you no longer need the subsampled reads and can clean them up:
 ```bash
 rm sample_*.fastq
 ```
