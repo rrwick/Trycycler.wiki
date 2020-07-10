@@ -1,4 +1,4 @@
-Trycycler runs on MacOS and Linux. It requires [Python](https://www.python.org/) 3.6 or later. To install Trycycler you'll need [pip](https://pypi.org/project/pip/) and [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). It also uses a few Python packages ([Edlib](https://github.com/Martinsos/edlib/tree/master/bindings/python), [NumPy](http://www.numpy.org/) and [SciPy](https://www.scipy.org/)) but these should be taken care of by the installation process. For more information, see the [[Installation]] page.
+Trycycler runs on macOS and Linux. It requires [Python](https://www.python.org/) 3.6 or later. To install Trycycler you'll need [pip](https://pypi.org/project/pip/) and [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). It also uses a few Python packages ([Edlib](https://github.com/Martinsos/edlib/tree/master/bindings/python), [NumPy](http://www.numpy.org/) and [SciPy](https://www.scipy.org/)) but these should be taken care of by the [[installation process|Installation]].
 
 
 ## External tool dependencies
@@ -39,11 +39,15 @@ To verify that you have these installed, try opening up an R terminal:
 R
 ```
 And then try to load the ape and phangorn packages:
-```
+```R
 library(ape)
 library(phangorn)
 ```
-If these load without error, then you're good to go!
+If these load without error, then you're good to go! Otherwise, install them in R:
+```R
+install.packages("ape")
+install.packages("phangorn")
+```
 
 
 
@@ -61,9 +65,9 @@ If you see its usage instructions printed to terminal, it's installed!
 
 ### Assemblers
 
-Trycycler does not require any genome assemblers, but you will need to use assemblers to generate input assemblies for Trycycler.
+Trycycler does not itself require any particular genome assemblers, but you will need to use assemblers to generate Trycycler's input assemblies.
 
-Which you use is up to you, but my favourites are:
+Which you use is up to you, but some of my favourites are:
 * [Flye](https://github.com/fenderglass/Flye)
 * [Miniasm+Minipolish](https://github.com/rrwick/Minipolish)
 * [Raven](https://github.com/lbcb-sci/raven)
