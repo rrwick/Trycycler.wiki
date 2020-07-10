@@ -27,4 +27,4 @@ In brief, the steps involved in getting a Trycycler consensus assembly are:
 
 For more information, please look at the wiki pages for each of the steps involved.
 
-If you're new to Trycycler, I'd recommend trying it out on the [[Demo datasets]].
+If you're new to Trycycler, I'd recommend trying it out on the [[Demo datasets]] to get some practice.
