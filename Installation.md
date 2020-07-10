@@ -1,4 +1,4 @@
-You can install Trycycler using [pip](https://pypi.org/project/pip), either from a local copy:
+Install Trycycler using [pip](https://pypi.org/project/pip), either from a local copy:
 ```
 git clone https://github.com/rrwick/Trycycler.git
 pip3 install ./Trycycler
