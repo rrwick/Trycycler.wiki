@@ -2,13 +2,13 @@
 
 Before running this step, you'll need to have completed the previous one ([[clustering contigs]]). I.e. you should have a Trycycler output directory (which I'll assume is called `trycycler`) with subdirectories for each of your good clusters, each of which contains a `1_contigs` subdirectory. For convenience, you should probably also have deleted/renamed any subdirectories for bad clusters.
 
-You'll also need the long-read set you used in the previous step, which I'll assume is in `reads.fastq`.
+You'll also need the long reads you used in the previous step, which I'll assume are in `reads.fastq`.
 
 
 
 ## Concept
 
-Now that you have contig clusters to work on, Trycycler needs to reconcile the cluster contigs. This step is done per-cluster, so if your assemblies yielded three good contig clusters (e.g. one chromosome and two plasmids) then you will carry out this step on each of them.
+Now that you have contig clusters to work on, Trycycler needs to reconcile the contigs within each cluster. This step is done per-cluster, so if your assemblies yielded three good contig clusters (e.g. one chromosome and two plasmids) then you will carry out this step on each of them.
 
 Trycycler reconcile will:
 * Perform an initial check to make sure the contigs look sufficiently similar to each other:
@@ -16,7 +16,7 @@ Trycycler reconcile will:
   * Mash distances must be quite small
 * Ensure that all contig sequences are on the same strand
 * If the replicon is circular:
-  * Fix any circularisation issues (i.e. add/remove sequence at each contig's start/end as necessary)
+  * [[Fix any circularisation issues|How circularisation repair works]] (i.e. add/remove sequence at each contig's start/end as necessary)
   * Rotate the contigs to a common starting sequence
 * Perform a final alignment check to make sure the normalised/circularised contigs are sufficiently similar to each other for the [[next step|Multiple sequence alignment]]
 
@@ -33,7 +33,7 @@ trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_002
 trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_003
 ```
 
-Trycycler reconcile should take a few minutes to complete – less for small contigs. Longer sequences and larger numbers of sequences will be slower, so a large bacterial chromosome with a lot of input contigs might take 10 minutes or more.
+Trycycler reconcile should take a few minutes to complete – less for small contigs. Longer sequences and larger numbers of sequences will be slower, so a big bacterial chromosome with a lot of input contigs might take 10 minutes or more.
 
 
 
@@ -43,7 +43,7 @@ Trycycler reconcile should take a few minutes to complete – less for small con
 
 * `--linear`: use this option if your input contigs are not circular. It will disable the circularisation-correction steps in Trycycler reconcile.
 * `--threads`: this is how many threads Trycycler will use for read alignment. It will only affect the speed performance, so you'll probably want to use as many threads as you have available.
-* `--verbose`: use this flag to display extra output. Only really there for debugging purposes.
+* `--verbose`: use this flag to display extra output. Mainly there for debugging purposes.
 
 
 #### Initial check:
@@ -73,7 +73,7 @@ When finished, Trycycler reconcile will make `2_all_seqs.fasta` in the cluster d
 
 ## Manual intervention
 
-Trycycler reconcile may not complete successfully, in which case you will have to intervene and run it again. Often this simply means excluding whichever contig is causing the problem (by deleting its FASTA file from the `1_contigs` directory) and running `trycycler reconcile` again with the remaining contigs. E.g. if you have eight input contigs for a cluster and one is preventing `trycycler reconcile` from completing (for one of the reasons listed below) you can delete it and run `trycycler reconcile` with the remaining seven contigs. Note that if you don't want to literally _delete_ a contig (perhaps so you can change your mind later), it's sufficient to rename it so that it doesn't end with `.fasta`, e.g. changing `A_contig_1.fasta` to `A_contig_1.excluded`.
+Trycycler reconcile may not complete successfully, in which case you will have to intervene and run it again. Often this simply means excluding whichever contig is causing the problem (by deleting its FASTA file from the `1_contigs` directory) and running Trycycler reconcile again with the remaining contigs. E.g. if you have eight input contigs for a cluster and one is preventing Trycycler reconcile from completing (for one of the reasons listed below) you can delete it and try again with the remaining seven contigs. Note that if you don't want to literally _delete_ a contig (perhaps so you can change your mind later), it's sufficient to rename it so that it doesn't end with `.fasta`, e.g. changing `A_contig_1.fasta` to `A_contig_1.fasta.bad`.
 
 Don't let this worry you – throwing out troublesome contigs at this step is normal. One of the reasons you prepared so many redundant assemblies was so you could have enough contigs in your clusters that losing one or two would not be a problem.
 
@@ -84,7 +84,7 @@ There are a number of reasons Trycycler reconcile might fail listed below, along
 
 Ideally all the contig sequences will be approximately the same length. Some length variation is normal, due to the accumulation of small indels and/or circularisation problems (missing or duplicated sequence at the starts/ends). Trycycler reconcile will tolerate a bit of length difference, but if there is too much, it will refuse to continue. Similarly, if any of the pairwise Mash distances between contigs is too large, Trycycler reconcile will refuse to continue.
 
-If this happens, the simplest is to just delete the offending contig(s) and run Trycycler reconcile again. This option is good if you have lots of input contigs so the loss of one or two won't be a problem. Alternatively, you can try to repair the offending contig(s). For example, if one contig is too long, you can try to fix it (remove the excess sequence) and try again. See [[manually fixing overlap|FAQ-and-miscellaneous-tips#manually-fixing-overlap]] for suggestions on how this might work.
+If this happens, the simplest solution is to just delete the offending contig(s) and run Trycycler reconcile again. This option is good if you have lots of input contigs so the loss of one or two won't be a problem. Alternatively, you can try to repair the offending contig(s). For example, if one contig is too long, you can try to fix it (remove the excess sequence) and try again. See [[Manually fixing overlap|FAQ-and-miscellaneous-tips#manually-fixing-overlap]] for suggestions on how this might work.
 
 Length problems are especially common with [[Canu assemblies|FAQ-and-miscellaneous-tips#what-about-canu]] and small plasmids. In small plasmids, a modest absolute amount of overlap can create a very large amount of relative overlap, and some assemblers will occasionally duplicate an entire small plasmid sequence in a single contig, making it twice as long as it should be.
 
@@ -95,7 +95,7 @@ Trycycler reconcile will try to circularise each contig using the other contigs 
 
 How you proceed will depend on the reason for circularisation failure. Excluding the offending contig is an option, especially if you have a large number of contigs. If you _don't_ have a lot of contigs and would therefore rather not discard anything you don't have to, then you can try to repair the circularisation. Sometimes a contig will contain junky sequence at its start/end, so trimming some sequence will allow Trycycler to continue. And sometimes adjusting the `add_seq` or `trim_seq` settings will allow Trycycler to continue.
 
-Having an understanding of how Trycycler repairs circularisation may be of use here, so check out this page: [[How circularisation repair works]].
+Having an understanding of how Trycycler repairs circularisation may be of use here, so check out [[How circularisation repair works]].
 
 
 
@@ -108,11 +108,11 @@ If this happens, you have two options. If one sequence in particular is causing 
 
 ## Ideal number of contigs
 
-You should aim to have around four to eight contigs left after running Trycycler align. Less than that (two or three) will not provide as many variants for the next steps and may affect your consensus sequence quality. More than that (nine or more) is excessive and probably won't be of any benefit.
+You should aim to have around four to eight contigs left after running Trycycler reconcile. Less than that (two or three) will not provide as many variants for the next steps and may affect your consensus sequence quality. More than that (nine or more) is fine but probably won't be of any extra benefit.
 
 If you have too few contigs for your cluster, you might want to consider going back to the start of the pipeline and generating more input assemblies.
 
-If you have plenty of contigs, you can delete some of the worst ones. Use Trycycler reconcile's final check to guide you: delete the contigs with the lowest identities and largest indels relative to the other contigs.
+If you have plenty of contigs, you can delete some of the worst ones and run Trycycler reconcile again. Use the final check to guide you: delete the contigs with the lowest identities and largest indels relative to the other contigs.
 
 For example, consider a Trycycler reconcile run where the final results look like this:
 ```
@@ -135,4 +135,4 @@ Maximum insertion/deletion sizes:
   G_0:            40  40  40  40  40  40   0
 ```
 
-Even though all sequences have technically passed (i.e. haven't failed the `--min_identity` and `--max_indel_size` settings), two of them (`D_bctg00000000` and `G_0`) are clearly worse than the rest. I would therefore exclude those two and run Trycycler align again with the remaining five contigs.
+Even though all sequences have technically passed (i.e. haven't failed the `--min_identity` and `--max_indel_size` thresholds), two of them (`D_bctg00000000` and `G_0`) are clearly worse than the rest. I would therefore exclude those two and run Trycycler reconcile again with the remaining five contigs.
