@@ -24,7 +24,7 @@ Finally, you'll need a few tools installed:
 As I first step, I usually do a bit of light QC of the reads. By "light" I mean that I only want to toss out very bad reads. I would rather keep mediocre reads because high read depth will help with the next step.
 
 Something like this should work:
-```
+```bash
 filtlong --min_length 1000 --keep_percent 95 input_reads.fastq.gz > reads.fastq
 ```
 This will discard short reads (less than 1 kbp) and very bad reads (the worst 5%).
