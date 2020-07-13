@@ -44,10 +44,10 @@ Trycycler msa has the following parameters you can adjust:
 * `--lookahead`: the look-ahead margin used for sequence partitioning (default = 10000).
 * `--threads`: this is how many parallel instances of MUSCLE will be used when aligning the sequence partitions.  It will only affect the speed performance, so you'll probably want to use as many threads as you have available.
 
-You probably won't need to adjust the partitioning parameters (`--kmer`, `--step` and `--lookahead`) and can just leave them at the defaults. If you're curious about what they are used for, see [[How multiple sequence alignment partitioning works]].
+You likely won't need to adjust the partitioning parameters (`--kmer`, `--step` and `--lookahead`) and can just leave them at the defaults. If you're curious about what they are used for, see [[How multiple sequence alignment partitioning works]].
 
 
 
 ## Output
 
-When finished, Trycycler reconcile will make `3_msa.fasta` in the cluster directory, a FASTA-formatted multiple sequence alignment of the contigs ready for use in [[generating a consensus]].
+When finished, Trycycler reconcile will make a `3_msa.fasta` file in the cluster directory, a FASTA-formatted multiple sequence alignment of the contigs ready for use in [[generating a consensus]].
