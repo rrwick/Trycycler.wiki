@@ -19,7 +19,7 @@ trycycler reconcile --reads reads.fastq.gz --cluster_dir trycycler/cluster_002
 ```
 Which produced [this output for cluster 1](https://github.com/rrwick/Trycycler/wiki/demo_outputs/great_dataset/cluster_1_reconcile.txt) and [this output for cluster 2](https://github.com/rrwick/Trycycler/wiki/demo_outputs/great_dataset/cluster_2_reconcile.txt).
 
-Once again, a very clean result. Some contigs needed a little bit of sequence added/removed to circular them and others were already circular. The final checks (pairwise identities and maximum indels) look very clean for both clusters. This tells me that every contig sequence is solid – I didn't need to exclude any contigs and re-run Trycycler reconcile.
+Once again, a very clean result. Some contigs needed a little bit of sequence added/removed to circularise them and others were already circular. The final checks (pairwise identities and maximum indels) look very clean for both clusters. This tells me that every contig sequence is solid – I didn't need to exclude any contigs and re-run Trycycler reconcile.
 
 
 
@@ -56,4 +56,4 @@ cat trycycler/cluster_*/7_final_consensus.fasta > assembly.fasta
 
 ## Final thoughts
 
-This dataset required no manual intervention needed and thus represents the easiest possible case for running Trycycler. The high quality of the input reads also meant that the final assembly was quite accurate: no errors in the plasmid and only a few homopolymer-length errors in the chromosome.
+This dataset required no manual intervention and thus represents the easiest possible case for running Trycycler. The high quality of the input reads also meant that the final assembly was quite accurate: no errors in the plasmid and only a few homopolymer-length errors in the chromosome.
