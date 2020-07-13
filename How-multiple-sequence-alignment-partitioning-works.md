@@ -1,4 +1,4 @@
-Since MUSCLE [cannot handle very long input sequences](http://www.drive5.com/muscle/muscle.html#_Toc81224836), Trycycler msa first partitions the sequence into pieces, then it conducts a multiple sequence alignment on each, and finally it stitches the alignments together:
+Since MUSCLE [cannot handle very long input sequences](http://www.drive5.com/muscle/muscle.html#_Toc81224836), [[Trycycler msa|Multiple sequence alignment]] first partitions the sequence into pieces, then it conducts a multiple sequence alignment on each, and finally it stitches the alignments together:
 ```
 Input sequences:
   GGCAGAGCGACGTAAATTACGAGTAAAGGAGGGGAGAGCATTAAGCATGCCTAAACTG
