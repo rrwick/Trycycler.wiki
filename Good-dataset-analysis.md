@@ -11,7 +11,7 @@ Which produced [this output](https://github.com/rrwick/Trycycler/wiki/demo_outpu
 Looking at the tree helps to see what happened here:
 <p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/demo_outputs/good_dataset/tree.png" alt="Good dataset tree" width="60%"></p>
 
-Clusters 3 and 4 are both near cluster 2, indicating that they share a lot of _k_-mers in common with cluster 2. I would therefore conclude that they are fragmented/incomplete versions of the plasmid, i.e. assembly B botched the plasmid sequence.
+Clusters 3 and 4 are both near cluster 2, indicating that they share a lot of _k_-mers with cluster 2. I would therefore conclude that they are fragmented/incomplete versions of the plasmid, i.e. assembly B botched the plasmid sequence.
 
 I would like to keep clusters 1 and 2 but not 3 and 4, so I rename the bad ones to get them out of the way:
 
@@ -20,7 +20,7 @@ mv trycycler/cluster_003 trycycler/bad_cluster_003
 mv trycycler/cluster_004 trycycler/bad_cluster_004
 ```
 
-Prefixing the clusters with `bad_` will allow me to later glob for all good clusters with `trycycler/cluster_*`. Alternatively, you could just delete the directories.
+Prefixing the clusters with `bad_` will allow me to later glob for all good clusters with `trycycler/cluster_*`. Alternatively, you could just delete the bad cluster directories.
 
 
 
