@@ -32,7 +32,7 @@ If you also have Illumina reads, then you could use [Pilon](https://github.com/b
 
 #### Input files
 
-* `consensus.fasta`: the Trycycler assembly to be polished (post-Medaka if possible)
+* `consensus.fasta`: the Trycycler assembly to be polished (post-Medaka if possible). This polishing is done on the entire genome (i.e. not per-cluster).
 * `reads_1.fastq.gz`, `reads_2.fastq.gz`: paired Illumina reads
 
 
@@ -72,7 +72,7 @@ with open('insert_size_test.sam', 'rt') as sam:
             sam_flags = int(sam_parts[1])
             if sam_flags & 2:  # read mapped in proper pair
                 insert_size = int(sam_parts[8])
-                if insert_size > 0.0:
+                if insert_size > 0:
                     insert_sizes.append(insert_size)
         except (ValueError, IndexError):
             pass
@@ -130,6 +130,6 @@ after=round_2
 ```
 And then running the code from step 3 again.
 
-The second round will hopefully produce many fewer changes than the first round (perhaps none at all). You can check this by looking in the `*.changes` files that Pilon makes.
+The second round will hopefully produce many fewer changes than the first round (perhaps none at all). You can check this by looking in the `*.changes` file that Pilon makes.
 
 How many rounds of Pilon you run is up to you. You can continue to do polish until Pilon stops making any changes. Assuming your input assembly and read sets are good, this will hopefully happen after just a round or two.
