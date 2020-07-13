@@ -36,7 +36,7 @@ trycycler consensus --cluster_dir trycycler/cluster_003
 
 ## Output
 
-When finished, you should have a `7_final_consensus.fasta` file in each of your cluster directories. If you have multiple clusters, you could combine their consensus sequences into a single FASTA file like this:
+When finished, you should have a `7_final_consensus.fasta` file in each of your cluster directories. If you have multiple clusters, you can combine their consensus sequences into a single FASTA file like this:
 ```bash
 cat trycycler/cluster_*/7_final_consensus.fasta > trycycler/consensus.fasta
 ```
