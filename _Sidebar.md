@@ -14,4 +14,5 @@
 * [[Demo datasets]]
 * How Trycycler works
   * [[How circularisation repair works]]
+  * [[How multiple sequence alignment partitioning works]]
 * [[FAQ and miscellaneous tips]]
