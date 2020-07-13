@@ -1,16 +1,16 @@
 ## Medaka
 
-Assuming your long reads are from an [Oxford Nanopore](https://nanoporetech.com) sequencer, you can run [Medaka](https://github.com/nanoporetech/medaka) on Trycycler's consensus sequences to further increase their accuracy. Medaka uses fastq reads as input (as opposed to raw-signal fast5 reads) which makes it easy to run on Trycycler's clusters with partitioned reads. And [last time I checked](https://github.com/rrwick/August-2019-consensus-accuracy-update), Medaka gave the highest-identity results for Nanopore-only assemblies.
+Assuming your long reads are from an [Oxford Nanopore](https://nanoporetech.com) sequencer, you can run [Medaka](https://github.com/nanoporetech/medaka) on Trycycler's consensus sequences to further increase their accuracy. Medaka uses FASTQ reads as input (as opposed to raw-signal FAST5 reads) which makes it easy to run on Trycycler's clusters with partitioned reads. And [last time I checked](https://github.com/rrwick/August-2019-consensus-accuracy-update), Medaka gave the best results for Nanopore-only assemblies.
 
-The commands could look something like this:
+The commands could look something like this, using a Bash loop to run Medaka on each cluster:
 ```bash
 for c in trycycler/cluster_*; do
     medaka_consensus -i "$c"/4_reads.fastq -d "$c"/7_final_consensus.fasta -o "$c"/medaka -m r941_min_high_g360
     mv "$c"/medaka/consensus.fasta "$c"/8_medaka.fasta
-    rm -r "$c"/medaka "$c"/*.fai "$c"/*.mmi
+    rm -r "$c"/medaka "$c"/*.fai "$c"/*.mmi  # clean up
 done
 ```
-Note that you need to change the model parameter to whatever is most appropriate for your basecalling.
+Note that you should change the model parameter (`-m`) to whatever is most appropriate for your basecalling.
 
 You can then combine the Medaka-polished sequences into a single FASTA file:
 ```bash
