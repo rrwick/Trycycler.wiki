@@ -19,7 +19,7 @@ mv trycycler/cluster_007 trycycler/bad_cluster_007
 mv trycycler/cluster_008 trycycler/bad_cluster_008
 mv trycycler/cluster_009 trycycler/bad_cluster_009
 ```
-Prefixing the clusters with `bad_` will allow me to later glob for all good clusters with `trycycler/cluster_*`. Alternatively, you could just delete the directories.
+Prefixing the clusters with `bad_` will allow me to later glob for all good clusters with `trycycler/cluster_*`. Alternatively, you could just delete the bad cluster directories.
 
 
 
