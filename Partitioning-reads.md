@@ -1,6 +1,6 @@
 ## Requirements
 
-Before this step, you'll need to have completed the previous step ([[multiple sequence alignment]]) for each of your good clusters. I.e. each cluster directory should have the `02_all_seqs.fasta` and `3_msa.fasta` files. You'll also need the same long-read set you used in previous steps, which I'll assume is in `reads.fastq`
+Before this step, you'll need to have completed the previous step ([[multiple sequence alignment]]) for each of your good clusters. I.e. each cluster directory should have the `2_all_seqs.fasta` and `3_msa.fasta` files. You'll also need the same long-read set you used in previous steps, which I'll assume is in `reads.fastq`
 
 
 
@@ -14,7 +14,7 @@ This step is run once for your entire isolate (i.e. not on a per-cluster basis).
 
 ## Running Trycycler partition
 
-This step takes your cluster directories as input, each of which must have the `02_all_seqs.fasta` file made by the previous step (Trycycler reconcile).
+This step takes your cluster directories as input, each of which must have the `2_all_seqs.fasta` file made by the previous step (Trycycler reconcile).
 
 Assuming you have deleted all of the bad cluster directories (i.e. the only cluster directories left are the good ones on which you've run Trycycler reconcile), this command would do the trick:
 ```
