@@ -27,7 +27,7 @@ If all goes well, this step will run and complete on its own. However, it may no
 ## Running Trycycler reconcile
 
 The Trycycler reconcile command must be run separately for each of your good clusters. Assuming your good clusters are numbers 1, 2 and 3, these are the commands you would run:
-```
+```bash
 trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_001
 trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_002
 trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_003
