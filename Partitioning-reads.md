@@ -21,9 +21,9 @@ Assuming you have deleted all of the bad cluster directories (i.e. the only clus
 trycycler partition --reads reads.fastq --cluster_dirs trycycler/cluster_*
 ```
 
-Note that the star in that command is a [glob](https://en.wikipedia.org/wiki/Glob_(programming)) which will expand to all the cluster directories. You could also explicitly list the cluster directories like this (assuming your good clusters are numbers 1, 7 and 8):
+Note that the star in that command is a [glob](https://en.wikipedia.org/wiki/Glob_(programming)) which will expand to all the cluster directories. You could also explicitly list the cluster directories like this (assuming your good clusters are numbers 1, 2 and 3):
 ```
-trycycler partition --reads reads.fastq --cluster_dirs trycycler/cluster_001 trycycler/cluster_007 trycycler/cluster_008
+trycycler partition --reads reads.fastq --cluster_dirs trycycler/cluster_001 trycycler/cluster_002 trycycler/cluster_003
 ```
 
 
