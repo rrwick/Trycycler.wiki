@@ -17,7 +17,7 @@ If your contigs do _not_ form clear clusters, that indicates that the input asse
 
 ## Running Trycycler cluster
 
-```
+```bash
 trycycler cluster --assemblies assemblies/*.fasta --reads reads.fastq --out_dir trycycler
 ```
 
