@@ -2,7 +2,6 @@
 
 Before running this step, you'll need to have completed the previous one ([[reconciling contigs]]). I.e. you should have a Trycycler output directory (which I'll assume is called `trycycler`) with subdirectories for each of your good clusters, each of which contains a `1_contigs` subdirectory and a `2_all_seqs.fasta` file.
 
-Trycycler msa uses [MUSCLE](https://www.drive5.com/muscle), so that will need to be installed before running (see [[Software requirements]]).
 
 
 ## Concept
@@ -25,7 +24,7 @@ GGCAGAGCGCGAC-TAAATTTACGAGT-AAAGGA-GGGAGGAGCAT--AGCCATGCCTAAACTG
 
 ## Running Trycycler msa
 
-The Trycycler msa command must be run separately for each of your good clusters. Assuming your good clusters are numbers 1, 7 and 8, these are the commands you would run:
+The Trycycler msa command must be run separately for each of your good clusters. Assuming your good clusters are numbers 1, 2 and 3, these are the commands you would run:
 ```
 trycycler msa --cluster_dir trycycler/cluster_001
 trycycler msa --cluster_dir trycycler/cluster_002
