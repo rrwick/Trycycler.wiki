@@ -1,28 +1,28 @@
 ## Requirements
 
-Before this step, you'll need to have completed the previous step ([[multiple sequence alignment]]) for each of your good clusters. I.e. each cluster directory should have the `2_all_seqs.fasta` and `3_msa.fasta` files. You'll also need the same long-read set you used in previous steps, which I'll assume is in `reads.fastq`
+Before this step, you'll need to have completed [[Trycycler reconcile|Reconciling contigs]] for each of your good clusters. I.e. each cluster directory should have a `2_all_seqs.fasta` file. You'll also need the same long-read set you used in previous steps, which I'll assume is in `reads.fastq`
 
 
 
 ## Concept
 
-Now that you have reconciled and aligned sequences for each cluster, this step will partition your reads between these clusters. I.e. each read will be assigned to whichever cluster it best aligns and saved into a file for that cluster.
+Now that you have reconciled sequences for each cluster, this step will partition your reads between these clusters. I.e. each read will be assigned to whichever cluster it best aligns and saved into a file for that cluster.
 
-This step is run once for your entire isolate (i.e. not on a per-cluster basis).
+This step is run once for your entire genome (i.e. not on a per-cluster basis).
 
 
 
 ## Running Trycycler partition
 
-This step takes your cluster directories as input, each of which must have the `2_all_seqs.fasta` file made by the previous step (Trycycler reconcile).
+This step takes your cluster directories as input, each of which must have the `2_all_seqs.fasta` file made by Trycycler reconcile.
 
 Assuming you have deleted all of the bad cluster directories (i.e. the only cluster directories left are the good ones on which you've run Trycycler reconcile), this command would do the trick:
-```
+```bash
 trycycler partition --reads reads.fastq --cluster_dirs trycycler/cluster_*
 ```
 
 Note that the star in that command is a [glob](https://en.wikipedia.org/wiki/Glob_(programming)) which will expand to all the cluster directories. You could also explicitly list the cluster directories like this (assuming your good clusters are numbers 1, 2 and 3):
-```
+```bash
 trycycler partition --reads reads.fastq --cluster_dirs trycycler/cluster_001 trycycler/cluster_002 trycycler/cluster_003
 ```
 
