@@ -75,7 +75,7 @@ Which produced [this output](https://github.com/rrwick/Trycycler/wiki/demo_outpu
 
 ## Trycycler MSA, partition and consensus
 
-Since these final three steps usually don't require human intervention, I'll run them all at once here. I'll also use a Bash loop to run the cluster-specific commands on each cluster. While this may look a bit clunky, it's nice and reusable as it will work for Trycycler genomes with any number of clusters:
+Since these final three steps usually don't require human intervention, I'll run them all at once here. I'll also use Bash loops to run the cluster-specific commands on each cluster. While this may look a bit clunky, it's nice and reusable as it will work for Trycycler genomes with any number of clusters:
 
 ```bash
 for c in trycycler/cluster_*; do
