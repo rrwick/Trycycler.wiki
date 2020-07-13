@@ -37,7 +37,7 @@ mv trycycler/cluster_001/1_contigs/F_utg000001c.fasta trycycler/cluster_001/1_co
 trycycler reconcile --reads reads.fastq.gz --cluster_dir trycycler/cluster_001
 ```
 
-Which produced [this output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/mediocre_dataset/cluster_1_reconcile_2.txt). Now a different sequence (`I_utg000001l`) failed to circularise, this time due to a too-large start/end gap (consistent with it's shorter length). I removed it and ran Trycycler reconcile again:
+Which produced [this output](https://github.com/rrwick/Trycycler/wiki/demo_outputs/mediocre_dataset/cluster_1_reconcile_2.txt). Now a different sequence (`I_utg000001l`) failed to circularise, this time due to a too-large start/end gap (consistent with its shorter length). I removed it and ran Trycycler reconcile again:
 
 ```bash
 mv trycycler/cluster_001/1_contigs/I_utg000001l.fasta trycycler/cluster_001/1_contigs/I_utg000001l.fasta.bad
