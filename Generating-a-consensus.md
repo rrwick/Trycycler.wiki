@@ -25,11 +25,11 @@ trycycler consensus --cluster_dir trycycler/cluster_008
 
 ## Settings
 
-* `--linear`:
-* `--min_aligned_len`:
-* `--min_read_cov`:
-* `--threads`:
-* `--verbose`:
+* `--linear`: use this option if your input contigs are not circular. It will disable the circularisation steps when aligning reads and choosing variants.
+* `--min_aligned_len`: reads with less than this many bases aligned (default = 1000) will be ignored.
+* `--min_read_cov`: reads with less than this percentage of their length aligned (default = 90.0) will be ignored.
+* `--threads`: this is how many threads Trycycler will use for read alignment. It will only affect the speed performance, so you'll probably want to use as many threads as you have available.
+* `--verbose`: use this flag to display extra output. For every read-assessed variant, this will show the alternative sequences and their read-alignment-based scores.
 
 
 
