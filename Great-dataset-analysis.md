@@ -48,7 +48,7 @@ trycycler consensus --cluster_dir trycycler/cluster_002
 All of these steps ran without any problem!
 
 I then concatenated each cluster's consensus into a single FASTA for the genome:
-```
+```bash
 cat trycycler/cluster_*/7_final_consensus.fasta > assembly.fasta
 ```
 
