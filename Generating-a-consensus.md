@@ -14,11 +14,11 @@ The final step of Trycycler is to generate a consensus contig sequence for each 
 
 The Trycycler consensus command must be run separately for each of your good clusters.
 
-Assuming your trycycler output directory is `trycycler` and your good clusters are numbers 1, 7 and 8, these are the commands you would run:
+Assuming your trycycler output directory is `trycycler` and your good clusters are numbers 1, 2 and 3, these are the commands you would run:
 ```
 trycycler consensus --cluster_dir trycycler/cluster_001
-trycycler consensus --cluster_dir trycycler/cluster_007
-trycycler consensus --cluster_dir trycycler/cluster_008
+trycycler consensus --cluster_dir trycycler/cluster_002
+trycycler consensus --cluster_dir trycycler/cluster_003
 ```
 
 
