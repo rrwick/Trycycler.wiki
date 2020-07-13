@@ -40,7 +40,7 @@ If there is too much gap between A's end and start in B, that implies that A is 
 
 <p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/circularisation_5_too_much_overlap.png" alt="Circularisation - too much overlap" width="50%"></p>
 
-Conversely, A's start might come well before A's end in B. This implies that A has quite a lot of overlap. Trycycler may be able to resolve this by trimming the start/end of A, but it might not. If this happens, you can try to manually trim A and then try running Trycycler reconcile again. Or else you can simply exclude A.
+Conversely, A's start might come well before A's end in B. This implies that A has quite a lot of overlap. Trycycler may be able to resolve this by trimming the start/end of A, but it might not. If this happens, you can try to manually trim A and then run Trycycler reconcile again. Or else you can simply exclude A.
 
 
 ### Failed circularisation – multiple hits
@@ -66,7 +66,7 @@ If A and B have the same start/end, then there is no information for fixing A's 
 
 ## Choosing the best circularisation
 
-Trycycler will conduct all pairwise circularisations. For example, if you have 4 input assemblies (A, B, C and D), Trycycler will attempt to circularise sequence A using sequences B, C and D. It will attempt to circularise sequence B using sequences A, C and D. And so on.
+Trycycler will conduct all pairwise circularisations. For example, if you have four input assemblies (A, B, C and D), Trycycler will attempt to circularise sequence A using sequences B, C and D. It will attempt to circularise sequence B using sequences A, C and D. And so on.
 
 This means there can be multiple ways to circularise a sequence. For example, A might be circularised in three ways: 20 bp added from B, 21 bp added from C and 19 bp added from D. To choose which is the best option, Trycycler aligns the reads to the circularisation junction (this is why reads must be given as a command line parameter to Trycycler reconcile). Whichever circularisation option results in the highest total alignment score is chosen as the final one.
 
