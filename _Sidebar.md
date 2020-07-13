@@ -12,7 +12,7 @@
   * Step 7: [[Polishing after Trycycler]]
 * [[Illustrated pipeline overview]]
 * [[Demo datasets]]
-* How Trycycler works
+* Implementation details
   * [[How circularisation repair works]]
   * [[How multiple sequence alignment partitioning works]]
 * [[FAQ and miscellaneous tips]]
