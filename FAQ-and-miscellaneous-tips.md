@@ -1,6 +1,6 @@
 ## Human judgement and manual intervention
 
-Some steps of Trycycler are _not_ fully automatic. I.e. they require the user to think about the results and possibly manually change things. Specifically, there are two main points in the Trycycler pipeline where judgement/intervention are needed. The first is after the [[Clustering contigs]] step, where users must decide which clusters are "real" (correspond to a replicon in the genome) and which are not. The second is during the [[Reconciling contigs]] step, where users may have to: exclude certain contigs, manually repair circularisation issues or adjust settings.
+Some steps of Trycycler are _not_ fully automatic. I.e. they require the user to think about the results and possibly manually change things. Specifically, there are two main points in the Trycycler pipeline where judgement/intervention are needed. The first is after the [[Clustering contigs]] step, where users must decide which clusters are "real" (correspond to a replicon in the genome) and which are not. The second is during the [[Reconciling contigs]] step, where users may have to exclude certain contigs, manually repair circularisation issues or adjust settings.
 
 To make effective judgement calls, it's important that users understand what Trycycler is doing in these steps. To that end, Trycycler's output contains explanatory text and recommendations for how to proceed.
 
@@ -12,15 +12,15 @@ While a fully automatic Trycycler would certainly be nice, I don't know if it's 
 
 While Trycycler was mainly built to work with circular replicons, it can work with linear replicons too! Just use the `--linear` option when running `trycycler reconcile` and `trycycler consensus`.
 
-The main problem you might encounter is having to _know_ that your replicon is linear before you begin. For some species (e.g. _Borrelia burgdorferi_), the linear nature of replicon might be known in advance, which makes things easier. But if your genome has a linear plasmid that you weren't aware of in advance, it could be harder. Your first clue will likely be that the corresponding contig cluster will fail to circularise when running `trycycler reconcile`. If this happens, you should dig deeper (e.g. examining a short-read assembly graph in [Bandage](https://github.com/rrwick/Bandage)) to decide whether or not the replicon is linear.
+The main problem you might encounter is having to _know_ that your replicon is linear before you begin. For some species (e.g. _Borrelia burgdorferi_), the replicon's linear nature might be known in advance, which makes things easier. But if your genome has a linear plasmid that you weren't aware of in advance, it could be harder. Your first clue will likely be that the corresponding contig cluster will fail to circularise when running Trycycler reconcile. If this happens, you should dig deeper (e.g. BLASTing to known sequences or examining a short-read assembly graph in [Bandage](https://github.com/rrwick/Bandage)) to decide whether or not the replicon is linear.
 
 
 
 ## Can Trycycler help me to assemble my difficult genome?
 
-You should think of Trycycler as a tool that helps you take a genome which is reasonably easy to assemble and make it as perfect as possible. It's _not_ a tool that helps you to take a very difficult genome and get it assembled.
+You should think of Trycycler as a tool that helps you take a genome which is reasonably easy to assemble and make it as perfect as possible. It's _not_ a tool that helps you take a very difficult genome and get it assembled.
 
-So if your read set is particularly challenging to assemble (e.g. it has lots of big repeats) and you're getting poor assemblies (e.g. inconsistent or fragmented contigs), then Trycycler will probably _not_ help you. If you're in this situation, you'll probably need a better long-read set: longer, deeper and more accurate.
+So if your read set is particularly challenging to assemble (e.g. it has lots of big repeats) and you're getting poor assemblies (e.g. inconsistent or fragmented contigs), then Trycycler will probably _not_ help you. If you're in this situation, you probably need a better long-read set: longer, deeper and more accurate.
 
 
 
@@ -34,21 +34,21 @@ However, if you have very long, very deep read sets and you _can_ reliably get c
 
 ## What's with the name?
 
-Trycycler is something of a sequel to [Unicycler](https://github.com/rrwick/Unicycler), a tool I made for hybrid bacterial genome assembly. Before I started development, [Torsten Seemann](https://github.com/tseemann) and I were discussing the possibility of combining multiple separate long-read assemblies into a more confident consensus, and he suggested the name "Trycycler" for such a tool.
+Trycycler is something of a sequel to [Unicycler](https://github.com/rrwick/Unicycler), a tool I made for hybrid bacterial genome assembly. Before I started development, [Torsten Seemann](https://github.com/tseemann) and I were discussing the possibility of combining multiple separate long-read assemblies into a more confident consensus, and he suggested the name "Trycycler" for such a tool. Thanks, Torsten!
 
 
 
 ## Should I use Unicycler or Trycycler to assemble my bacterial genome?
 
-Assuming you have both long and short reads, then [Unicycler](https://github.com/rrwick/Unicycler) and [[Trycycler+polish|Polishing after Trycycler]] are both viable options for assembly. Which should you use?
+Assuming you have both long and short reads, then [Unicycler](https://github.com/rrwick/Unicycler) and [[Trycycler+polishing|Polishing after Trycycler]] are both viable options for assembly. Which should you use?
 
-If you have lots of long reads (100× depth or more), use Trycycler+polish. If you have sparse long reads (20× or less) use Unicycler. If your long reads fall between those values, it might be worth trying both approaches.
+If you have lots of long reads (~100× depth or more), use Trycycler+polishing. If you have sparse long reads (~25× or less), use Unicycler. If your long reads fall between those values, it might be worth trying both approaches.
 
-Unicycler works best when the short-read set is very good (deep and complete coverage) which yields a nice short-read assembly graph for scaffolding. Conversely, when Unicycler fails, it's usually due to problems with the short-read assembly graph. The Trycycler+polish approach is much less dependent on the quality of the short-read set. However, Trycycler requires a deep long-read set while Unicycler does not.
+Unicycler works best when the short-read set is very good (deep and complete coverage) which yields a nice short-read assembly graph for scaffolding. Conversely, when Unicycler fails, it's usually due to problems with the short-read assembly graph. The Trycycler+polishing approach is much less dependent on the quality of the short-read set. However, Trycycler requires a deep long-read set while Unicycler does not.
 
 I have also seen occasions where small misassemblies occur _within_ short-read contigs in Unicycler (made by [SPAdes](http://cab.spbu.ru/software/spades/)). This usually happens in repetitive regions of the genome. Since Unicycler builds its final assembly by scaffolding the short-read contigs, any misassemblies they contain will persist in the final assembly. Trycycler seems to do much better in such regions.
 
-Unicycler was built in a different time (2016) when long-read sets could be sparse, so it was necessary to rely more on short-read sets. Since then, improvements in Oxford Nanopore yield have largely fixed that problem. So as I write this in 2020, I view Trycycler+polish as the primary way to do a hybrid bacterial genome assembly, with Unicycler as a fall-back option for cases where your short-read set is good but your long-read set is weak.
+Unicycler was built in a different time (2016) when long-read sets could be quite sparse, so it was necessary to rely more on short-read sets. Since then, improvements in Oxford Nanopore yield have largely fixed that problem. So as I write this in 2020, I view Trycycler+polishing as the primary way to do a hybrid bacterial genome assembly, with Unicycler as a fall-back option for cases where your short-read set is good but your long-read set is weak.
 
 
 
@@ -68,15 +68,15 @@ You might have noticed that in [[Generating assemblies for Trycycler]], I didn't
 
 The second reason is that Canu often produces more start-end overlap than other assemblers. [Read more about this here](https://f1000research.com/articles/8-2138). This is especially true when your read N50 is large, sometimes resulting in start-end overlaps in excess of 50 kbp. And sometimes the overlapping regions of a contig (the start and end) can be of lower sequence quality.
 
-This means that contigs from Canu assemblies often need some sequence trimmed from their start/end in order to make `trycycler reconcile` complete successfully. So if your Canu contig isn't working with `trycycler reconcile`, you can try deleting some sequence (e.g. a couple kbp) from its start and end, and then try again.
+This means that contigs from Canu assemblies often need some sequence trimmed from their start/end in order to make [[Trycycler reconcile|Reconciling contigs]] complete successfully. So if your Canu contig isn't working with Trycycler reconcile, you can try deleting some sequence (e.g. a couple kbp) from its start and end, and then try again.
 
 
 
 ## Manually fixing overlap
 
-Replicons sometimes suffer from too much start-end overlap for `trycycler reconcile` to continue. E.g. an 18 kbp plasmid which has assembled into a 29 kbp contig (~11 kb of duplicated sequence). For smaller plasmids, a complete doubling of the plasmid is possible. This is most common in Canu and Flye assemblies, but it can happen in other assemblers as well.
+Replicons sometimes suffer from too much start-end overlap for [[Trycycler reconcile|Reconciling contigs]] to continue. E.g. an 18 kbp plasmid which has assembled into a 29 kbp contig (~11 kb of duplicated sequence). For smaller plasmids, a complete doubling of the plasmid is possible. This is most common in Canu and Flye assemblies, but it can happen in other assemblers as well.
 
-This can result in `trycycler reconcile` refusing to continue like this:
+This can result in Trycycler reconcile refusing to continue like this:
 ```
 Input contigs:
   trycycler/cluster_006/1_contigs/A_tig00000004.fasta (29,356 bp)
@@ -107,7 +107,7 @@ In this case, it is clear that contig `A_tig00000004` has an abnormal length rel
 * Search for that sequence in the whole contig.
 * Ideally, I will find two instances of that sequence: the one I originally selected and another much further on.
 * If the spacing between the two instances corresponds to the apparent true length of the contig (~18 kbp in this case), then I assume they represent a single and complete copy of the plasmid sequence.
-* I then use the text editor to delete everything before the first instance and everything after (and including) the second instance. This will give a cleanly circularised contig that should be accepted by `trycycler reconcile`:
+* I then use the text editor to delete everything before the first instance and everything after (and including) the second instance. This will give a cleanly circularised contig that should be accepted by Trycycler reconcile:
 ```
 Input contigs:
   trycycler/cluster_006/1_contigs/A_tig00000004.fasta (17,940 bp)
