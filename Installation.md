@@ -35,7 +35,7 @@ pip install git+https://github.com/rrwick/Trycycler.git
 
 ### Use `python3 -m pip`
 
-If you don't have `pip3` and you can't use `pip` (e.g. because your `pip` is for Python 2), then you try using the slightly more verbose `python3 -m pip` instead.
+If you don't have `pip3` and you can't use `pip` (e.g. because your `pip` is for Python 2), then you can try using the slightly more verbose `python3 -m pip` instead.
 
 Your installation command would then look like this:
 ```
