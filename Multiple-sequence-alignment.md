@@ -25,7 +25,7 @@ GGCAGAGCGCGAC-TAAATTTACGAGT-AAAGGA-GGGAGGAGCAT--AGCCATGCCTAAACTG
 ## Running Trycycler msa
 
 The Trycycler msa command must be run separately for each of your good clusters. Assuming your good clusters are numbers 1, 2 and 3, these are the commands you would run:
-```
+```bash
 trycycler msa --cluster_dir trycycler/cluster_001
 trycycler msa --cluster_dir trycycler/cluster_002
 trycycler msa --cluster_dir trycycler/cluster_003
