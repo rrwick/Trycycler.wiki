@@ -23,7 +23,7 @@ Merged alignments:
 
 The sequence partitioning is done by grabbing a _k_-mer (size determined by `--kmer`) in the first sequence and finding it each of the other sequences (looking in a chunk of each sequence with size determined by `--lookahead`). If the _k_-mer is found once and only once in each sequence, then it forms the boundary of a partition. Then the position jumps ahead (determined by `--step`) and the process repeats.
 
-This means that the sequence will partitioned into chunks that are typically `--step` bp in size, though sometimes longer in repetitive or low-complexity sequence regions.
+This means that the sequence will be partitioned into chunks that are typically `--step` bp in size, though sometimes longer in repetitive or low-identity sequence regions.
 
 
 #### Example partitioning
@@ -36,7 +36,7 @@ GGCAGAGCGCGACTAAATTTACGAGTAAAGGAGGGAGGAGCATAGCCATGCCTAAACTG
 ```
 and parameters of `--kmer 4 --step 10 --lookahead 20` (unrealistically small but appropriate for this toy example).
 
-The first _k_-mer (`GCGA`)is taken 10 bp (from `--step`) into the first sequence:
+The first _k_-mer (`GCGA`)is taken 10 bp (`--step`) into the first sequence:
 <pre>GGCAGA<b>GCGA</b>CGTAAATTACGAGTAAAGGAGGGGAGAGCATTAAGCATGCCTAAACTG</pre>
 And then that _k_-mer is searched for in each of the sequences (only looking in the part of each sequence defined by the lookahead margin):
 <pre>
