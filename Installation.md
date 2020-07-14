@@ -11,10 +11,25 @@ pip3 install git+https://github.com/rrwick/Trycycler.git
 trycycler --help
 ```
 
+
 Note that this will only install Trycycler itself and the Python packages it needs ([Edlib](https://github.com/Martinsos/edlib/tree/master/bindings/python), [NumPy](http://www.numpy.org/) and [SciPy](https://www.scipy.org/)). It will _not_ install the external tools that Trycycler requires. For those, please look at the [[Software requirements]] page.
 
 If one of the above commands works for you, then you're done! If not, read on.
 
+
+
+
+## Local installation
+
+If you are installing Trycycler on a system that isn't yours (e.g. a shared server), you might encounter a permission error when running pip. For example: `Could not install packages due to an EnvironmentError: [Errno 13] Permission denied`. In this case, you might want to consider having an administrator install it for you. This is a good option if other users of the system also need to use Trycycler.
+
+Alternatively, if you just want to install Trycycler for yourself, you can add `--user` to the pip command:
+```
+pip3 install --user git+https://github.com/rrwick/Trycycler.git
+```
+This will install Trycycler in your home directory (probably `~/.local/`) where special permissions are not required. [More information here.](https://packaging.python.org/tutorials/installing-packages/#installing-to-the-user-site)
+
+In order to use Trycycler after a local install, your local binary directory (`~/.local/bin`) will need to be in your `PATH` variable. This is a handy thing to set up in general, not just for Trycycler, so I'd recommend adding it if it's not already there. Check out [this page](https://unix.stackexchange.com/questions/26047/how-to-correctly-add-a-path-to-path) for a more in-depth discussion.
 
 
 
@@ -25,7 +40,7 @@ Above, I used the `pip3` command to ensure that the installation is done with Py
 
 ### Use `pip`
 
-It may be that you simply have to use `pip` instead of `pip3`. But do make sure that your `pip` is for Python 3 and not Python 2 by running `pip --version`. Its output should end with something like `(python 3.6)`.
+It may be that you simply have to use `pip` instead of `pip3`. But do make sure that your pip is for Python 3 and not Python 2 by running `pip --version`. Its output should end with something like `(python 3.6)`.
 
 Your installation command would then look like this:
 ```
