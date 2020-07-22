@@ -72,3 +72,14 @@ Which you use is up to you, but some of my favourites are:
 * [Miniasm+Minipolish](https://github.com/rrwick/Minipolish)
 * [Raven](https://github.com/lbcb-sci/raven)
 * [Redbean](https://github.com/ruanjue/wtdbg2)
+
+
+
+### Phylogenetic tree viewer
+
+Trycycler does not need a tree viewer to run, but you'll probably want one to help you interpret [[Trycycler cluster|Clustering contigs]] results.
+
+Anything that can view a [Newick tree](http://marvin.cs.uidaho.edu/Teaching/CS515/newickFormat.html) will do, such as one of the following:
+* [FigTree](http://tree.bio.ed.ac.uk/software/figtree/)
+* [Dendroscope](http://dendroscope.org/)
+* [Archaeopteryx](https://sites.google.com/site/cmzmasek/home/software/archaeopteryx)
