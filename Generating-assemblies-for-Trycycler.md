@@ -37,7 +37,7 @@ If you have a very deep read set, you might be able to do more aggressive QC her
 
 Now we want to subsample the QC'd reads to make multiple different read sets. We'll make each random subsample about 50× deep, as this is a depth most assemblers handle well. If your input reads are sparse, you might need to reduce that value.
 
-First we use some Bash to figure out a read count which roughly equates to 50× depth:
+First we use some Bash to figure out a number of reads which roughly equates to 50× depth:
 ```bash
 target_depth=50
 genome_size=4000000  # change as appropriate for your isolate
