@@ -133,7 +133,7 @@ rm -r trycycler/cluster_006</code></pre>
             Cluster 1 in this example looks good. Cluster 2 is close to cluster 1 but contains a shorter contig (probably an incomplete assembly of the chromosome) and can be thrown out:<pre><code>rm -r trycycler/cluster_002</code></pre>
             A similar situation has happened with clusters 3 and 7: cluster 3 looks good and cluster 7 is an outgroup with a single shorter contig. I would toss out cluster 7:<pre><code>rm -r trycycler/cluster_007</code></pre>
             Cluster 4 looks good except that the small plasmid duplication problem has shown up again: two of the contigs are double the length of the other two. These will need to be manually fixed up in the next step (Trycycler reconcile).<br><br>
-            Clusters 5 and 6 are interesting. My first guess is that they represent the same plasmid but were just a bit too divergent to cluster together (and again had a length duplication). It would be worth investigating a bit to see if this is indeed the case (e.g. BLASTing those contig sequences to known plasmids). If it is, I would try running Trycycler cluster again with a slightly larger <code>--distance</code> value to get those two clusters to combine into one.
+            Clusters 5 and 6 are interesting. My first guess is that they represent the same plasmid but were just a bit too divergent to cluster together (and again had a length duplication). It would be worth investigating a bit to see if this is indeed the case (e.g. <a href="https://blast.ncbi.nlm.nih.gov/Blast.cgi">BLASTing</a> those contig sequences to known plasmids). If it is, I would try running Trycycler cluster again with a slightly larger <code>--distance</code> value to get those two clusters to combine into one.
         </td>
     </tr>
 </table>
@@ -150,7 +150,7 @@ rm -r trycycler/cluster_006</code></pre>
  plasmid, and I'd throw it out as well:
 <pre><code>rm -r trycycler/cluster_007
 rm -r trycycler/cluster_008</code></pre>
-            Cluster 9 is a tricky one. It could be a very small plasmid which only showed up in two of the eight input assemblies, in which case it would be legit. Or it could be that assemblies A and B both created the same spurious nonsense. A closer look at those sequences (e.g. comparing to known plasmid sequences) would be warranted to decide which is the case.
+            Cluster 9 is a tricky one. It could be a very small plasmid which only showed up in two of the eight input assemblies, in which case it would be legit. Or it could be that assemblies A and B both created the same spurious nonsense. A closer look at those sequences (e.g. <a href="https://blast.ncbi.nlm.nih.gov/Blast.cgi">BLASTing</a> to known plasmid sequences) would be warranted to decide which is the case.
         </td>
     </tr>
 </table>
