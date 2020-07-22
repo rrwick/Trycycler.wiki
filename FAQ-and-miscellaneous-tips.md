@@ -130,6 +130,6 @@ Relative sequence lengths:
 
 ## Should I polish my sequences with Racon before using Medaka?
 
-In the [[Polishing after Trycycler]] section, I suggested running Medaka on each contigs. I did not suggest running [Racon](https://github.com/isovic/racon) first, which contrasts with [some recommendations in the Medaka documentation](https://nanoporetech.github.io/medaka/draft_origin.html). So you might wonder: to Racon or not to Racon?
+In the [[Polishing after Trycycler]] section, I suggested running Medaka on each contig. I did not suggest running [Racon](https://github.com/isovic/racon) first, which contrasts with [some recommendations in the Medaka documentation](https://nanoporetech.github.io/medaka/draft_origin.html). So you might wonder: to Racon or not to Racon?
 
 I would recommend _against_ running Racon before Medaka. This is because in my experience, Racon can truncate sequences when it polishes, i.e. its polished output sequences can be missing a few bases from their start/end. This effect will ruin Trycycler's neat circularisation of sequences, so I suggest skipping Racon and going right to Medaka.
