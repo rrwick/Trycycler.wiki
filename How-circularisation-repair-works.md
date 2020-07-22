@@ -61,7 +61,7 @@ If A's start or end is not found in B, that will also cause a failure to circula
 
 <p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/circularisation_8_same_start_end.png" alt="Circularisation - same start/end" width="50%"></p>
 
-If A and B have the same start/end, then there is no information for fixing A's circularisation. This sometimes happens with two input assemblies from the same assembler. It's usually not a problem, as A's circularisation be repaired using one of the other sequences instead.
+If A and B have the same start/end, then there is no information for fixing A's circularisation. This sometimes happens with two input assemblies from the same assembler. It's usually not a problem, as A's circularisation can be repaired using one of the other sequences instead.
 
 
 ## Choosing the best circularisation
