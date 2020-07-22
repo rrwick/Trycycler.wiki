@@ -56,6 +56,8 @@ Generally speaking, a good cluster contains many contigs (ideally one from each 
 
 If you have prior knowledge about what your genome should look like, that information can be quite useful in deciding which clusters are good. E.g. if you happened to know that your genome contains a 150 kbp plasmid, then you can expect one of your good clusters to contain contigs of about that size.
 
+You might also decide at this point that the default value for `--distance` (0.01) was not quite right. E.g. if your tree contains two very close clusters that you have decided should really be one cluster, you can run Trycycler cluster again with a larger distance threshold.
+
 If and when you decide that a particular cluster is bad, you should delete its entire directory (e.g. `cluster_002`) at this point. Alternatively, you can rename the directory (e.g. changing it to `bad_cluster_002`) so we can later glob for good clusters with `cluster_*`. You can also delete individual contigs from a cluster (e.g. `trycycler/cluster_002/1_contigs/A_contig_3.fasta`) that you do not want to use. You should be left with only the good clusters before proceeding to the next step ([[Trycycler reconcile|Reconciling contigs]]).
 
 
