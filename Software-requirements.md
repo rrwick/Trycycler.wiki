@@ -73,6 +73,11 @@ Which you use is up to you, but some of my favourites are:
 * [Raven](https://github.com/lbcb-sci/raven)
 * [Redbean](https://github.com/ruanjue/wtdbg2)
 
+You might also want to install these tools to support other aspects of the assembly process:
+* [Filtlong](https://github.com/rrwick/Filtlong) for read QC
+* [seqtk](https://github.com/lh3/seqtk) for FASTQ processing
+* [any2fasta](https://github.com/tseemann/any2fasta) to convert GFA files to FASTA format
+
 
 
 ### Phylogenetic tree viewer
