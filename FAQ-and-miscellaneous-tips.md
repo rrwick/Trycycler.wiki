@@ -42,6 +42,16 @@ However, if you have very long, very deep read sets and you _can_ reliably get c
 
 
 
+## Will Trycycler help to assemble a _part_ of a eukaryote genome?
+
+This is related to the previous question, but narrower in scope. For example, let's say you were trying to get a nice assembly of the [MHC region](https://en.wikipedia.org/wiki/Major_histocompatibility_complex) of a human genome.
+
+Trycycler could be a useful tool here, as long as you prepared the input contigs. Specifically, you should ensure that each of your input contigs starts and ends in the same place – i.e. they were alternative assemblies of the exact same region. Then you could indeed give them to Trycycler!
+
+Diploidy could be a problem, however. Trycycler attempts to make its consensus best match the true sequence, but in a diploid genome there is not one but _two_ true sequences! I would therefore recommended first phasing your long reads into haplotypes, then running assembly/Trycycler on each haplotype separately.
+
+
+
 ## What's with the name?
 
 Trycycler is something of a sequel to [Unicycler](https://github.com/rrwick/Unicycler), a tool I made for hybrid bacterial genome assembly. Before I started development, [Torsten Seemann](https://github.com/tseemann) and I were discussing the possibility of combining multiple separate long-read assemblies into a more confident consensus, and he suggested the name "Trycycler" for such a tool. Thanks, Torsten!
