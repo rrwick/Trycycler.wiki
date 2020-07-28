@@ -133,3 +133,11 @@ Relative sequence lengths:
 In the [[Polishing after Trycycler]] section, I suggested running Medaka on each contig. I did not suggest running [Racon](https://github.com/isovic/racon) first, which contrasts with [some recommendations in the Medaka documentation](https://nanoporetech.github.io/medaka/draft_origin.html). So you might wonder: to Racon or not to Racon?
 
 I would recommend _against_ running Racon before Medaka. This is because in my experience, Racon can truncate sequences when it polishes, i.e. its polished output sequences can be missing a few bases from their start/end. This effect will ruin Trycycler's neat circularisation of sequences, so I suggest skipping Racon and going right to Medaka.
+
+
+
+## Can I run Medaka before Trycycler?
+
+In this wiki, I describe an assembly process where you run Trycycler first and then use Medaka to polish the result. You might wonder if you could instead run Medaka _before_ Trycycler. I.e. generate your input assemblies, run Medaka on each of them, then use Trycycler to make a consensus.
+
+Yes, I believe this would be a perfectly valid approach! I opted for the Medaka-last method because it's simpler: you only have to run Medaka a single time instead of multiple times (once on each of your input assemblies). But either way should work. I haven't done an investigation to see whether one approach can reliably give better results than the other, but my hypothesis would be that they are equivalent.
