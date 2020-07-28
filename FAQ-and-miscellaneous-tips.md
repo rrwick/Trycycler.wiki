@@ -166,4 +166,10 @@ Yes, I believe this would be a perfectly valid approach! I opted for the Medaka-
 
 ## What about PacBio reads?
 
-While I have more experience with Oxford Nanopore, Trycycler is absolutely appropriate for PacBio read sets as well! The only difference would be that instead of doing post-Trycycler polishing with Medaka (which is ONT-specific), you should use a PacBio-based polishing tool like [GenomicConsensus](https://github.com/PacificBiosciences/GenomicConsensus) instead. 
+While I have more experience with Oxford Nanopore, Trycycler is absolutely appropriate for PacBio read sets as well! The only difference would be that instead of doing post-Trycycler polishing with Medaka (which is ONT-specific), you should use a PacBio-based polishing tool like [GenomicConsensus](https://github.com/PacificBiosciences/GenomicConsensus) instead.
+
+
+
+## How do I cite Trycycler?
+
+There isn't a paper describing Trycycler yet, but it's coming! In the meantime, you can cite the Trycycler code using this Zenodo DOI: [10.5281/zenodo.3965017](http://doi.org/10.5281/zenodo.3965017).
