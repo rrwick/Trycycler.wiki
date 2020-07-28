@@ -161,3 +161,9 @@ I would recommend _against_ running Racon before Medaka. This is because in my e
 In this wiki, I describe an assembly process where you run Trycycler first and then use Medaka to polish the result. You might wonder if you could instead run Medaka _before_ Trycycler. I.e. generate your input assemblies, run Medaka on each of them, then use Trycycler to make a consensus.
 
 Yes, I believe this would be a perfectly valid approach! I opted for the Medaka-last method because it's simpler: you only have to run Medaka a single time instead of multiple times (once on each of your input assemblies). But either way should work. I haven't done an investigation to see whether one approach can reliably give better results than the other, but my hypothesis would be that they are equivalent.
+
+
+
+## What about PacBio reads?
+
+While I have more experience with Oxford Nanopore, Trycycler is absolutely appropriate for PacBio read sets as well! The only difference would be that instead of doing post-Trycycler polishing with Medaka (which is ONT-specific), you should use a PacBio-based polishing tool like [GenomicConsensus](https://github.com/PacificBiosciences/GenomicConsensus) instead. 
