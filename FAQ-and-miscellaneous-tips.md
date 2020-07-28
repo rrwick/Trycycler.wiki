@@ -8,6 +8,16 @@ While a fully automatic Trycycler would certainly be nice, I don't know if it's 
 
 
 
+## How can I tell if my read set is good enough for Trycycler?
+
+Trycycler does best with very nice input reads: deep (ideally 100× or more) and long (reliably longer than the longest repeat in your genome). If your read set isn't great, you might wonder whether or not you should attempt using Trycycler.
+
+If your read set is very shallow (25× or less), then Trycycler is probably not for you. If you also have short reads for your genome, [Unicycler](https://github.com/rrwick/Unicycler) is probably a better choice (see the [[Unicycler vs Trycycler question|FAQ-and-miscellaneous-tips#should-i-use-unicycler-or-trycycler-to-assemble-my-bacterial-genome]]). If you don't have short reads, then I'd recommend [Flye](https://github.com/fenderglass/Flye) which seems better than other long-read assemblers at coping with shallow read sets (see our [benchmarking paper](https://f1000research.com/articles/8-2138) for more info).
+
+If you're in a grey area (reads aren't great but not too bad either), you should give Trycycler a shot. The results of the [[contig clustering step|Clustering contigs]] will then be a good indicator as to whether you should continue. I.e. if your contigs form nice clear clusters, then your reads are good enough. But if your contigs form messy ambiguous clusters, then you'll need better reads before using Trycycler.
+
+
+
 ## How do I run Trycycler on linear replicons?
 
 While Trycycler was mainly built to work with circular replicons, it can work with linear replicons too! Just use the `--linear` option when running `trycycler reconcile` and `trycycler consensus`.
