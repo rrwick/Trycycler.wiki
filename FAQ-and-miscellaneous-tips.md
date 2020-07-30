@@ -62,13 +62,13 @@ Trycycler is something of a sequel to [Unicycler](https://github.com/rrwick/Unic
 
 Assuming you have both long and short reads, then [Unicycler](https://github.com/rrwick/Unicycler) and [[Trycycler+polishing|Polishing after Trycycler]] are both viable options for assembly. Which should you use?
 
-If you have lots of long reads (~100× depth or more), use Trycycler+polishing. If you have sparse long reads (~25× or less), use Unicycler. If your long reads fall between those values, it might be worth trying both approaches.
+If you have lots of long reads (~100× depth or more), use Trycycler+polishing. If you have sparse long reads (~25× or less), use Unicycler. If your long-read depth falls between those values, it might be worth trying both approaches.
 
 Unicycler works best when the short-read set is very good (deep and complete coverage) which yields a nice short-read assembly graph for scaffolding. Conversely, when Unicycler fails, it's usually due to problems with the short-read assembly graph. The Trycycler+polishing approach is much less dependent on the quality of the short-read set. However, Trycycler requires a deep long-read set while Unicycler does not.
 
 I have also seen occasions where small misassemblies occur _within_ short-read contigs in Unicycler (made by [SPAdes](http://cab.spbu.ru/software/spades/)). This usually happens in repetitive regions of the genome. Since Unicycler builds its final assembly by scaffolding the short-read contigs, any misassemblies they contain will persist in the final assembly. Trycycler seems to do much better in such regions.
 
-Unicycler was built in a different time (2016) when long-read sets could be quite sparse, so it was necessary to rely more on short-read sets. Since then, improvements in Oxford Nanopore yield have largely fixed that problem. So as I write this in 2020, I view Trycycler+polishing as the primary way to do a hybrid bacterial genome assembly, with Unicycler as a fall-back option for cases where your short-read set is good but your long-read set is weak.
+Unicycler was built in a different time (2016) when Oxford Nanopore read sets could be quite shallow, so it was necessary to rely more on short-read sets. Since then, improvements in Oxford Nanopore yield have largely fixed that problem. So as I write this in 2020, I view Trycycler+polishing as the best way to do a hybrid bacterial genome assembly, with Unicycler as a fall-back option for cases where your short-read set is good but your long-read set is weak.
 
 
 
