@@ -40,3 +40,4 @@ When finished, you should have a `7_final_consensus.fasta` file in each of your 
 ```bash
 cat trycycler/cluster_*/7_final_consensus.fasta > trycycler/consensus.fasta
 ```
+This is the end of Trycycler's pipeline! However, you might want to [[polish your consensus sequences|Polishing after Trycycler]] to further improve their accuracy.
