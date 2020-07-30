@@ -1,3 +1,23 @@
+## Table of contents
+
+* [Human judgement and manual intervention](#human-judgement-and-manual-intervention)
+* [How can I tell if my read set is good enough for Trycycler?](#how-can-i-tell-if-my-read-set-is-good-enough-for-trycycler)
+* [How do I run Trycycler on linear replicons?](#how-do-i-run-trycycler-on-linear-replicons)
+* [Can Trycycler help me to assemble my difficult genome?](#can-trycycler-help-me-to-assemble-my-difficult-genome)
+* [Will Trycycler work on eukaryote genomes?](#will-trycycler-work-on-eukaryote-genomes)
+* [Will Trycycler help to assemble a _part_ of a eukaryote genome?](#will-trycycler-help-to-assemble-a-_part_-of-a-eukaryote-genome)
+* [What's with the name?](#what's-with-the-name)
+* [Should I use Unicycler or Trycycler to assemble my bacterial genome?](#should-i-use-unicycler-or-trycycler-to-assemble-my-bacterial-genome)
+* [Do I need to use multiple different assemblers for Trycycler's input?](#do-i-need-to-use-multiple-different-assemblers-for-trycycler's-input)
+* [What about Canu?](#what-about-canu)
+* [Manually fixing overlap](#manually-fixing-overlap)
+* [Should I polish my sequences with Racon before using Medaka?](#should-i-polish-my-sequences-with-racon-before-using-medaka)
+* [Can I run Medaka before Trycycler?](#can-i-run-medaka-before-trycycler)
+* [What about PacBio reads?](#what-about-pacbio-reads)
+* [How do I cite Trycycler?](#how-do-i-cite-trycycler)
+
+
+
 ## Human judgement and manual intervention
 
 Some steps of Trycycler are _not_ fully automatic. I.e. they require the user to think about the results and possibly manually change things. Specifically, there are two main points in the Trycycler pipeline where judgement/intervention are needed. The first is after the [[Clustering contigs]] step, where users must decide which clusters are "real" (correspond to a replicon in the genome) and which are not. The second is during the [[Reconciling contigs]] step, where users may have to exclude certain contigs, manually repair circularisation issues or adjust settings.
