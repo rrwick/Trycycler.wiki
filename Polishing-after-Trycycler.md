@@ -83,7 +83,7 @@ insert_size_99th = get_percentile(insert_sizes, 99.0)
 print(insert_size_1st, insert_size_99th)
 ```
 
-If you're feeling impatient, you can run this Python code before Bowtie2 finishes, and then kill Bowtie2. I.e. you don't need to align _all_ the reads to get a good estimate of the insert size range.
+If you're feeling impatient, you can run this Python code before Bowtie2 finishes, and then kill Bowtie2. I.e. you don't need to align _all_ the reads to get a good estimate of the insert size range. Letting it run for a couple minutes is probably enough to get a sufficient number of alignments to work with.
 
 Now that you've got your values, you can clean up:
 ```bash
