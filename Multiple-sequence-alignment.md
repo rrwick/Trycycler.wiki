@@ -50,4 +50,4 @@ You likely won't need to adjust the partitioning parameters (`--kmer`, `--step` 
 
 ## Output
 
-When finished, Trycycler reconcile will make a `3_msa.fasta` file in the cluster directory, a FASTA-formatted multiple sequence alignment of the contigs ready for use in [[generating a consensus]].
+When finished, Trycycler reconcile will make a `3_msa.fasta` file in the cluster directory, a FASTA-formatted multiple sequence alignment of the contigs ready for use in generating a consensus.
