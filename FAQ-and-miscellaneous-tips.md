@@ -82,7 +82,7 @@ Trycycler is something of a sequel to [Unicycler](https://github.com/rrwick/Unic
 
 If you only have short reads for your genome, then the answer is clear: [Unicycler](https://github.com/rrwick/Unicycler) (Trycycler does not do short-read assembly). If you only have long reads, then you should use Trycycler.
 
-Assuming you have both long and short reads, then [Unicycler](https://github.com/rrwick/Unicycler) and [[Trycycler+polishing|Polishing after Trycycler]] are both viable options for assembly. So which should you use?
+Assuming you have both long and short reads, then Unicycler and [[Trycycler+polishing|Polishing after Trycycler]] are both viable options for assembly. So which should you use?
 
 If you have lots of long reads (~100× depth or more), use Trycycler+polishing. If you have sparse long reads (~25× or less), use Unicycler. If your long-read depth falls between those values, it might be worth trying both approaches.
 
