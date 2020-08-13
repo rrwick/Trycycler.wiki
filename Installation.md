@@ -85,3 +85,12 @@ sudo yum groupinstall "Development Tools"
 ### Installing GCC on MacOS
 
 If you are using a Mac, then the standard way to get a compiler is to install [Xcode](https://developer.apple.com/xcode/features/) and its [command line tools](https://stackoverflow.com/questions/9329243/xcode-install-command-line-tools). This should give you a working `gcc` command.
+
+### Out-of-date GCC
+
+If when trying to compile Edlib, you see a message that looks like this:
+```
+/usr/include/Availability.h:503:18: error: missing binary operator before token "("
+ #if __has_include(<AvailabilityProhibitedInternal.h>)
+```
+...then that probably means you are using an old version of GCC. The `__has_include` construct [was added in GCC v5](https://gcc.gnu.org/gcc-5/changes.html), so version 5 or later should work better!
