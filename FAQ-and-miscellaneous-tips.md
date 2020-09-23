@@ -15,6 +15,7 @@
 * [Should I polish my sequences with Racon before using Medaka?](#should-i-polish-my-sequences-with-racon-before-using-medaka)
 * [Can I run Medaka before Trycycler?](#can-i-run-medaka-before-trycycler)
 * [What about PacBio reads?](#what-about-pacbio-reads)
+* [Can I assign weights to input assemblies?](#can-i-assign-weights-to-input-assemblies)
 * [How do I cite Trycycler?](#how-do-i-cite-trycycler)
 
 
@@ -57,11 +58,11 @@ So if your read set is particularly challenging to assemble (e.g. it has lots of
 
 ## Will Trycycler work on metagenomes?
 
-In principle, yes, it could! However, remember that Trycycler is all about cleaning up and optimising _completed_ bacterial sequences, where the entire chromosome or plasmid has been assembled into one contig. In a long-read metagenome assembly, completely assembled sequences are only likely to occur for high-abundance genomes, i.e. low-adundance genomes will likely result in fragmented contigs. Genomes can fragment in assembly for other reasons as well – metagenome assembly is hard!
+In principle, yes, it could! However, remember that Trycycler is all about cleaning up and optimising _completed_ bacterial sequences, where the entire chromosome/plasmid has been assembled into one contig. In a long-read metagenome assembly, completely assembled sequences are only likely to occur for high-abundance genomes, i.e. low-abundance genomes will likely result in fragmented contigs. And genomes can fragment for other reasons as well – metagenome assembly is hard!
 
-For Trycycler, this means that you'll probably want to filter your input assemblies to only contain completed contigs, i.e. exclude incomplete contigs. This will make the [[clustering step|Clustering contigs]] much easier. Regarding how to determine completeness, the circularity and depth of a contig would be a good indicator. E.g. if a contig is circular and of decent read depth (>20x) it's probably complete. However, this approach will obviously not work for linear chromosomes/plasmids.
+For Trycycler, this means that you'll probably want to filter your input assemblies to only contain completed contigs, which will make the [[clustering step|Clustering contigs]] much easier. Regarding how to determine completeness, the circularity and depth of a contig would be good indicators. E.g. if a contig is circular and of decent read depth (>20x), it's probably complete. However, this approach will obviously not work for linear chromosomes/plasmids.
 
-If all goes well, you should be able to use Trycycler to get improved contigs for some of the high abundance genomes in your metagenome. But there are a lot of potential complications in metagenomics, so your milage may vary! 
+If all goes well, you should be able to use Trycycler to get improved contigs for some of the high abundance genomes in your metagenome. But there are a lot of potential complications in metagenomics, so your mileage may vary!
 
 
 
@@ -200,6 +201,16 @@ Yes, I believe this would be a perfectly valid approach! I opted for the Medaka-
 ## What about PacBio reads?
 
 While I have more experience with Oxford Nanopore, Trycycler is absolutely appropriate for PacBio read sets as well! The only difference would be that instead of doing post-Trycycler polishing with Medaka (which is ONT-specific), you should use a PacBio-based polishing tool like [GenomicConsensus](https://github.com/PacificBiosciences/GenomicConsensus) instead.
+
+
+
+## Can I assign weights to input assemblies?
+
+If for some reason you trust some of your input assemblies more than others, you might wonder if you could give extra weight to those assemblies in Trycycler's consensus.
+
+While this feature is not built in to Trycycler, you could hack it by manually duplicating the contigs you trust more. It would make sense to do this in the `2_all_seqs.fasta` file created by the [[Reconciling contigs]] step. E.g. after reconciling contigs, open the `2_all_seqs.fasta` file in a text editor and make extra copies of the contigs you trust most. These will then get extra weight in the [[consensus step|Generating a consensus]].
+
+It's worth noting that I haven't personally encountered a situation where it was necessary to do this, so it should be an unusual course of action.
 
 
 
