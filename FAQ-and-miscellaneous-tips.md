@@ -4,6 +4,7 @@
 * [How can I tell if my read set is good enough for Trycycler?](#how-can-i-tell-if-my-read-set-is-good-enough-for-trycycler)
 * [How do I run Trycycler on linear replicons?](#how-do-i-run-trycycler-on-linear-replicons)
 * [Can Trycycler help me to assemble my difficult genome?](#can-trycycler-help-me-to-assemble-my-difficult-genome)
+* [Will Trycycler work on metagenomes?](#will-trycycler-work-on-metagenomes)
 * [Will Trycycler work on eukaryote genomes?](#will-trycycler-work-on-eukaryote-genomes)
 * [Will Trycycler help to assemble a _part_ of a eukaryote genome?](#will-trycycler-help-to-assemble-a-_part_-of-a-eukaryote-genome)
 * [What's with the name?](#what's-with-the-name)
@@ -51,6 +52,16 @@ The main problem you might encounter is having to _know_ that your replicon is l
 You should think of Trycycler as a tool that helps you take a genome which is reasonably easy to assemble and make it as perfect as possible. It's _not_ a tool that helps you take a very difficult genome and get it assembled.
 
 So if your read set is particularly challenging to assemble (e.g. it has lots of big repeats) and you're getting poor assemblies (e.g. inconsistent or fragmented contigs), then Trycycler will probably _not_ help you. If you're in this situation, you probably need a better long-read set: longer, deeper and more accurate.
+
+
+
+## Will Trycycler work on metagenomes?
+
+In principle, yes, it could! However, remember that Trycycler is all about cleaning up and optimising _completed_ bacterial sequences, where the entire chromosome or plasmid has been assembled into one contig. In a long-read metagenome assembly, completely assembled sequences are only likely to occur for high-abundance genomes, i.e. low-adundance genomes will likely result in fragmented contigs. Genomes can fragment in assembly for other reasons as well – metagenome assembly is hard!
+
+For Trycycler, this means that you'll probably want to filter your input assemblies to only contain completed contigs, i.e. exclude incomplete contigs. This will make the [[clustering step|Clustering contigs]] much easier. Regarding how to determine completeness, the circularity and depth of a contig would be a good indicator. E.g. if a contig is circular and of decent read depth (>20x) it's probably complete. However, this approach will obviously not work for linear chromosomes/plasmids.
+
+If all goes well, you should be able to use Trycycler to get improved contigs for some of the high abundance genomes in your metagenome. But there are a lot of potential complications in metagenomics, so your milage may vary! 
 
 
 
