@@ -66,9 +66,9 @@ Since I have 12 subsampled read sets and 4 assemblers, it works to do 3 assembli
 threads=16  # change as appropriate for your system
 mkdir assemblies
 
-flye --nano-raw sample_00.fastq --genome-size "$genome_size" --threads "$threads" --plasmids --out-dir assembly_00; cp assembly_00/assembly.fasta assemblies/assembly_00.fasta; rm -r assembly_00
-flye --nano-raw sample_01.fastq --genome-size "$genome_size" --threads "$threads" --plasmids --out-dir assembly_01; cp assembly_01/assembly.fasta assemblies/assembly_01.fasta; rm -r assembly_01
-flye --nano-raw sample_02.fastq --genome-size "$genome_size" --threads "$threads" --plasmids --out-dir assembly_02; cp assembly_02/assembly.fasta assemblies/assembly_02.fasta; rm -r assembly_02
+flye --nano-raw sample_00.fastq --threads "$threads" --plasmids --out-dir assembly_00; cp assembly_00/assembly.fasta assemblies/assembly_00.fasta; rm -r assembly_00
+flye --nano-raw sample_01.fastq --threads "$threads" --plasmids --out-dir assembly_01; cp assembly_01/assembly.fasta assemblies/assembly_01.fasta; rm -r assembly_01
+flye --nano-raw sample_02.fastq --threads "$threads" --plasmids --out-dir assembly_02; cp assembly_02/assembly.fasta assemblies/assembly_02.fasta; rm -r assembly_02
 
 miniasm_and_minipolish.sh sample_03.fastq "$threads" > assembly_03.gfa; any2fasta assembly_03.gfa > assemblies/assembly_03.fasta; rm assembly_03.gfa
 miniasm_and_minipolish.sh sample_04.fastq "$threads" > assembly_04.gfa; any2fasta assembly_04.gfa > assemblies/assembly_04.fasta; rm assembly_04.gfa
