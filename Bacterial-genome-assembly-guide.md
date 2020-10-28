@@ -1,13 +1,13 @@
 <img align="right" width="240" src="https://github.com/rrwick/Trycycler/wiki/images/choose_your_own_adventure.jpg" alt="Choose Your Own Adventure cover">
 
-Welcome to this choose-your-own-adventure guide for assembling a bacterial genome! It will guide you to the best (in my opinion) strategy for getting a nice whole-genome assembly, based on what kind of reads you have and what your priorities are.
+Welcome to this choose-your-own-adventure guide for assembling a bacterial genome! It will guide you to the best (in my opinion) strategy for getting a nice whole-genome assembly, based on what kind of reads you have and what your priorities are. And unlike in the [classic book series](https://en.wikipedia.org/wiki/Choose_Your_Own_Adventure), none of your choices will result in an untimely death!
 
-This guide is for __bacterial isolate genomes__. I have little experience with eukaryote genome assembly, and so my recommendations may not hold for them. Eukaryote genomes are larger, more repetitive and usually diploid/polyploid, all of which place different demands on their assemblers. This guide also isn't for metagenomes, which have their own set of assembly challenges (wide ranges of read depth and closely-related genomes).
+This guide is for __bacterial isolate genomes__. I have little experience with eukaryote genome assembly, and so my recommendations may not hold for them. Eukaryote genomes are larger, more repetitive and usually diploid/polyploid, all of which place different demands on their assemblers. This guide also isn't for metagenomes, which have their own set of assembly challenges (wide ranges of read depth and closely related genomes).
 
 I have written this guide with the assumption that you already have reads for your genome of interest. If that's not true, check out this appendix: [What sequencing should I do?](#appendix-what-sequencing-should-i-do).
 
 Still interested? [Start at step 1](#1-input-reads).
-<br><br><br><br><br><br>
+<br><br><br><br>
 
 
 
@@ -15,24 +15,23 @@ Still interested? [Start at step 1](#1-input-reads).
 
 What type of reads do you have?
 
-* Short (Illumina) reads only. [Go to 2](#2-short-read-qc).
+* Short reads (Illumina) only. [Go to 2](#2-short-read-qc).
 * Long reads (Oxford Nanopore or PacBio) only. [Go to 7](#7-long-read-qc).
 * Both short and long reads (hybrid). [Go to 16](#16-long-read-and-short-read-qc).
 
-Note: I don't have any experience with BGI reads, but I'm told they are qualitatively similar to Illumina reads, so treat them as such in this guide. If you have BGI read assembly experience, please shoot me an email and share your knowledge!
+Note: I don't have any experience with [BGI reads](https://www.bgi.com/global/resources/sequencing-platforms), but I'm told they are qualitatively similar to Illumina reads, so treat them as such in this guide. If you have BGI read assembly experience, please shoot me an email and share your knowledge!
 
 
 
 
 ## 2: Short-read QC
 
-Before starting the actual assembly, I would recommend a little bit of read QC. My favourite tool at the moment is [fastp](https://github.com/OpenGene/fastp) – it is easy to use and lives up to its name (very fast).
-
-I usually run it like this:
+Before starting the actual assembly, I recommend a little bit of read QC. My favourite tool at the moment is [fastp](https://github.com/OpenGene/fastp). It is easy to use and lives up to its name (very fast). I usually run it like this:
 ```bash
 fastp --in1 input_1.fastq.gz --in2 input_2.fastq.gz --out1 short_1.fastq.gz --out2 short_2.fastq.gz --unpaired1 short_u.fastq.gz --unpaired2 short_u.fastq.gz
 ```
-This generates three files: `short_1.fastq.gz` and `short_2.fastq.gz` contain the paired reads and `short_u.fastq.gz` contains the reads which were orphaned by the QC process.
+
+It will generate three files: `short_1.fastq.gz` and `short_2.fastq.gz` will contain the paired reads and `short_u.fastq.gz` will contain the reads which were orphaned by the QC process.
 
 [Go to 3.](#3-short-read-assembly-priorities)
 
@@ -41,13 +40,13 @@ This generates three files: `short_1.fastq.gz` and `short_2.fastq.gz` contain th
 
 ## 3: Short-read assembly priorities
 
-Since you only have short reads, a complete genome assembly (one contig per replicon) is almost certainly not possible. Your assembly will be fragmented (a.k.a. a draft assembly) because short reads are insufficient to resolve repetitive regions of the genome.
+Since you only have short reads, a complete genome assembly (one contig per replicon) is almost certainly not possible. Your assembly will be fragmented (a.k.a. a draft assembly) because short reads are insufficient to resolve repetitive regions of the genome :cry:
 
 Now which of the following best applies to you?
 
 * You want very accurate contigs with minimal misassemblies. You're willing to accept shorter contigs (i.e. a more fragmented assembly) if it reduces the risk of misassemblies. [Go to 4.](#4-skesa-assembly)
 * You need a very reproducible assembly. E.g. the same read set should yield exactly the same assembly regardless of the number of threads or amount of memory. [Go to 4.](#4-skesa-assembly)
-* You will be doing _k_-mer based analysis of your assembly and it's important that nearly all of the genome's _k_-mers are represented in the assembly. [Go to 5.](#5-spades-assembly)
+* You will be doing a _k_-mer-based analysis and it's important that nearly all of the genome's _k_-mers are represented in the assembly. [Go to 5.](#5-spades-assembly)
 * None of the above. You just want a nice bacterial genome assembly for general purposes. [Go to 6.](#6-unicycler-short-read-assembly)
 
 
@@ -55,14 +54,12 @@ Now which of the following best applies to you?
 
 ## 4: SKESA assembly
 
-For a very accurate and reproducible assembly, I would recommend [SKESA](https://github.com/ncbi/SKESA). Read more about it in [its paper](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-018-1540-z). It doesn't give the longest contigs, but its misassembly rate is very low.
-
-You can run it like this:
+For a very accurate and reproducible assembly, I would recommend [SKESA](https://github.com/ncbi/SKESA). Read more about it in [its paper](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-018-1540-z). It doesn't give the longest contigs, but its misassembly rate is low. You can run it like this:
 ```bash
 skesa --reads short_1.fastq.gz,short_2.fastq.gz --cores 16 --memory 64 > skesa_assembly.fasta
 ```
 
-One thing to keep in mind is that SKESA can leave out a bit of sequence around tough-to-assemble parts of the genome. This is because it would rather give you no sequence than an incorrect sequence. It means that your assembly can have some gaps and some of the genome's _k_-mers may not be present in the assembly.
+One thing to keep in mind is that SKESA can leave out a bit of sequence around tough-to-assemble parts of the genome. This is because it would rather give you no sequence than incorrect sequence. It means that your assembly can have some gaps and some of the genome's _k_-mers may not be present.
 
 
 
@@ -77,40 +74,40 @@ spades.py -1 short_1.fastq.gz -2 short_2.fastq.gz -s short_u.fastq.gz -o spades_
 ```
 
 Some things to keep in mind:
-* SPAdes produces both a `contigs.fasta` file and a `scaffolds.fasta` file. The difference is that the latter file may contain runs of `N` bases, while the first should only contain `A`, `C`, `G` and `T`. For many assemblies (especially if you have good read coverage), those two files may be identical.
-* SPAdes produces an assembly graph (`assembly_graph.fastg`) but this before any scaffolding takes place, so its sequences will probably be a bit shorter than those in `contigs.fasta`. While the `assembly_graph_with_scaffolds.gfa` file may sound like it's been scaffolded, it only contains descriptions of the paths that the scaffolds take in the graph – the sequences have not been merged into scaffolds.
-* SPAdes does not filter low-depth contigs by default, so low-level contamination can creep into your assembly. You may want to experiment with its `--cov-cutoff` option if that's a problem for you.
+* SPAdes produces both a `contigs.fasta` file and a `scaffolds.fasta` file. The difference is that the latter may contain `N` bases, while the first will only contain `A`, `C`, `G` and `T`. For many assemblies (especially if you have good read coverage), those two files may be identical.
+* SPAdes produces an assembly graph (`assembly_graph.fastg`) but this before any scaffolding takes place, so its sequences will probably be a bit shorter than those in `contigs.fasta`. While the `assembly_graph_with_scaffolds.gfa` file sounds like it's been scaffolded, it only contains descriptions of the paths that the scaffolds take in the graph – the sequences have not been merged into scaffolds.
+* SPAdes does not filter out low-depth contigs by default, so low-level contamination can creep into your assembly. You may want to experiment with its `--cov-cutoff` option if that's a problem for you.
 
 
 
 
 ## 6: Unicycler short-read assembly
 
-If you don't have any particular needs for your short-read assembly, I'd recommend [Unicycler](https://github.com/rrwick/Unicycler). (Disclaimer: it's my own tool so I may be biased.)
+If you don't have any particular needs for your short-read assembly, I'd recommend [Unicycler](https://github.com/rrwick/Unicycler). (Disclaimer: it's my own tool so I may be biased :smile:)
 
-For short-read-only read sets, Unicycler is mainly just running SPAdes and then adding few extra touches:
+For short-read-only read sets, Unicycler is just running SPAdes and then adding few extra touches:
 * Filters out low-depth contigs by default to remove low-level contamination.
 * Applies SPAdes scaffolding to the graph so you can get your final assembly in graph form.
 * Normalises contig depth to the chromosomal level.
-* Trims overlaps from the graph so contigs don't overlap (could be a bad thing if you're doing _k_-mer-based analysis, see 4).
+* Trims overlaps from the graph so contigs don't overlap (could be a bad thing if you're doing _k_-mer-based analysis, [see step 5](#5-spades-assembly)).
 
 I usually run it like this:
 ```bash
 unicycler -1 short_1.fastq.gz -2 short_2.fastq.gz -s short_u.fastq.gz -o unicycler_assembly --threads 16 --no_correct --no_pilon
 ```
 
-I will produce its final assembly in both FASTA form (`assembly.fasta`) and graph form (`assembly.gfa`). They contain identical sequences, except that the `assembly.fasta` file has very short (<100 bp by default) contigs excluded.
+Unicycler will produce its final assembly in FASTA format (`assembly.fasta`) and as a graph (`assembly.gfa`). They contain identical sequences, except the `assembly.fasta` file has very short (<100 bp by default) contigs excluded.
 
-I have found that read error correction isn't needed, especially if you do some read QC beforehand, hence my use of the `--no_correct` option. Also, the value of [Pilon](https://github.com/broadinstitute/pilon)-polishing for a short-read-only assembly is unclear to me, so I also tend to use `--no_pilon` which saves a lot of time.
+I have found that read error correction isn't needed, especially if you do some read QC beforehand, hence my use of the `--no_correct` option. Also, I'm not convinced that [Pilon](https://github.com/broadinstitute/pilon)-polishing for a short-read-only assembly it worth it, so I also tend to use `--no_pilon` which saves a lot of time.
 
-One mild annoyance to keep in mind: SPAdes changed their output files in v3.13.1 which made it incompatible with Unicycler, so you'll have to downgrade SPAdes to [v3.13.0](http://cab.spbu.ru/files/release3.13.0).
+One mild annoyance to keep in mind: SPAdes changed its output files in v3.13.1 which made it incompatible with Unicycler, so you'll have to downgrade SPAdes to [v3.13.0](http://cab.spbu.ru/files/release3.13.0).
 
 
 
 
 ## 7: Long-read QC
 
-Before continuing with long-read assembly, I often like to do some very light QC on the reads with [Filtlong](https://github.com/rrwick/Filtlong):
+Before continuing with long-read assembly, I often like to do some light QC on the reads with [Filtlong](https://github.com/rrwick/Filtlong):
 
 ```bash
 filtlong --min_length 1000 --keep_percent 95 input.fastq.gz | gzip > long.fastq.gz
@@ -118,7 +115,7 @@ filtlong --min_length 1000 --keep_percent 95 input.fastq.gz | gzip > long.fastq.
 
 This will remove any reads shorter than 1 kbp and also exclude the worst 5% of reads.
 
-You can do more aggressive QC if you want by changing those values or by using Filtlong's `--target_bases` option. But keep in mind that Filtlong considers shorter reads 'bad' and longer reads 'good' so more aggressive filtering will leave you with few reads on the short end of the spectrum. For most of the genome, this may be a good thing, but it can be disastrous for small plasmids. For example, if you have a big read set that you've aggressively filtered with Filtlong, you might be left with no reads smaller than 10 kbp – if that genome has a small plasmid 4 kbp in size, it will now be gone from the read set! So if small plasmids are important to you, keep the QC light and easy.
+You can do more aggressive QC if you want by changing those values or by using Filtlong's `--target_bases` option. But keep in mind that Filtlong considers shorter reads 'bad' and longer reads 'good' so more aggressive filtering will leave you with few reads on the short end of the spectrum. For most of the genome, this may be a good thing, but it can be disastrous for small plasmids. For example, if you have a big read set that you've aggressively filtered with Filtlong, you might be left with no reads smaller than 10 kbp – if that genome has a small plasmid 4 kbp in size, it will now be gone from the read set! So if small plasmids are important to you, keep the QC light.
 
 [Go to 8.](#8-long-read-assembly-priorities)
 
@@ -127,23 +124,23 @@ You can do more aggressive QC if you want by changing those values or by using F
 
 ## 8: Long-read assembly priorities
 
-With long reads, you will probably be able to get a complete assembly: one contig per replicon in the genome. This relies on you having reads which are longer than the longest repeat in the genome, but for most bacterial genomes, this isn't hard. E.g. if your genome's longest repeat is 6 kbp, you'll need a decent amount of reads longer than that to reliably span the repeat. But keep in mind that some bacterial genomes do have very long repeats (e.g. 100 kbp) and  complete assembly may not be possible in such cases unless you have ultra-long reads.
+With long reads, you will probably be able to get a complete assembly: one contig per replicon in the genome. This relies on you having reads which are longer than the longest repeat in the genome, but for most bacterial genomes, this isn't hard. E.g. if your genome's longest repeat is 6 kbp and your reads have an N50 length of 10 kbp, assembly should proceed well. But keep in mind that some bacterial genomes do have very long repeats (e.g. 100 kbp) and complete assembly in such cases will require ultra-long reads.
 
-Another thing to keep in mind: long reads have bigger error rates than short-reads, and since these errors aren't completely random, some can persist into the final assembly. So don't except a 100% accurate assembly with long reads alone, though in many cases you can get pretty close. This applies to both Oxford Nanopore and PacBio reads, though PacBio can probably provide slightly higher assembly accuracy.
+Another thing to keep in mind: long reads have higher error rates than short-reads, and since these errors aren't completely random, some can persist into the final assembly. So don't except a 100% accurate assembly with long reads alone, though in many cases you can get pretty close. This applies to both Oxford Nanopore and PacBio reads, though PacBio can probably provide higher assembly accuracy.
 
 With that out of the way, which of the following best applies to you?
 
-* Computational performance is extremely important – more so than assembly accuracy. You have a lot of assemblies to do and want them done fast! [Go to 9.](#9-shasta-assembly)
+* Computational performance is extremely important, more so than assembly accuracy. You have a lot of assemblies to do and want them done fast! [Go to 9.](#9-shasta-assembly)
 * Computational performance is important but you still want decent assemblies. [Go to 10.](#10-raven-assembly)
 * Assembly accuracy is important to you. You're willing to accept a slower assembly if it's more accurate. [Go to 11.](#11-flye-assembly)
-* You want the most accurate possible assembly and are willing to spend some time on it (both computational and human work). [Go to 12.](#12-trycycler-assembly)
+* You want the most accurate possible assembly and are willing to spend time and effort to get it. [Go to 12.](#12-trycycler-assembly)
 
 
 
 
 ## 9: Shasta assembly
 
-All of the [long-read assemblers that I've tested](https://f1000research.com/articles/8-2138), [Shasta](https://github.com/chanzuckerberg/shasta) was by far the fastest and also had the lowest RAM usage. It's not the most accurate, but if you just need a quick-and-dirty assembly, it's a good choice! You can run it like this:
+Of all the [long-read assemblers that I've tested](https://f1000research.com/articles/8-2138), [Shasta](https://github.com/chanzuckerberg/shasta) was by far the fastest and also had the lowest RAM usage. It's not the most accurate, but if you just need a quick-and-dirty assembly, it's a good choice! You can run it like this:
 
 ```bash
 gunzip -c long.fastq.gz > long.fastq  # Shasta can't directly take gzipped reads as input
@@ -170,7 +167,7 @@ Since you chose computational performance over accuracy, I'm going to assume tha
 
 ## 11: Flye assembly
 
-While there are many different metrics with which one can evaluate [long-read assemblers](https://f1000research.com/articles/8-2138), [Flye](https://github.com/fenderglass/Flye) is an overall strong performer and my favourite at the moment. Its main downside is that you'll need a bit more computational resources than you would for other assemblers. For most read sets, 32 GB of RAM and 1 hour should be sufficient.
+While there are many different metrics with which one can evaluate [long-read assemblers](https://f1000research.com/articles/8-2138), [Flye](https://github.com/fenderglass/Flye) is an overall strong performer. Its main downside is that you'll need a bit more computational resources than you would for other assemblers. 32 GB of RAM and 1 hour should be sufficient for most read sets.
 
 You can run Flye like this:
 ```bash
@@ -194,9 +191,9 @@ If sequence accuracy is not particularly important to your analyses, then a Tryc
 
 ## 13: Long-read polishing
 
-Long-read polishing can significantly improve sequence accuracy. And since long reads can span most repeats, long-read polishing can make repeats just as accurate as non-repetitive sequences. If you have a hybrid read set (both short and long reads), I'd recommend that you do long-read polishing first and short-read polishing second.
+Long-read polishing can significantly improve sequence accuracy, and since long reads can span most repeats, long-read polishing can make repeats just as accurate as non-repetitive sequences. If you have a hybrid read set (both short and long reads), I'd recommend that you do long-read polishing first and short-read polishing second.
 
-[Racon](https://github.com/isovic/racon) is a platform-agnostic tool which can work with both Oxford Nanopore and PacBio reads. However, I've found that it's not necessary in most cases – most long-read assemblers produce sufficiently accurate sequence all by themselves. And some ([Raven](https://github.com/lbcb-sci/raven) and [Miniasm/Minipolish](https://github.com/rrwick/Minipolish)) have Racon integrated into their pipeline.
+[Racon](https://github.com/isovic/racon) is a platform-agnostic tool which can work with both Oxford Nanopore and PacBio reads. However, I've found that it's not usually necessary – most long-read assemblers produce sufficiently accurate sequence all by themselves. And some ([Raven](https://github.com/lbcb-sci/raven) and [Miniasm/Minipolish](https://github.com/rrwick/Minipolish)) have Racon integrated into their pipeline.
 
 I therefore think it's appropriate to just right to the platform-specific polishers. For Oxford Nanopore reads, [go to 14.](#14-medaka) For PacBio reads, [go to 15.](#15-genomicconsensus)
 
@@ -207,9 +204,7 @@ I therefore think it's appropriate to just right to the platform-specific polish
 
 [Medaka](https://github.com/nanoporetech/medaka) is Oxford Nanopore's polishing tool, and it seems to work very well for cleaning up a Nanopore-only assembly. Conveniently, it operates on FASTQ reads and so does not require raw data. It's also reasonably fast, especially for bacterial genomes.
 
-If you did a Trycycler assembly, you can do Medaka polishing on a per-replicon basis (because Trycycler sorts reads by replicon). Read more about that on the [[Polishing after Trycycler]] page.
-
-If you didn't run Trycycler, you can run it on your entire assembly like this:
+If you did a Trycycler assembly, you can do Medaka polishing on a per-replicon basis (because Trycycler sorts reads by replicon). Read more about that on the [[Polishing after Trycycler]] page. If you didn't run Trycycler, you can run it on your entire assembly like this:
 ```bash
 medaka_consensus -i long.fastq.gz -d input_assembly.fasta -o medaka -m r941_min_high_g360
 ```
@@ -223,7 +218,7 @@ If you only have long reads for your genome, then you're finished! If you also h
 
 ## 15: GenomicConsensus
 
-[GenomicConsensus](https://github.com/PacificBiosciences/GenomicConsensus) is PacBio's polishing tool. I must confess that I have less experience with PacBio reads than Oxford Nanopore, but when I last used it GenomicConsensus gave very good sequence accuracy. However, it does require the raw read data (not FASTQ reads) which makes it more cumbersome to run.
+[GenomicConsensus](https://github.com/PacificBiosciences/GenomicConsensus) is PacBio's polishing tool. I must confess that I have less experience with PacBio reads than Oxford Nanopore, but when I last used GenomicConsensus it gave very good sequence accuracy. However, it does require the raw read data (not FASTQ reads) which makes it more cumbersome to run.
 
 Since my experience in this domain is limited and out-of-date, I will say no more here. If you happen to be an expert in PacBio polishing, please shoot me an email and share your knowledge!
 
@@ -236,7 +231,7 @@ If you only have long reads for your genome, then you're finished! If you also h
 
 Congratulations on having a hybrid read set – it bodes well for getting a genome assembly that is both accurate and complete! Before continuing, you should do some light QC on your reads. I won't repeat myself, look back to [step 2 for short-read QC]((#2-short-read-qc)) and [step 7 for long-read QC](#7-long-read-qc).
 
-One other thing to keep in mind: your short and long reads should ideally be in exact agreement – i.e. they should be sampling from the exact same genome. This may not be the case if your two different read sets came from two separate colonies and DNA extractions. For example, you might have first done Illumina sequencing on an isolate and then weeks later pulled the isolate from the freezer to get DNA for Nanopore sequencing. In such cases there is a chance that the genome changed (e.g. a plasmid could be gained/lost or a transposon could have moved) and you now have two slightly different genomes (the short-read version and the long-read version). Unfortunately, it's hard to know if this has happened to you until you run into an assembly problem. So if your read sets did come from different DNA extractions, just keep this possible complication in the back of your mind.
+One other thing to keep in mind: your short and long reads should ideally be in exact agreement – i.e. they should be sampling from the exact same genome. See the [hybrid read set mismatch appendix](#appendix-hybrid-read-set-mismatch) for more information about this.
 
 [Go to 17.](#17-read-set-depths)
 
@@ -310,7 +305,7 @@ If you don't care about small plasmids (or if you happen to know that your genom
 
 ## 22: Small-plasmid recovery
 
-Small plasmids can sometimes be underrepresented in long-read sets, especially if your read lengths are long and you used a ligation-based sample prep (read more about this in the [[appendix below|long-read-sequencing]]). This means that your assembled genome could be missing one or more small plasmids if you've done a long-read-first hybrid assembly.
+Small plasmids can sometimes be underrepresented in long-read sets, especially if your read lengths are long and you used a ligation-based sample prep (read more about this in the [appendix below](#long-read-sequencing)). This means that your assembled genome could be missing one or more small plasmids if you've done a long-read-first hybrid assembly.
 
 To solve this problem, I'd recommend you do a Unicycler hybrid assembly (see [step 18](#18-unicycler-hybrid-assembly)) of your genome. The see if any small plasmids appear in the Unicycler assembly that aren't in your long-read-first assembly. If so, manual copy them over!
 
@@ -332,33 +327,35 @@ To solve this problem, I'd recommend you do a Unicycler hybrid assembly (see [st
 
 ## Appendix: what sequencing should I do?
 
-If you're reading this page before you've even done any sequencing, then I applaud your foresight! The best sequencing approach will depend on your downstream analyses, and limited funds can lead to tough trade-offs (e.g. deep sequence fewer isolates or shallow sequence more isolates). This is a big topic, so I will only be able to scratch the surface!
+If you're reading this page before you've even done any sequencing, then I applaud your foresight! The best sequencing approach will depend on your downstream analyses, and limited funds can lead to tough trade-offs (e.g. deep sequencing of fewer isolates or shallow sequencing of more isolates). This is a big topic, so I'll only be able to scratch the surface!
 
 
 #### Short-read sequencing
 
-Short-read sequencing (which is mostly synonymous with Illumina sequencing) has some clear advantages over long-read sequencing. It's often cheaper, especially if you have very large number of isolates to multiplex. It's also been in widespread use for longer, so there are a lot of mature tools and analysis pipelines available.
+Short-read sequencing (which is mostly synonymous with Illumina sequencing) has some clear advantages over long-read sequencing. It's often cheaper, especially if you have a large number of isolates to multiplex. It's also been in widespread use for longer, so there are a lot of mature tools and pipelines available.
 
-Many scientific questions are easy to answer with short reads alone: Is a gene present in the genome? What alleles of genes are present? What species is this genome? What is the phylogeny of my samples? If you only need to answer questions like these, you may have no need for long reads.
+Many scientific questions are easy to answer with short reads alone: Is a gene present in the genome? What alleles of genes are present? What species is this genome? What is the phylogeny of your samples? If you only need to answer questions like these, you may have no need for long reads.
 
-The main downside of short-read sequencing regards assembly completeness. Since short reads cannot span many repeats in the genome, they do not provide enough information to get a complete assembly (one contig per replicon) in all but the very simplest bacterial genomes. A short-read assembly will therefore consist of fragmented contigs, some big and some small. This can make it difficult to answer questions about large-scale structure, for example: How many plasmids are in the genome? Is a gene of interest on the chromosome or on a plasmid? Is a gene of interest in a mobilizable cluster? How are insertion sequences distributed in the genome? Is a phage sequence separate and circular or integrated into the chromosome? These kinds of questions can require long reads to answer.
+The main downside of short-read sequencing regards assembly completeness. Since short reads cannot span many repeats in the genome, they do not provide enough information to get a complete assembly (one contig per replicon) in all but the very simplest bacterial genomes. A short-read assembly will therefore consist of fragmented contigs, some big and some small, making it difficult to see the large-scale genomic structure. How many plasmids are in the genome? Is a gene of interest on the chromosome or on a plasmid? Is a gene of interest in a mobilizable cluster? How are insertion sequences distributed in the genome? Is a phage sequence separate and circular or integrated into the chromosome? These kinds of questions can require long reads to answer.
 
 Regarding sequencing depth, more is better! However, I don't see much benefit in exceeding 200× – beyond that is probably a waste of money. For financial reasons, much shallower sequencing is often called for, e.g. when it enables sequencing of more isolates (100 isolates at 20× depth could cost the same as 20 isolates at 100× depth). Shallow sequencing is fine for many downstream applications, but it will result in more fragmented assemblies. I wouldn't go below 20× depth, as that would be very shallow.
 
-For Illumina sequencing, there are a couple ways of preparing the library: either the [TruSeq prep](https://www.illumina.com/products/by-type/sequencing-kits/library-prep-kits/truseq-dna-pcr-free.html) which involves fragmentating the DNA mechanically or the [Nextera prep](https://www.illumina.com/products/by-type/sequencing-kits/library-prep-kits/nextera-dna-flex.html) (now confusing called 'Illumina DNA Prep') which uses an enzyme to fragment the DNA. If you have the option, I'd recommend using the TruSeq approach, as it results in nice even depth of coverage of the genome. The Nextera approach, in contrast, results in more variable depth (because the enzyme prefers to shear some sequences more than others). If the Nextera approach is all you can use, that's okay, but I would encourage you to aim for deeper sequencing to compensate for the less even coverage.
+For Illumina sequencing, there are a couple ways of preparing the library: either the [TruSeq prep](https://www.illumina.com/products/by-type/sequencing-kits/library-prep-kits/truseq-dna-pcr-free.html) which involves fragmentating the DNA mechanically or the [Nextera prep](https://www.illumina.com/products/by-type/sequencing-kits/library-prep-kits/nextera-dna-flex.html) (now confusing called 'Illumina DNA Prep') which uses an enzyme to fragment the DNA. If you have the option, I'd recommend using TruSeq, as it results in more even depth of coverage. The Nextera approach, in contrast, results in more variable depth (because the enzyme prefers to cut some sequences more than others). If the Nextera is your only option, that's okay, but I would encourage you to aim for deeper sequencing to compensate for the less-even coverage.
 
 
 #### Long-read sequencing
 
-Long-read sequencing refers to either Oxford Nanopore or PacBio platforms. These reads can be tens of kilobases in length (or more), which means that in most cases they can span all repeats in a bacterial genome, enabling a complete assembly (one contig per replicon). This means that you will be able to answer scientific questions about large-scale structure, such as those listed above.
+Oxford Nanopore and PacBio both make long-read sequencing platforms. Their reads can be tens of kilobases in length (or more), which means that in most cases reads can span all repeats in a bacterial genome, enabling a complete assembly (one contig per replicon). You can then answer scientific questions about large-scale structure, such as those listed above.
 
-One downside of long-read sequencing is cost. While it has gotten cheaper over time, on a per-sample basis long-read sequencing is probably still more expensive than short-read sequencing. Another downside is the error rate of the final assembly. Long reads have more errors than short reads, and while most of these errors can be fixed in the assembly/polishing steps, some can remain. A classic example of this is homopolymer runs – a sequence like `TTTTTTTTTTT` is challenging for long-read sequencers/assemblers to get right (e.g. they might report 10 Ts instead of 11). This problem isn't as bad as it used to be, but it still exists.
+One downside of long-read sequencing is cost. While it has gotten cheaper over time, long-read sequencing is probably more expensive than short-read sequencing in many cases. Another downside is the error rate of the final assembly. Long reads have more errors than short reads, and while most of these errors can be fixed in the assembly/polishing steps, some can remain. A common case is homopolymer runs: a sequence like `TTTTTTTTTTT` is challenging for long-read sequencers/assemblers to get right (e.g. they might report 10 Ts instead of 11). This problem isn't as bad as it used to be, but it still exists.
 
-I'm not very qualified to discuss Oxford Nanopore vs PacBio, as most of my experience is with the former. I Oxford Nanopore is cheaper (especially regarding the cost of the sequencer itself) and has easier multiplexing of multiple bacterial samples, and it can also give better read lengths than PacBio. PacBio is probably better for consensus accuracy: the assembly will have fewer residual errors. For this reason, if you're after an extremely high-quality assembly, some would recommend PacBio sequencing. However, I think that Nanopore+Illumina hybrid sequencing (see below) can yield equally good assemblies.
+I'm not very qualified to discuss Oxford Nanopore vs PacBio, as most of my experience is with the former, so I'll keep this brief. Oxford Nanopore is cheaper (especially regarding the cost of the sequencer itself) and has easier multiplexing of multiple bacterial samples, and it can also give better read lengths than PacBio. The Oxford Nanopore MinION is also very small and portable. PacBio is probably better for consensus accuracy: the assembly will have fewer residual errors. For this reason, if you're after an extremely high-quality assembly, some would recommend PacBio sequencing. However, I think that Illumina+Nanopore hybrid sequencing (see [below](#hybrid-sequencing)) can yield equally good assemblies.
 
-Regarding long-read sequencing depth, I'll say roughly the same thing as for short reads: more is better up to \~200× and less than 20× is a bad idea. If you're aiming for very high quality assemblies (e.g. reference genomes), aim for the higher end of that spectrum. A decent MinION run should yield about 10 Gbp of total sequence, and a very good MinION will yield about 20 Gbp. This often means that multiplexing 12 or 24 genomes on a single run is often a good amount. However, getting an even distribution of barcodes can be difficult (e.g. you might get 2 Gbp from one barcode and only 200 Mbp from another) so be prepared for the possibility that you might need to re-sequence some of the genomes on your run.
+Regarding long-read sequencing depth, I'll say roughly the same thing as for short reads: more is better up to \~200× and less than 20× is a bad idea. If you want very high quality assemblies (e.g. reference genomes), aim for the high end of that spectrum. A decent MinION run should yield about 10 Gbp of total sequence, and a very good MinION will yield about 20 Gbp. This means that multiplexing 12 or 24 genomes on a single run is often a good amount. However, getting an even distribution of barcodes can be difficult (e.g. you might get 2 Gbp from one barcode and only 200 Mbp from another) so be prepared for the possibility that you might need to re-sequence some of the genomes on your run.
 
-One final consideration regarding long-read sequencing: small plasmids can be a problem. Consider a genome with a 3 kbp plasmid where DNA was extracted for Nanopore sequencing with a typical read length of 20 kbp. This means that the 3 kbp is likely to be completely intact and still circular! A [ligation-based prep](https://store.nanoporetech.com/sample-prep/ligation-sequencing-kit.html) would then fail to sequence this plasmid because there were no blunt ends on which adapters could be ligated. For this reason, small plasmids can be very underrepresented in long-read sets. One solution is to use a [rapid prep](https://store.nanoporetech.com/catalog/product/view/id/226/s/rapid-barcoding-kit/) instead, as that doesn't rely on blunt ends. Another solution is to do hybrid sequencing (see below) so you can rely on the Illumina reads to capture the small plasmid.
+Both Oxford Nanopore and PacBio are single-molecule sequencers: each read comes from a single molecule of DNA. This means that your read lengths are largely dependent on the length of your DNA molecules. So if you're rough on your DNA (bead-beating, lots of pipetting, freeze/thaw cycles, etc.) your reads will be shorter. Conversely, a careful gentle DNA extraction can yield very long reads. Some researchers have [designed protocols for ultra-long reads](https://www.nature.com/articles/nbt.4060), but this is probably not necessary for most bacterial genomes (where repeats aren't as bad as in eukaryote genomes). However, longer is generally better, so I would recommend you aim for the longest reads you reasonably can. The one caveat to this regards small plasmids.
+
+Small plasmids can be a problem with long-read sequencing. Consider a genome with a 3 kbp plasmid where DNA was extracted for Nanopore sequencing with a typical read length of 20 kbp. This means that the 3 kbp plasmid is likely to be completely intact and still circular! A [ligation-based prep](https://store.nanoporetech.com/sample-prep/ligation-sequencing-kit.html) would then fail to sequence this plasmid because there were no blunt DNA ends on which adapters could be ligated. For this reason, small plasmids can be very underrepresented in long-read sets. Shearing your DNA might solve the problem, but it would create shorter reads that could compromise the rest of your assembly. A better solution is to use a [rapid prep](https://store.nanoporetech.com/catalog/product/view/id/226/s/rapid-barcoding-kit/) instead, as that doesn't rely on blunt ends. Or you could do hybrid sequencing (see below) and rely on Illumina reads to capture the small plasmid.
 
 
 #### Hybrid sequencing
@@ -383,3 +380,8 @@ If you've used either of these for bacterial whole genome sequencing and assembl
 
 ## Appendix: hybrid read set mismatch
 
+Imagine the following scenario. You have done Illumina sequencing on a bacterial isolate, weeks later decide that it would be nice to have long reads for that isolate as well. So you pull it out of the freezer, grow it, extract DNA and sequence using a MinION. Now you have a hybrid read set! But what if you didn't actually sequence quite the same genome? Maybe there was a plasmid in the first read set which was lost in the second read set. Or maybe a transposon moved. Or maybe your original sample was mixed and you actually sequenced two completely different genomes. Now you have two read sets for two different genomes (maybe slightly different, maybe quite different) and hybrid assembly methods might stumble and fall over.
+
+To avoid this problem, it's best to use a single DNA extraction for both read sets (as I recommend [above](#hybrid-sequencing)). If that's not possible, then you should keep this possible complication in the back of your mind.
+
+If your read sets are from different DNA extractions and your hybrid assembly isn't working, then you'll need to investigate. I'd suggest doing both a short-read-only and long-read-only assembly for your isolate and comparing the results. If there are major differences between your read sets (i.e. they are of totally different genomes) then it should be obvious! More subtle differences are harder. Good luck :sweat_smile:
