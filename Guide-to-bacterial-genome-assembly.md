@@ -19,7 +19,7 @@ What type of reads do you have?
 * Long reads (Oxford Nanopore or PacBio) only. [Go to 7](#7-long-read-qc).
 * Both short and long reads (hybrid). [Go to 16](#16-long-read-and-short-read-qc).
 
-Note: I don't have any experience with [BGI reads](https://www.bgi.com/global/resources/sequencing-platforms), but I'm told they are qualitatively similar to Illumina reads, so treat them as such in this guide. If you have BGI read assembly experience, please shoot me an email and share your knowledge!
+I don't have any experience with [BGI reads](https://www.bgi.com/global/resources/sequencing-platforms), but I'm told they are qualitatively similar to Illumina reads, so treat them as such in this guide. If you have BGI read assembly experience, please shoot me an email and share your knowledge!
 
 <br>
 
@@ -215,7 +215,7 @@ If sequence accuracy is not particularly important to your analyses, then a Tryc
 
 ## 13: Long-read polishing
 
-Long-read polishing can significantly improve sequence accuracy, and since long reads can span most repeats, long-read polishing can make repeats just as accurate as non-repetitive sequences. If you have a hybrid read set (both short and long reads), I'd recommend that you do long-read polishing first and short-read polishing second.
+Long-read polishing can significantly improve sequence accuracy, and since long reads can span most repeats, long-read polishing can make repeats just as accurate as non-repetitive sequences. If you have a hybrid read set (both short and long reads), I recommend you do long-read polishing first and short-read polishing second.
 
 [Racon](https://github.com/isovic/racon) is a platform-agnostic tool which can work with both Oxford Nanopore and PacBio reads. However, I've found that it's not usually necessary – most long-read assemblers produce sufficiently accurate sequence all by themselves. And some ([Raven](https://github.com/lbcb-sci/raven) and [Miniasm/Minipolish](https://github.com/rrwick/Minipolish)) have Racon integrated into their pipeline.
 
@@ -259,7 +259,7 @@ If you only have long reads for your genome, then you're finished! If you also h
 
 ## 16: Long-read and short-read QC
 
-Congratulations on having a hybrid read set – it bodes well for getting a genome assembly that is both accurate and complete! Before continuing, you should do some light QC on your reads. I won't repeat myself, look back to [step 2 for short-read QC]((#2-short-read-qc)) and [step 7 for long-read QC](#7-long-read-qc).
+Congratulations on having a hybrid read set – it bodes well for getting a genome assembly that is both accurate and complete! Before continuing, you should do some light QC on your reads. I won't repeat myself, look back to [step 2 for short-read QC](#2-short-read-qc)) and [step 7 for long-read QC](#7-long-read-qc).
 
 One other thing to keep in mind: your short and long reads should ideally be in exact agreement – i.e. they should be sampling from the exact same genome. See the [hybrid read set mismatch appendix](#appendix-hybrid-read-set-mismatch) for more information about this.
 
@@ -312,7 +312,7 @@ Since Unicycler runs Pilon in its pipeline, it should not be necessary to polish
 
 Deep long reads allow for a long-read-first approach to hybrid assembly, which is my preference. You should be able to get a very nice genome sequence! You'll be doing a long-read-only assembly with [Pilon](https://github.com/broadinstitute/pilon) polishing at the end.
 
-[Go to 8.]((#8-long-read-assembly-priorities))
+[Go to 8.](#8-long-read-assembly-priorities)
 
 <br>
 
@@ -372,7 +372,7 @@ Many scientific questions are easy to answer with short reads alone: Is a gene p
 
 The main downside of short-read sequencing regards assembly completeness. Since short reads cannot span many repeats in the genome, they do not provide enough information to get a complete assembly (one contig per replicon) in all but the very simplest bacterial genomes. A short-read assembly will therefore consist of fragmented contigs, some big and some small, making it difficult to see the large-scale genomic structure. How many plasmids are in the genome? Is a gene of interest on the chromosome or on a plasmid? Is a gene of interest in a mobilizable cluster? How are insertion sequences distributed in the genome? Is a phage sequence separate and circular or integrated into the chromosome? These kinds of questions can require long reads to answer.
 
-Regarding sequencing depth, more is better! However, I don't see much benefit in exceeding 200× – beyond that is probably a waste of money. For financial reasons, much shallower sequencing is often called for, e.g. when it enables sequencing of more isolates (100 isolates at 20× depth could cost the same as 20 isolates at 100× depth). Shallow sequencing is fine for many downstream applications, but it will result in more fragmented assemblies. I wouldn't go below 20× depth, as that would be very shallow.
+Regarding sequencing depth, more is better! However, I don't see much benefit in exceeding 200× – beyond that is probably a waste of money. For financial reasons, much shallower sequencing is often called for, e.g. when it enables sequencing of more isolates (100 isolates at 20× depth could cost the same as 20 isolates at 100× depth). Shallow sequencing is fine for many downstream applications, but it will result in more fragmented assemblies. I wouldn't go below 20× depth unless you're sure that your analysis will be okay with it (and don't expect good assemblies).
 
 For Illumina sequencing, there are a couple ways of preparing the library: either the [TruSeq prep](https://www.illumina.com/products/by-type/sequencing-kits/library-prep-kits/truseq-dna-pcr-free.html) which involves fragmentating the DNA mechanically or the [Nextera prep](https://www.illumina.com/products/by-type/sequencing-kits/library-prep-kits/nextera-dna-flex.html) (now confusing called 'Illumina DNA Prep') which uses an enzyme to fragment the DNA. If you have the option, I'd recommend using TruSeq, as it results in more even depth of coverage. The Nextera approach, in contrast, results in more variable depth (because the enzyme prefers to cut some sequences more than others). If the Nextera is your only option, that's okay, but I would encourage you to aim for deeper sequencing to compensate for the less-even coverage.
 
