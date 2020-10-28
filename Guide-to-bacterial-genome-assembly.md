@@ -1,13 +1,13 @@
 <img align="right" width="240" src="https://github.com/rrwick/Trycycler/wiki/images/choose_your_own_adventure.jpg" alt="Choose Your Own Adventure cover">
 
-Welcome to this choose-your-own-adventure guide for assembling a bacterial genome! It will guide you to the best (in my opinion) strategy for getting a nice whole-genome assembly, based on what kind of reads you have and what your priorities are. And unlike in the [classic book series](https://en.wikipedia.org/wiki/Choose_Your_Own_Adventure), none of your choices will result in an untimely death!
+Welcome to this choose-your-own-adventure guide for assembling a bacterial genome! It will lead you to the best (in my opinion) strategy for getting a nice whole-genome assembly, based on what kind of reads you have and what your priorities are. And unlike in the [classic book series](https://en.wikipedia.org/wiki/Choose_Your_Own_Adventure), none of your choices will result in an untimely death!
 
-This guide is for __bacterial isolate genomes__. I have little experience with eukaryote genome assembly, and so my recommendations may not hold for them. Eukaryote genomes are larger, more repetitive and usually diploid/polyploid, all of which place different demands on their assemblers. This guide also isn't for metagenomes, which have their own set of assembly challenges (wide ranges of read depth and closely related genomes).
+This guide is for __bacterial isolate genomes__. I have little experience with eukaryote assembly, and so my recommendations may not hold for them. Eukaryote genomes are larger, more repetitive and usually diploid/polyploid, all of which place different demands on assemblers. This guide also isn't for metagenomes, which have their own set of assembly challenges (broad ranges of read depth and closely related genomes).
 
-I have written this guide with the assumption that you already have reads for your genome of interest. If that's not true, check out this appendix: [What sequencing should I do?](#appendix-what-sequencing-should-i-do).
+I have written this guide with the assumption that you already have reads for your genome(s) of interest. If that's not true, check out this appendix: [What sequencing should I do?](#appendix-what-sequencing-should-i-do)
 
 Still interested? [Start at step 1](#1-input-reads).
-<br><br><br><br>
+<br><br><br>
 
 
 
@@ -20,6 +20,8 @@ What type of reads do you have?
 * Both short and long reads (hybrid). [Go to 16](#16-long-read-and-short-read-qc).
 
 Note: I don't have any experience with [BGI reads](https://www.bgi.com/global/resources/sequencing-platforms), but I'm told they are qualitatively similar to Illumina reads, so treat them as such in this guide. If you have BGI read assembly experience, please shoot me an email and share your knowledge!
+
+<br>
 
 
 
@@ -35,6 +37,8 @@ It will generate three files: `short_1.fastq.gz` and `short_2.fastq.gz` will con
 
 [Go to 3.](#3-short-read-assembly-priorities)
 
+<br>
+
 
 
 
@@ -49,6 +53,8 @@ Now which of the following best applies to you?
 * You will be doing a _k_-mer-based analysis and it's important that nearly all of the genome's _k_-mers are represented in the assembly. [Go to 5.](#5-spades-assembly)
 * None of the above. You just want a nice bacterial genome assembly for general purposes. [Go to 6.](#6-unicycler-short-read-assembly)
 
+<br>
+
 
 
 
@@ -60,6 +66,8 @@ skesa --reads short_1.fastq.gz,short_2.fastq.gz --cores 16 --memory 64 > skesa_a
 ```
 
 One thing to keep in mind is that SKESA can leave out a bit of sequence around tough-to-assemble parts of the genome. This is because it would rather give you no sequence than incorrect sequence. It means that your assembly can have some gaps and some of the genome's _k_-mers may not be present.
+
+<br>
 
 
 
@@ -77,6 +85,8 @@ Some things to keep in mind:
 * SPAdes produces both a `contigs.fasta` file and a `scaffolds.fasta` file. The difference is that the latter may contain `N` bases, while the first will only contain `A`, `C`, `G` and `T`. For many assemblies (especially if you have good read coverage), those two files may be identical.
 * SPAdes produces an assembly graph (`assembly_graph.fastg`) but this before any scaffolding takes place, so its sequences will probably be a bit shorter than those in `contigs.fasta`. While the `assembly_graph_with_scaffolds.gfa` file sounds like it's been scaffolded, it only contains descriptions of the paths that the scaffolds take in the graph – the sequences have not been merged into scaffolds.
 * SPAdes does not filter out low-depth contigs by default, so low-level contamination can creep into your assembly. You may want to experiment with its `--cov-cutoff` option if that's a problem for you.
+
+<br>
 
 
 
@@ -102,6 +112,8 @@ I have found that read error correction isn't needed, especially if you do some 
 
 One mild annoyance to keep in mind: SPAdes changed its output files in v3.13.1 which made it incompatible with Unicycler, so you'll have to downgrade SPAdes to [v3.13.0](http://cab.spbu.ru/files/release3.13.0).
 
+<br>
+
 
 
 
@@ -119,6 +131,8 @@ You can do more aggressive QC if you want by changing those values or by using F
 
 [Go to 8.](#8-long-read-assembly-priorities)
 
+<br>
+
 
 
 
@@ -135,6 +149,8 @@ With that out of the way, which of the following best applies to you?
 * Assembly accuracy is important to you. You're willing to accept a slower assembly if it's more accurate. [Go to 11.](#11-flye-assembly)
 * You want the most accurate possible assembly and are willing to spend time and effort to get it. [Go to 12.](#12-trycycler-assembly)
 
+<br>
+
 
 
 
@@ -149,6 +165,8 @@ shasta --input long.fastq --assemblyDirectory shasta_assembly --threads 16
 
 Since you chose computational performance over accuracy, I'm going to assume that you're not interested in post-assembly polishing steps. So you're now finished!
 
+<br>
+
 
 
 
@@ -161,6 +179,8 @@ raven --threads 16 long.fastq.gz > raven_assembly.fasta
 ```
 
 Since you chose computational performance over accuracy, I'm going to assume that you're not interested in post-assembly polishing steps. So you're now finished!
+
+<br>
 
 
 
@@ -177,6 +197,8 @@ flye -o flye_assembly --plasmids --threads 16 --nano-raw long.fastq.gz
 
 If sequence accuracy is not particularly important to your analyses, then a Flye assembly is probably enough! But polishing can significantly improve accuracy, so if that sounds appealing to you, [go to 13](#13-long-read-polishing).
 
+<br>
+
 
 
 
@@ -185,6 +207,8 @@ If sequence accuracy is not particularly important to your analyses, then a Flye
 Running [Trycycler](https://github.com/rrwick/Trycycler) is more involved than other approaches, but it can yield the best assemblies. It also gives you the opportunity to clearly see whether or not your read set is sufficient for a reliable assembly (via the [[clustering step|Clustering-contigs]]). I won't say more about it here – you are on the Trycycler wiki after all, so you can read more about it on other pages!
 
 If sequence accuracy is not particularly important to your analyses, then a Trycycler assembly is probably enough! But polishing can significantly improve accuracy, so if that sounds appealing to you, [go to 13](#13-long-read-polishing).
+
+<br>
 
 
 
@@ -196,6 +220,8 @@ Long-read polishing can significantly improve sequence accuracy, and since long 
 [Racon](https://github.com/isovic/racon) is a platform-agnostic tool which can work with both Oxford Nanopore and PacBio reads. However, I've found that it's not usually necessary – most long-read assemblers produce sufficiently accurate sequence all by themselves. And some ([Raven](https://github.com/lbcb-sci/raven) and [Miniasm/Minipolish](https://github.com/rrwick/Minipolish)) have Racon integrated into their pipeline.
 
 I therefore think it's appropriate to just right to the platform-specific polishers. For Oxford Nanopore reads, [go to 14.](#14-medaka) For PacBio reads, [go to 15.](#15-genomicconsensus)
+
+<br>
 
 
 
@@ -213,6 +239,8 @@ One important thing to keep in mind: Medaka needs to know which Guppy version an
 
 If you only have long reads for your genome, then you're finished! If you also have short reads (i.e. you're doing a hybrid assembly), then [go to 21](#21-pilon-polishing).
 
+<br>
+
 
 
 
@@ -224,6 +252,8 @@ Since my experience in this domain is limited and out-of-date, I will say no mor
 
 If you only have long reads for your genome, then you're finished! If you also have short reads (i.e. you're doing a hybrid assembly), then [go to 21](#21-pilon-polishing).
 
+<br>
+
 
 
 
@@ -234,6 +264,8 @@ Congratulations on having a hybrid read set – it bodes well for getting a geno
 One other thing to keep in mind: your short and long reads should ideally be in exact agreement – i.e. they should be sampling from the exact same genome. See the [hybrid read set mismatch appendix](#appendix-hybrid-read-set-mismatch) for more information about this.
 
 [Go to 17.](#17-read-set-depths)
+
+<br>
 
 
 
@@ -250,6 +282,8 @@ Which of the following best applies to you?
 * Your short-read set is deep but your long-read set is shallow. [Go to 18.](#18-unicycler-hybrid-assembly)
 * Your long-read set is deep. [Go to 19.](19-long-read-first-hybrid-assembly)
 * Neither your short-read and long-read sets are deep. [Go to 20.](#20-shallow-reads)
+
+<br>
 
 
 
@@ -269,6 +303,8 @@ After making a short-read assembly graph, Unicycler tries to assign a multiplici
 
 Since Unicycler runs Pilon in its pipeline, it should not be necessary to polish its final assembly. When Unicycler is done, then you're finished!
 
+<br>
+
 
 
 
@@ -278,12 +314,16 @@ Deep long reads allow for a long-read-first approach to hybrid assembly, which i
 
 [Go to 8.]((#8-long-read-assembly-priorities))
 
+<br>
+
 
 
 
 ## 20: Shallow reads
 
 If both your short-read and long-read sets are shallow, then you're in a tough spot! Getting a nice assembly might not be easy. I would recommend trying both Unicycler's short-read-first approach ([step 18](#18-unicycler-assembly)) and a long-read-first approach ([step 19](19-long-read-first-hybrid-assembly)). Then compare the two resulting assemblies to see which looks better. Good luck!
+
+<br>
 
 
 
@@ -300,6 +340,8 @@ If all goes well during your long-read-first hybrid assembly, these occasional e
 
 If you don't care about small plasmids (or if you happen to know that your genome doesn't contain small plasmids), then you're finished! Otherwise, [go to 22.](#22-small-plasmid-recovery)
 
+<br>
+
 
 
 
@@ -309,21 +351,13 @@ Small plasmids can sometimes be underrepresented in long-read sets, especially i
 
 To solve this problem, I'd recommend you do a Unicycler hybrid assembly (see [step 18](#18-unicycler-hybrid-assembly)) of your genome. The see if any small plasmids appear in the Unicycler assembly that aren't in your long-read-first assembly. If so, manual copy them over!
 
+<br>
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
+<br>
 
 ## Appendix: what sequencing should I do?
 
@@ -371,12 +405,13 @@ There are other approaches to assembly that I have little experience with, and s
 
 If you've used either of these for bacterial whole genome sequencing and assembly, I'd be very keen to hear your experiences!
 
+<br>
 
 
 
 
 
-
+<br>
 
 ## Appendix: hybrid read set mismatch
 
