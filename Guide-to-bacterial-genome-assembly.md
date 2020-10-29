@@ -134,9 +134,13 @@ Before continuing with long-read assembly, I often like to do some light QC on t
 filtlong --min_length 1000 --keep_percent 95 input.fastq.gz | gzip > long.fastq.gz
 ```
 
-This will remove any reads shorter than 1 kbp and also exclude the worst 5% of reads.
+This will remove any reads shorter than 1 kbp and also exclude the worst 5% of reads. The goal is just to get the really bad reads out of your set.
 
-You can do more aggressive QC if you want by changing those values or by using Filtlong's `--target_bases` option. But keep in mind that Filtlong considers shorter reads 'bad' and longer reads 'good' so more aggressive filtering will leave you with few reads on the short end of the spectrum. For most of the genome, this may be a good thing, but it can be disastrous for small plasmids. For example, if you have a big read set that you've aggressively filtered with Filtlong, you might be left with no reads smaller than 10 kbp – if that genome has a small plasmid 4 kbp in size, it will now be gone from the read set! So if small plasmids are important to you, keep the QC light.
+I usually keep QC light for two reasons, the first being small plasmids. Filtlong considers shorter reads 'bad' and longer reads 'good' so more aggressive filtering will leave you with few reads on the short end of the spectrum. For most of the genome this is probably a good thing, but it can be disastrous for small plasmids. For example, if you have a big read set that you've aggressively filtered with Filtlong, you might be left with no reads smaller than 10 kbp. If that genome has a small plasmid 4 kbp in size, it will now be gone from the read set!
+
+The second reason I keep QC light is that deep long-read sets can benefit assembly. This is especially true if you end up using Trycycler, where deeper sets allow more more independent input assemblies (see [[Generating assemblies for Trycycler]]). Other assemblers handle deep read sets just fine too, so when in doubt, aim for deep.
+
+That being said, if you have an _extremely_ deep long-read set (e.g. 500×) then more aggressive QC is warranted. Just be careful about not losing all your shorter reads if small plasmids are important to you. Filtlong has some options which might help, like `--mean_q_weight` which can make it prioritise quality over length and `--min_mean_q` which can set a hard threshold for read quality.
 
 [Go to 8.](#8-long-read-assembly-priorities)
 
@@ -314,7 +318,7 @@ Which of the following best applies to you?
 
 [Unicycler](https://github.com/rrwick/Unicycler) is getting a bit long in the tooth, but its hybrid assembly approach is still appropriate for cases where long reads are limited ([[read more on Trycycler's FAQ|FAQ-and-miscellaneous-tips#should-i-use-unicycler-or-trycycler-to-assemble-my-bacterial-genome]]).
 
-Unicycler works by first generating a short-read assembly graph and then using long-reads to scaffold the graph to completion. It performs best when the short-reads are deep and have even coverage, as this makes for a clean graph on which it can work. Not many long reads are then required – as little as 10× can sometimes be enough.
+Unicycler works by first generating a short-read assembly graph and then using long reads to scaffold the graph to completion. It performs best when the short reads are deep and have even coverage, as this makes for a clean graph on which it can work. Not many long reads are then required – as little as 10× can sometimes be enough.
 
 Run a Unicycler hybrid assembly like this:
 ```bash
