@@ -126,6 +126,8 @@ You're now finished! __THE END__
 
 ## 7: Long-read QC
 
+I'm assuming here that you already have basecalled and demultiplexed long reads in FASTQ format. If not, you can check out the [Oxford Nanopore basecalling](#appendix-oxford-nanopore-basecalling) appendix.
+
 Before continuing with long-read assembly, I often like to do some light QC on the reads with [Filtlong](https://github.com/rrwick/Filtlong):
 
 ```bash
@@ -431,6 +433,25 @@ I strongly encourage you to grow and extract the DNA only once for each isolate,
 
 <br>
 
+## Appendix: Oxford Nanopore basecalling
+
+One of the interesting things about Oxford Nanopore sequencing is that it is very dependent on the basecalling process: the conversion of raw signal reads to FASTQ reads. It's not a simple task, and improvements in basecalling algorithms have yielded huge improvements in recent years.
+
+You have three main options for Oxford Nanopore basecalling:
+* Let the MinKNOW sequencing software do basecalling for you. This is a great option if you're using a GPU-accelerated platform like the GridION, MinIT or MinION Mk1C. However, if you're limited to basecalling on a laptop's CPU, this could be quite slow.
+* Use the command-line tool [Guppy](https://community.nanoporetech.com/downloads) to basecall your reads. You can sequence on a laptop, move the raw reads to a big computer (ideally with a GPU) and basecall them there. Guppy also has built-in demultiplexing and barcode trimming. This is what I use and what I'd recommend to most people who aren't sequencing on a GPU-accelerated platform.
+* Use an experimental basecaller like [Bonito](https://github.com/nanoporetech/bonito). This might give you higher accuracy reads but will probably be more complicated. Only go this route if you like to experiment and/or stay on the bleeding edge!
+
+Regardless of which option you choose, keep your software up-to-date! Basecalling continues to improve, so you'll want the latest version of your basecaller. If you're analysing older data, it might be worth re-basecalling the reads with the newest version, so don't delete your raw reads!
+
+<br>
+
+
+
+
+
+<br>
+
 ## Appendix: hybrid read set mismatch
 
 Imagine the following scenario. You have done Illumina sequencing on a bacterial isolate, weeks later decide that it would be nice to have long reads for that isolate as well. So you pull it out of the freezer, grow it, extract DNA and sequence using a MinION. Now you have a hybrid read set! But what if you didn't actually sequence quite the same genome? Maybe there was a plasmid in the first read set which was lost in the second read set. Or maybe a transposon moved. Or maybe your original sample was mixed and you actually sequenced two completely different genomes. Now you have two read sets for two different genomes (maybe slightly different, maybe quite different) and hybrid assembly methods might stumble and fall over.
@@ -452,7 +473,7 @@ If your read sets are from different DNA extractions and your hybrid assembly is
 There are many aspects of bacterial whole-genome assembly where I have little to no experience. Here are some of my known unknowns ([as Donald Rumsfeld would say](https://en.wikipedia.org/wiki/There_are_known_knowns)):
 * [BGI sequencing platforms](https://www.bgi.com/global/resources/sequencing-platforms). Like Illumina platforms, these generate short reads.
 * Modern PacBio platforms like the [Sequel II/IIe](https://www.pacb.com/products-and-services/sequel-system). The last time I used PacBio reads for a microbial genome, they were from a PacBio RSII. I also don't have experience with PacBio [CCS/HiFi reads](https://www.pacb.com/smrt-science/smrt-sequencing/hifi-reads-for-highly-accurate-long-read-sequencing) (I've only used PacBio [CLR reads](https://www.pacb.com/wp-content/uploads/2015/09/Pacific-Biosciences-Glossary-of-Terms.pdf)) or multiplexing on a PacBio sequencer.
-* Synthetic long reads, such as the [Morphoseq approach](https://longastech.com/). This uses a combination of lab and computational methods to produce long reads from an Illumina sequencer. They can then be assembled as if they came from a long-read sequencer.
+* Synthetic long reads, such as the [Morphoseq approach](https://longastech.com/). These use a combination of lab and computational methods to produce long reads from a short-read sequencer. They can then be assembled as if they came from a long-read sequencer.
 * [Mate pair sequencing](https://sapac.illumina.com/science/technology/next-generation-sequencing/mate-pair-sequencing.html) where Illumina reads are produced from long-insert libraries, providing more information for assembly. While this seems common for big eukaryote genomes, I haven't encountered it for microbial genomes.
 
 If you've used any of these for bacterial whole genome sequencing and assembly, I'd be very keen to hear your experiences. And if you spot any unknown unknowns, let me know about them too! I can then update this guide accordingly.
