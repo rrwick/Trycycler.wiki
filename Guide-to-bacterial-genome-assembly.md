@@ -353,13 +353,13 @@ If both your short-read and long-read sets are shallow, then you're in a tough s
 
 If you've looked closely at Pilon, you might have noticed that the [latest release](https://github.com/broadinstitute/pilon/releases) added support for long reads. So you can give Pilon both short-read and long-read alignments for it to polish. However, I don't use this feature in my polishing instructions (I only use short-read alignments to polish). This isn't an oversight – I have just found in my tests that Pilon does better with short reads alone. Including long reads seems to make it leave many unfixed errors.
 
-Can Pilon-polishing make your genome perfect, i.e. with absolutely no errors? Well, 'perfect' is a strong word, but I think Pilon can get you awfully close! There is one type of error that I know can survive Pilon-polishing: an error in a repeat. For example, consider a sequence which occurs multiple times in the genome and one of those instances contains a long-read assembly error (like a homopolymer length error). When aligning short reads for Pilon polishing, they will preferentially go to the error-free instances of the sequence, leaving the error-containing sequence with no reads. This gives Pilon no information with which to fix the error.
+Can Pilon-polishing make your genome perfect, i.e. with absolutely no errors? While 'perfect' is a strong word, I think Pilon can get you awfully close! But there is one type of error I know can survive Pilon-polishing: an error in a repeat. For example, consider a sequence which occurs multiple times in the genome and one of those instances contains a long-read assembly error (like a homopolymer length error). When aligning short reads for Pilon polishing, they will preferentially go to the error-free instances of the sequence, leaving the error-containing sequence with no reads. This gives Pilon no information with which to fix the error.
 
-If all goes well during your long-read-first hybrid assembly, these occasional errors in repeats should be the only errors left in your genome. They can be minimised by getting your assembly as good as possible before running Pilon, which is why long-read polishing is important (e.g. Trycyler+Medaka+Pilon should do better than Trycycler+Pilon). Unfortunately, I don't know of an elegant way to find and fix this kind of error.
+If all goes well during your long-read-first hybrid assembly, these occasional errors in repeats should be the only errors left in your genome. They can be minimised by getting your assembly as good as possible before running Pilon, which is why long-read polishing is important (e.g. Trycyler+Medaka+Pilon should do better than Trycycler+Pilon).
 
 After Pilon polishing:
 * If you don't care about small plasmids (or if you happen to know that your genome doesn't contain small plasmids), then you're finished! __THE END__
-* If small plasmids are important, [go to 22.](#22-small-plasmid-recovery)
+* If small plasmids are important to you, [go to 22.](#22-small-plasmid-recovery)
 
 <br>
 
