@@ -442,7 +442,7 @@ You have three main options for Oxford Nanopore basecalling:
 * Use the command-line tool [Guppy](https://community.nanoporetech.com/downloads) to basecall your reads. You can sequence on a laptop, move the raw reads to a big computer (ideally with a GPU) and basecall them there. Guppy also has built-in demultiplexing and barcode trimming. This is what I use and what I'd recommend to most people who aren't sequencing on a GPU-accelerated platform.
 * Use an experimental basecaller like [Bonito](https://github.com/nanoporetech/bonito). This might give you higher accuracy reads but will probably be more complicated. Only go this route if you like to experiment and/or stay on the bleeding edge!
 
-Regardless of which option you choose, keep your software up-to-date! Basecalling continues to improve, so you'll want the latest version of your basecaller. If you're analysing older data, it might be worth re-basecalling the reads with the newest version, so don't delete your raw reads!
+Regardless of which option you choose, keep your software up-to-date! Basecalling continues to improve, so you'll want the latest version of your basecaller. If you're analysing older data, it might be worth re-basecalling the reads with a new basecaller version to get better accuracy, so don't delete your raw reads!
 
 <br>
 
@@ -454,11 +454,11 @@ Regardless of which option you choose, keep your software up-to-date! Basecallin
 
 ## Appendix: hybrid read set mismatch
 
-Imagine the following scenario. You have done Illumina sequencing on a bacterial isolate, weeks later decide that it would be nice to have long reads for that isolate as well. So you pull it out of the freezer, grow it, extract DNA and sequence using a MinION. Now you have a hybrid read set! But what if you didn't actually sequence quite the same genome? Maybe there was a plasmid in the first read set which was lost in the second read set. Or maybe a transposon moved. Or maybe your original sample was mixed and you actually sequenced two completely different genomes. Now you have two read sets for two different genomes (maybe slightly different, maybe quite different) and hybrid assembly methods might stumble and fall over.
+Imagine the following scenario. You've done Illumina sequencing on a bacterial isolate, and then weeks later decide it would be nice to have long reads for that isolate as well. So you pull it out of the freezer, grow it, extract DNA and sequence using a MinION. Now you have a hybrid read set! But what if you didn't actually sequence quite the same genome? Maybe there was a plasmid in the first read set which was lost in the second read set. Or maybe a transposon moved. Or maybe your original sample was mixed and you actually sequenced two completely different genomes. Now you have two read sets for two genomes (maybe slightly different, maybe very different) and hybrid assembly methods might stumble and fall over.
 
-To avoid this problem, it's best to use a single DNA extraction for both read sets (as I recommend [above](#hybrid-sequencing)). If that's not possible, then you should keep this possible complication in the back of your mind.
+To avoid this problem, it's best to use a single DNA extraction for both read sets (as I recommend [above](#hybrid-sequencing)). If that's not possible, then you should at least keep this possible complication in the back of your mind.
 
-If your read sets are from different DNA extractions and your hybrid assembly isn't working, then you'll need to investigate. I'd suggest doing both a short-read-only and long-read-only assembly for your isolate and comparing the results. If there are major differences between your read sets (i.e. they are of totally different genomes) then it should be obvious! More subtle differences are harder. Good luck :sweat_smile:
+If your read sets are from different DNA extractions and your hybrid assembly isn't working, you'll need to investigate. I'd suggest doing both a short-read-only and long-read-only assembly for your isolate and comparing the results. If there are major differences between your read sets (i.e. they are of totally different genomes) then it should be obvious! More subtle differences are harder. Good luck :sweat_smile:
 
 <br>
 
@@ -476,4 +476,4 @@ There are many aspects of bacterial whole-genome assembly where I have little to
 * Synthetic long reads, such as the [Morphoseq approach](https://longastech.com/). These use a combination of lab and computational methods to produce long reads from a short-read sequencer. They can then be assembled as if they came from a long-read sequencer.
 * [Mate pair sequencing](https://sapac.illumina.com/science/technology/next-generation-sequencing/mate-pair-sequencing.html) where Illumina reads are produced from long-insert libraries, providing more information for assembly. While this seems common for big eukaryote genomes, I haven't encountered it for microbial genomes.
 
-If you've used any of these for bacterial whole genome sequencing and assembly, I'd be very keen to hear your experiences. And if you spot any unknown unknowns, let me know about them too! I can then update this guide accordingly.
+If you've used any of these for bacterial whole-genome sequencing and assembly, I'd be very keen to hear your experiences. And if you spot any unknown unknowns, let me know about them too! I can then update this guide accordingly.
