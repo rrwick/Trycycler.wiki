@@ -4,7 +4,7 @@ Welcome to this choose-your-own-adventure guide for assembling a bacterial genom
 
 This guide is for __bacterial isolate genomes__. I have little experience with eukaryote assembly, and so my recommendations may not hold for them. Eukaryote genomes are larger, more repetitive and usually diploid/polyploid, all of which place different demands on assemblers. This guide also isn't for metagenomes, which have their own set of assembly challenges (broad ranges of read depth and closely related genomes).
 
-I have written this guide with the assumption that you already have reads for your to-be-assembled genome(s). If that's not true, check out this appendix: [What sequencing should I do?](#appendix-what-sequencing-should-i-do)
+I have written this guide with the assumption that you already have reads for your to-be-assembled genome(s). If that's not true, check out this appendix: [what sequencing should I do?](#appendix-what-sequencing-should-i-do)
 
 Ready to begin? [Start at step 1](#1-input-reads).
 <br><br><br>
@@ -299,7 +299,7 @@ Here are some arbitrary depth ranges we can use:
 
 Which of the following best applies to you?
 * Your short-read set is deep but your long-read set is shallow. [Go to 18.](#18-unicycler-hybrid-assembly)
-* Your long-read set is deep. [Go to 19.](19-long-read-first-hybrid-assembly)
+* Your long-read set is deep. [Go to 19.](#19-long-read-first-hybrid-assembly)
 * Neither your short-read nor long-read sets are deep. [Go to 20.](#20-shallow-reads)
 
 <br>
