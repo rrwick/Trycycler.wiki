@@ -88,6 +88,7 @@ Some things to keep in mind:
 * SPAdes produces an assembly graph (`assembly_graph.fastg`) but this is before any scaffolding takes place, so its sequences will probably be a bit shorter than those in `contigs.fasta`. While the `assembly_graph_with_scaffolds.gfa` file sounds like it's been scaffolded, it only contains descriptions of the paths that the scaffolds take in the graph – the sequences have not been merged into scaffolds.
 * SPAdes does not filter out low-depth contigs by default, so low-level contamination can creep into your assembly. You may want to experiment with its `--cov-cutoff` option if that's a problem for you.
 * SPAdes disables polishing when you use the `--isolate` option. If you want to do polishing, you can use the `--careful` option instead.
+* I don't have much experience with [Shovill](https://github.com/tseemann/shovill), but that's a SPAdes-based assembly pipeline which takes care of a lot of things for you: subsampling reads to a lower depth, filtering out low-depth contigs, renaming contigs, etc. If you want to do a SPAdes assembly but not worry about the details, give it a try!
 
 You're now finished! __THE END__
 
