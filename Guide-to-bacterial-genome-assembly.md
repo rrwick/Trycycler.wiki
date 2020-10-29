@@ -197,11 +197,12 @@ Since you chose computational performance over accuracy, I'm going to assume tha
 
 While there are many different metrics with which one can evaluate [long-read assemblers](https://f1000research.com/articles/8-2138), [Flye](https://github.com/fenderglass/Flye) is an overall strong performer. Its main downside is that you'll need a bit more computational resources than you would for other assemblers. 32 GB of RAM and 1 hour should be sufficient for most read sets.
 
-You can run Flye like this:
+You can run Flye like this (or with `--pacbio-raw` as appropriate):
 ```bash
 flye -o flye_assembly --plasmids --threads 16 --nano-raw long.fastq.gz
 ```
-Note that if you have PacBio reads, you should use the `--pacbio-raw` option instead.
+
+Flye's `--plasmids` option enables a nice feature which tries to recover small plasmids in the genome. However, it has a nasty habit of sometimes doubling small plasmids in a single contig. E.g. if your genome has a 4 kbp plasmid, Flye might create an 8 kbp contig with two whole copies of the plasmid sequence. Something to keep an eye out for!
 
 When your Flye assembly is done:
 * If sequence accuracy is not particularly important to your analyses, then a Flye assembly is probably enough and you're finished! __THE END__
