@@ -16,3 +16,4 @@
   * [[How circularisation repair works]]
   * [[How multiple sequence alignment partitioning works]]
 * [[FAQ and miscellaneous tips]]
+* [[Guide to bacterial genome assembly]]
