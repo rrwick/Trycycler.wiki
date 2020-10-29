@@ -449,10 +449,10 @@ If your read sets are from different DNA extractions and your hybrid assembly is
 
 ## Appendix: gaps in my knowledge
 
-There are many aspects of bacterial whole-genome assembly where I have little to no experience:
+There are many aspects of bacterial whole-genome assembly where I have little to no experience. Here are some of my known unknowns ([as Donald Rumsfeld would say](https://en.wikipedia.org/wiki/There_are_known_knowns)):
 * [BGI sequencing platforms](https://www.bgi.com/global/resources/sequencing-platforms). Like Illumina platforms, these generate short reads.
 * Modern PacBio platforms like the [Sequel II/IIe](https://www.pacb.com/products-and-services/sequel-system). The last time I used PacBio reads for a microbial genome, they were from a PacBio RSII. I also don't have experience with PacBio [CCS/HiFi reads](https://www.pacb.com/smrt-science/smrt-sequencing/hifi-reads-for-highly-accurate-long-read-sequencing) (I've only used PacBio [CLR reads](https://www.pacb.com/wp-content/uploads/2015/09/Pacific-Biosciences-Glossary-of-Terms.pdf)) or multiplexing on a PacBio sequencer.
 * Synthetic long reads, such as the [Morphoseq approach](https://longastech.com/). This uses a combination of lab and computational methods to produce long reads from an Illumina sequencer. They can then be assembled as if they came from a long-read sequencer.
 * [Mate pair sequencing](https://sapac.illumina.com/science/technology/next-generation-sequencing/mate-pair-sequencing.html) where Illumina reads are produced from long-insert libraries, providing more information for assembly. While this seems common for big eukaryote genomes, I haven't encountered it for microbial genomes.
 
-If you've used any of these for bacterial whole genome sequencing and assembly, I'd be very keen to hear your experiences! I can then update this guide accordingly.
+If you've used any of these for bacterial whole genome sequencing and assembly, I'd be very keen to hear your experiences. And if you spot any unknown unknowns, let me know about them too! I can then update this guide accordingly.
