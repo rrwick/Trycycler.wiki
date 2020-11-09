@@ -89,3 +89,10 @@ Now that you have your input assemblies, you no longer need the subsampled reads
 ```bash
 rm sample_*.fastq
 ```
+
+
+## Optional: manual curation
+
+Before continuing to the next step, you might want to manually curate your assemblies. I.e. look at them and judge which look good and which look bad, so you can throw out the bad ones before continuing. 'Bad' in this context means fragmented. My preference is to look at them in Bandage. This is especially useful for assemblers that give you graph-form assemblies, as contig circularity is a decent indicator of completeness.
+
+This manual curation step can be especially useful if you've got a tough-to-assemble genome and a lot of your input assemblies are fragmented. Giving lots of bad assemblies to Trycycler will result in very messy clusters, so cleaning things up at this point can help!
