@@ -1,7 +1,7 @@
 In brief, the steps involved in getting a Trycycler consensus assembly are:
 * Prepare the input files:
   * Create multiple independent assemblies of the same isolate from a long-read set. Save these as `assemblies/*.fasta`.
-  * Optionally, manually curate your input assemblies. E.g. look at them in Bandage to see which appear nice and complete (and are thus suitable for using in Trycycler) and which are fragmented (and should be thrown out).
+  * Optionally, manually curate your input assemblies. E.g. look at them in Bandage to see which appear nice and complete (and are thus suitable for use in Trycycler) and which are fragmented (and should be thrown out).
   * Save the long reads used to generate those assemblies as `reads.fastq` (gzipped reads also work).
 * Run Trycycler cluster to group similar contigs together:
   * `trycycler cluster --assemblies assemblies/*.fasta --reads reads.fastq --out_dir trycycler`
@@ -12,7 +12,7 @@ In brief, the steps involved in getting a Trycycler consensus assembly are:
   * `trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_001`
   * `trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_002`
   * `trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_003`
-  * In order for these commands to complete, it may be necessary to [[delete or repair|Reconciling-contigs#manual-intervention]] some of the cluster sequences.
+  * For these commands to complete, it may be necessary to [[delete or repair|Reconciling-contigs#manual-intervention]] some of the cluster sequences.
 * Run Trycycler MSA on each of the clusters:
   * `trycycler msa --cluster_dir trycycler/cluster_001`
   * `trycycler msa --cluster_dir trycycler/cluster_002`
