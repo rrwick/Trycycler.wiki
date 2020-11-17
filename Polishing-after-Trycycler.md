@@ -128,7 +128,7 @@ You can then do another round of Pilon by changing the `$before` and `$after` va
 before=round_1
 after=round_2
 ```
-And then running the code from step 3 again.
+And then run the code from step 3 again.
 
 The second round will hopefully produce many fewer changes than the first round (perhaps none at all). You can check this by looking in the `*.changes` file that Pilon makes.
 
