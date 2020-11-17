@@ -239,7 +239,7 @@ Long-read polishing can significantly improve sequence accuracy, and since long 
 
 I therefore think it's appropriate to jump right to the platform-specific polishers:
 * If you have Oxford Nanopore reads, [go to 14.](#14-medaka)
-* If you have PacBio reads, [go to 15.](#15-genomicconsensus)
+* If you have PacBio reads, [go to 15.](#15-arrow)
 
 <br>
 
@@ -268,13 +268,13 @@ After Medaka is done:
 
 
 
-## 15: GenomicConsensus
+## 15: Arrow
 
-[GenomicConsensus](https://github.com/PacificBiosciences/GenomicConsensus) is PacBio's polishing tool. I must confess that I have less experience with PacBio reads than Oxford Nanopore, but when I last used GenomicConsensus it gave very good sequence accuracy. However, it does require the raw read data (not FASTQ reads) which makes it more cumbersome to run.
+Arrow is PacBio's polishing algorithm, and you can run it via the [GCpp tool](https://github.com/PacificBiosciences/gcpp). I must confess that I have less experience with PacBio reads than Oxford Nanopore, but when I last used Arrow it gave very good sequence accuracy. However, it does require the raw read data (not FASTQ reads) which makes it more cumbersome to run.
 
 Since my experience in this domain is limited and out-of-date, I will say no more here. If you happen to be an expert in PacBio polishing, please shoot me an email and share your knowledge!
 
-After GenomicConsensus is done:
+After Arrow is done:
 * If you only have long reads for your genome, then you're finished! __THE END__
 * If you also have short reads (i.e. you're doing a hybrid assembly), then [go to 21](#21-pilon-polishing).
 
