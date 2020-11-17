@@ -14,7 +14,7 @@ To verify that you have minimap2 installed, try running this command:
 ```
 minimap2 --help
 ```
-If you see its usage instructions printed to terminal, it's installed!
+If you see its usage instructions printed to the terminal, it's installed!
 
 
 
@@ -26,7 +26,7 @@ To verify that you have Mash installed, try running this command:
 ```
 mash --help
 ```
-If you see its usage instructions printed to terminal, it's installed!
+If you see its usage instructions printed to the terminal, it's installed!
 
 
 
@@ -59,7 +59,7 @@ To verify that you have MUSCLE installed, try running this command:
 ```
 muscle
 ```
-If you see its usage instructions printed to terminal, it's installed!
+If you see its usage instructions printed to the terminal, it's installed!
 
 
 
