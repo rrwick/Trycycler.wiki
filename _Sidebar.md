@@ -3,7 +3,7 @@
 * [[Installation]]
 * [[How to run Trycycler]]
   * [[Quick start]]
-  * Step 1: [[Generating assemblies for Trycycler]]
+  * Step 1: [[Generating assemblies]]
   * Step 2: [[Clustering contigs]]
   * Step 3: [[Reconciling contigs]]
   * Step 4: [[Multiple sequence alignment]]
