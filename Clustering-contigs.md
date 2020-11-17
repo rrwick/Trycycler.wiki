@@ -25,7 +25,7 @@ This command will carry out complete-linkage clustering of all contig sequences 
 
 This step also assigns letters to each of the input assemblies. This is mainly for brevity, so a long filename like `e_coli_sample_45_flye_assembly_1_read_subset_1.fasta` can be subsequently referred to as `A` in Trycycler's output.
 
-Most of the time during Trycycler cluster is spent aligning reads to assemblies (in order to assign contig depths). Larger read sets will therefore be slower, and using more threads will make it faster. Assuming a typical-sized read set and a dozen or so threads, I'd expect it to finish in ~10 minutes or less.
+Most of the time during Trycycler cluster is spent aligning reads to assemblies (to assign contig depths). Larger read sets will therefore be slower, and using more threads will make it faster. Assuming a typical-sized read set and a dozen or so threads, I'd expect it to finish in ~10 minutes or less.
 
 
 
@@ -44,7 +44,7 @@ In addition to the required arguments (input assemblies, a long-read set and an 
 Trycycler cluster will create an output directory (`trycycler` in the example above) which contains the following:
 * `contigs.phylip`: a matrix of the Mash distances between all contigs in [PHYLIP format](https://www.mothur.org/wiki/Phylip-formatted_distance_matrix).
 * `contigs.newick`: a [FastME](https://academic.oup.com/mbe/article/32/10/2798/1212138) tree of the contigs built from the distance matrix. This can be visualised in a phylogenetic tree viewer such as [FigTree](http://tree.bio.ed.ac.uk/software/figtree/), [Dendroscope](http://dendroscope.org/) or [Archaeopteryx](https://sites.google.com/site/cmzmasek/home/software/archaeopteryx).
-* One directory for each of the clusters: `cluster_001`, `cluster_002`, etc. These directories will each contain a subdirectory named `1_contigs` which contains the FASTA files for the contigs in the cluster.
+* One directory for each of the clusters: `cluster_001`, `cluster_002`, etc. These directories will each contain a subdirectory named `1_contigs` which includes the FASTA files for the contigs in the cluster.
 
 
 
@@ -54,9 +54,9 @@ After running Trycycler cluster, it is up to you to choose which of the clusters
 
 Generally speaking, a good cluster contains many contigs (ideally one from each assembly) which are all very close to each other. A bad cluster contains a small number of contigs (maybe just one). The tree may be useful in making these decisions, though interpret it with a grain of salt, as the contig sequences are not necessarily related in a tree-like manner.
 
-If you have prior knowledge about what your genome should look like, that information can be quite useful in deciding which clusters are good. E.g. if you happened to know that your genome contains a 150 kbp plasmid, then you can expect one of your good clusters to contain contigs of about that size.
+If you have prior knowledge about what your genome should look like, that information can be quite useful in deciding which clusters are good. E.g. if you happened to know that your genome contains a 150 kbp plasmid, then you can expect one of your good clusters to have contigs of about that size.
 
-You might also decide at this point that the default value for `--distance` (0.01) was not quite right. E.g. if your tree contains two very close clusters that you think should really be one cluster, you can run Trycycler cluster again with a larger distance threshold.
+You might also decide at this point that the default value for `--distance` (0.01) was not quite right. E.g. if your tree contains two very close clusters that you think should actually be one cluster, you can run Trycycler cluster again with a larger distance threshold.
 
 If and when you decide that a particular cluster is bad, you should delete its entire directory (e.g. `cluster_002`) at this point. Alternatively, you can rename the directory (e.g. changing it to `bad_cluster_002`) so we can later glob for good clusters with `cluster_*`. You can also delete individual contigs from a cluster (e.g. `trycycler/cluster_002/1_contigs/A_contig_3.fasta`) that you do not want to use. You should be left with only the good clusters before proceeding to the next step ([[Trycycler reconcile|Reconciling contigs]]).
 
@@ -69,7 +69,7 @@ If some of your input assemblies look quite bad (i.e. their contigs do not neatl
 * Generate some fresh input assemblies using different read subsets and/or assemblers.
 * Run `trycycler cluster` again and hopefully get better clusters.
 
-It's up to you as to whether it's worth going down this road. As a rough guide, if I had 12 input assemblies and one looked quite bad, I would just choose my clusters and move on. But if I had 12 input assemblies and five were bad, I would throw out the bad ones, generate some fresh assemblies and try clustering again.
+It's up to you as to whether it's worth going down this road. As a rough guide, if I had 12 input assemblies and one looked quite bad, I would just choose my clusters and move on. But if I had 12 input assemblies and seven were bad, I would throw out the bad ones, generate some new assemblies and try clustering again.
 
 
 
@@ -147,7 +147,7 @@ rm -r trycycler/cluster_006</code></pre>
 <table>
     <tr>
         <td>
-            <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_5.png" alt="Clustering example 6" width="400">
+            <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_5.png" alt="Clustering example 5" width="400">
             Most of the clusters in this example are clean: 1, 2, 3, 4, 5 and 6 all look pretty good. Cluster 7 looks spurious and I would throw it out. Cluster 8 looks like a not-quite-right assembly of the cluster 6 
  plasmid, and I'd throw it out as well:
 <pre><code>rm -r trycycler/cluster_007
@@ -164,10 +164,10 @@ rm -r trycycler/cluster_008</code></pre>
 <table>
     <tr>
         <td>
-            <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_6.png" alt="Clustering example 7" width="400">
+            <img align="right" src="https://github.com/rrwick/Trycycler/wiki/images/clustering_example_6.png" alt="Clustering example 6" width="400">
             This is a particularly messy example! The chromosome looks to be in cluster 1, though it's unfortunate that only four of the eight assemblies (A, B, C and D) seem to have assembled it cleanly. The other four (E, F, G and H) have created shorter sequences that fell into clusters 2 and 3.<br><br>
             The rest of the contigs are confusing. While there are some comprehensible parts (cluster 6 looks nice), there is a lot of strangeness going on. For example, cluster 7 has tons of representatives, often multiple ones from the same assembly (especially D). It's not clear what's going on here, but I don't like it.<br><br>
-            A case like this raises a lot of questions, so I would <i>not</i> proceed with the Trycycler pipeline. Perhaps you could get cleaner assemblies by tweaking the assembler parameters or by QCing the input reads. Or it may be that the reads are insufficient, and longer/deeper sequencing will be required to run Trycycler on this genome.
+            A case like this raises a lot of questions, so I would <i>not</i> proceed with the Trycycler pipeline. Perhaps you could get cleaner assemblies by tweaking the assembler parameters or by QC filtering the input reads. Or it may be that the reads are insufficient, and longer/deeper sequencing will be required to run Trycycler on this genome.
         </td>
     </tr>
 </table>
