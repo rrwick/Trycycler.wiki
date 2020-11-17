@@ -104,7 +104,7 @@ GGCAGAGCGCGA  CTAAATTTAC  GAGTAAAGGAGGGAGGAGCATAGCC<b>ATGC</b>CTAAACTG
                           --------------------------------------
                                         lookahead
 </pre>
-And now we've finally found a once-in-each-sequence hit so we have a safe division point:
+And now we've finally found a once-in-each-sequence hit, so we have a safe division point:
 ```
 GGCAGAGCGA    CGTAAATTAC  GAGTAAAGGAGGGGAGAGCATTAAGCATGC    CTAAACTG
 GGCAGAGCGCGA  CGTAAATTAC  GAGTAAAAGGAGGGAGGAGCATTAAGCCATGC  CTACTG
