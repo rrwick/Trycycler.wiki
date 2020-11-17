@@ -1,6 +1,6 @@
 ## Requirements
 
-Before this step, you'll need multiple separate assemblies for your isolate (see [[Generating assemblies for Trycycler]]). I will assume they can be found here: `assemblies/*.fasta`.
+Before this step, you'll need multiple separate assemblies for your isolate (see [[Generating assemblies]]). I will assume they can be found here: `assemblies/*.fasta`.
 
 You'll also need the long-read set for your isolate. I'd recommend using the entire long-read set here, perhaps with some light QC, but not one of the subsampled sets you used for assembly. However, if you have an enormous number of reads, some additional QC filtering might be prudent for the sake of speed performance. I'll assume the reads are in a file named `reads.fastq`.
 
