@@ -48,7 +48,7 @@ Since you only have short reads, a complete genome assembly (one contig per repl
 Now which of the following best applies to you?
 * You want very accurate contigs with minimal misassemblies. You're willing to accept shorter contigs (i.e. a more fragmented assembly) if it reduces the risk of misassemblies. [Go to 4.](#4-skesa-assembly)
 * You need a very reproducible assembly. E.g. the same read set should yield exactly the same assembly regardless of the number of threads or available memory. [Go to 4.](#4-skesa-assembly)
-* You will be doing a _k_-mer-based analysis and it's important that nearly all of the genome's _k_-mers are represented in the assembly. [Go to 5.](#5-spades-assembly)
+* You will be doing a _k_-mer-based analysis and nearly all of the genome's _k_-mers must be represented in the assembly. [Go to 5.](#5-spades-assembly)
 * None of the above. You just want a nice bacterial genome assembly for general purposes. [Go to 6.](#6-unicycler-short-read-assembly)
 
 <br>
@@ -76,7 +76,7 @@ SKESA assemblies shouldn't require any polishing, so you're now finished! __THE 
 
 ## 5: SPAdes assembly
 
-If _k_-mer representation is important, I recommend [SPAdes](https://cab.spbu.ru/software/spades/), because its contigs usually have a bit of overlap with each other. E.g. two adjacent contigs at a point of fragmentation will share some sequence with each other. This means that _k_-mers at the break point are still in the assembly.
+If _k_-mer representation is important, I recommend [SPAdes](https://cab.spbu.ru/software/spades/), because its contigs usually have a bit of overlap with each other. E.g. two adjacent contigs at a point of fragmentation will share some sequence with each other. This means that _k_-mers at the breakpoint are still in the assembly.
 
 You can run it like this:
 ```bash
@@ -154,7 +154,7 @@ That being said, if you have an _extremely_ deep long-read set (e.g. 500×) then
 
 With long reads, you will probably be able to get a complete assembly: one contig per replicon in the genome. This relies on you having reads which are longer than the longest repeat in the genome, but for most bacterial genomes, this isn't hard. E.g. if your genome's longest repeat is 6 kbp and your reads have an N50 length of 10 kbp, assembly should proceed well. But keep in mind that some bacterial genomes do have very long repeats (e.g. 100 kbp) and complete assembly in such cases will require ultra-long reads.
 
-Another thing to keep in mind: long reads have higher error rates than short reads, and since these errors aren't completely random, some can persist into the final assembly. So don't except a 100% accurate assembly with long reads alone, though in many cases you can get pretty close. This applies to both Oxford Nanopore and PacBio reads, though PacBio can probably provide higher assembly accuracy.
+Another thing to keep in mind: long reads have higher error rates than short reads, and since these errors aren't completely random, some can persist into the final assembly. So don't expect a 100% accurate assembly with long reads alone, though in many cases you can get pretty close. This applies to both Oxford Nanopore and PacBio reads, though PacBio can probably provide higher assembly accuracy.
 
 With that out of the way, which of the following best applies to you?
 * Computational performance is extremely important, more so than assembly accuracy. You have a lot of assemblies to do and want them done fast! [Go to 9.](#9-shasta-assembly)
@@ -220,7 +220,7 @@ When your Flye assembly is done:
 
 ## 12: Trycycler assembly
 
-Running [Trycycler](https://github.com/rrwick/Trycycler) is more involved than other approaches, but it can yield the best assemblies. (Disclaimer: it's my own tool so I may be biased :smile:) It also gives you the opportunity to clearly see whether or not your read set is sufficient for a reliable assembly (via the [[clustering step|Clustering-contigs]]). I won't say more about it here – you are on the Trycycler wiki after all, so read more about it on the other pages!
+Running [Trycycler](https://github.com/rrwick/Trycycler) is more involved than other approaches, but it can yield the best assemblies. (Disclaimer: it's my own tool so I may be biased :smile:) It also allows you to clearly see whether or not your read set is sufficient for a reliable assembly (via the [[clustering step|Clustering-contigs]]). I won't say more about it here – you are on the Trycycler wiki after all, so read more about it on the other pages!
 
 When your Trycycler assembly is done:
 * If sequence accuracy is not particularly important to your analyses, then a Trycycler assembly is probably enough and you're finished! __THE END__
@@ -399,13 +399,13 @@ If you're reading this page before you've done any sequencing, then I applaud yo
 
 Short-read sequencing (mostly synonymous with Illumina sequencing) has some clear advantages over long-read sequencing. It's often cheaper, especially if you have a large number of isolates to multiplex. It's also been in widespread use for longer, so there are a lot of mature tools and pipelines.
 
-A lot can be learned from short reads alone. Is a gene present in the genome? What alleles are present? What species is the genome? What is the phylogeny of your samples? If you only need to answer questions like these, you may have no need for long reads.
+A lot can be learned from short reads alone. Is a gene present in the genome? What alleles are present? What species is the genome? What is the phylogeny of your samples? If you only need to answer questions like these, you may not need long reads.
 
 The main downside of short-read sequencing regards assembly completeness. Since short reads cannot span many repeats in the genome, they do not provide enough information to get a complete assembly (one contig per replicon) in all but the very simplest bacterial genomes. A short-read assembly will therefore consist of fragmented contigs, some big and some small, making it difficult to see the large-scale genomic structure. How many plasmids are in the genome? Is a gene of interest on the chromosome or on a plasmid? Is a gene of interest in a mobilizable cluster? How are insertion sequences distributed in the genome? Is a phage sequence separate and circular or integrated into the chromosome? These kinds of questions can require long reads to answer.
 
 Regarding sequencing depth, more is better! However, I don't see much benefit in exceeding 200× – beyond that is probably a waste of money. For financial reasons, much shallower sequencing is often called for, e.g. when it enables sequencing of more isolates (100 isolates at 20× depth could cost the same as 20 isolates at 100× depth). Shallow sequencing is fine for many downstream applications, but it will result in more fragmented assemblies. I wouldn't go below 20× depth unless you're sure that your analysis will be okay with it (and don't expect good assemblies).
 
-For Illumina sequencing, there are a couple ways of preparing the library: either the [TruSeq prep](https://www.illumina.com/products/by-type/sequencing-kits/library-prep-kits/truseq-dna-pcr-free.html) which involves fragmentating the DNA mechanically or the [Nextera prep](https://www.illumina.com/products/by-type/sequencing-kits/library-prep-kits/nextera-dna-flex.html) (now confusingly called 'Illumina DNA Prep') which uses an enzyme to fragment the DNA. If you have the option, I'd recommend TruSeq as it results in more even depth of coverage. Nextera, in contrast, results in more variable depth because the enzyme prefers to cut some sequences more than others. If Nextera is your only option, that's okay, but I would encourage you to aim for deeper sequencing to compensate for the less-even coverage.
+For Illumina sequencing, there are a couple ways of preparing the library: either the [TruSeq prep](https://www.illumina.com/products/by-type/sequencing-kits/library-prep-kits/truseq-dna-pcr-free.html) which involves fragmenting the DNA mechanically or the [Nextera prep](https://www.illumina.com/products/by-type/sequencing-kits/library-prep-kits/nextera-dna-flex.html) (now confusingly called 'Illumina DNA Prep') which uses an enzyme to fragment the DNA. If you have the option, I'd recommend TruSeq as it results in more even depth of coverage. Nextera, in contrast, results in more variable depth because the enzyme prefers to cut some sequences more than others. If Nextera is your only option, that's okay, but I would encourage you to aim for deeper sequencing to compensate for the less-even coverage.
 
 
 #### Long-read sequencing
@@ -427,7 +427,7 @@ Small plasmids can be a problem with long-read sequencing. Consider a genome wit
 
 #### Hybrid sequencing
 
-Hybrid sequencing refers to getting both short and long reads from the sample isolate. This can give you the best of both worlds! Pretty much all downstream analyses will be available to you. Having a nice hybrid read set will also give you the opportunity to make a very high-quality assembly, perfect for making nice reference genomes. It will also solve the small plasmid problem described above. Specifically, I would recommend you produce a deep (>100×) long-read set and a medium (\~50×) short-read set. This will allow you to perform a long-read-first hybrid assembly (e.g. Trycycler+Medaka+Pilon), which in my experience is the most accurate.
+Hybrid sequencing refers to getting both short and long reads from the sample isolate. This can give you the best of both worlds! Pretty much all downstream analyses will be available to you. Having a nice hybrid read set will also allow you to make a very high-quality assembly, perfect for creating reference genomes. It will also solve the small plasmid problem described above. Specifically, I would recommend you produce a deep (>100×) long-read set and a medium (\~50×) short-read set. This will allow you to perform a long-read-first hybrid assembly (e.g. Trycycler+Medaka+Pilon), which in my experience is the most accurate.
 
 I strongly encourage you to grow and extract the DNA only once for each isolate, using the same DNA for both short-read and long-read sequencing. This way you can be certain that the two read sets are in exact agreement and avoid the problems described in the [hybrid read set mismatch](#appendix-hybrid-read-set-mismatch) appendix.
 
