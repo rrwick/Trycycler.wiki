@@ -108,7 +108,7 @@ Unicycler was built in a different time (2016) when Oxford Nanopore read sets co
 
 ## Do I need to use multiple different assemblers for Trycycler's input?
 
-In the [[Generating assemblies for Trycycler]] instructions, I use multiple different assemblers to generate the input assemblies for Trycycler. You might wonder if instead you could just use one assembler, e.g. a favourite like [Flye](https://github.com/fenderglass/Flye).
+In the [[Generating assemblies]] instructions, I use multiple different assemblers to generate the input assemblies for Trycycler. You might wonder if instead you could just use one assembler, e.g. a favourite like [Flye](https://github.com/fenderglass/Flye).
 
 This might work, so you are welcome to try if you want. However, I have noticed cases where one assembler tends to make the same mistake, even on different read subsets. Using multiple assemblers helps to guard against this possibility.
 
@@ -118,7 +118,7 @@ Using multiple assemblers may also help to ensure that Trycycler succeeds with i
 
 ## What about Canu?
 
-You might have noticed that in [[Generating assemblies for Trycycler]], I didn't include Canu as one of the assemblers. This is for two reasons. The first is that Canu is usually slower than other options, and so I often avoid it due to impatience.
+You might have noticed that in [[Generating assemblies]], I didn't include Canu as one of the assemblers. This is for two reasons. The first is that Canu is usually slower than other options, and so I often avoid it due to impatience.
 
 The second reason is that Canu often produces more start-end overlap than other assemblers. [Read more about this here](https://f1000research.com/articles/8-2138). This is especially true when your read N50 is large, sometimes resulting in start-end overlaps in excess of 50 kbp. And sometimes the overlapping regions of a contig (the start and end) can be of lower sequence quality.
 
