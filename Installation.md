@@ -29,7 +29,7 @@ pip3 install --user git+https://github.com/rrwick/Trycycler.git
 ```
 This will install Trycycler in your home directory (probably `~/.local/`) where special permissions are not required. [More information here.](https://packaging.python.org/tutorials/installing-packages/#installing-to-the-user-site)
 
-In order to use Trycycler after a local install, your local binary directory (`~/.local/bin`) will need to be in your `PATH` variable. This is a handy thing to set up in general, not just for Trycycler, so I'd recommend adding it if it's not already there. Check out [this page](https://unix.stackexchange.com/questions/26047/how-to-correctly-add-a-path-to-path) for a more in-depth discussion.
+To use Trycycler after a local install, your local binary directory (`~/.local/bin`) will need to be in your `PATH` variable. This is a handy thing to set up in general, not just for Trycycler, so I'd recommend adding it if it's not already there. Check out [this page](https://unix.stackexchange.com/questions/26047/how-to-correctly-add-a-path-to-path) for a more in-depth discussion.
 
 
 
@@ -67,7 +67,7 @@ If none of the above work for you, you probably don't have pip installed at all.
 
 ## GCC issues
 
-Trycycler requires the [Edlib](https://github.com/Martinsos/edlib/tree/master/bindings/python) package, which will be installed by pip when you install Trycycler. This process involves compiling C++ code, so your computer will need to have [GCC](https://gcc.gnu.org/) or an equivalent compiler. If you are seeing something like `error: command 'gcc' failed with exit status 1`, then read on.
+Trycycler requires the [Edlib](https://github.com/Martinsos/edlib/tree/master/bindings/python) package, which will be installed by pip when you install Trycycler. This process involves compiling C++ code, so your computer will need to have [GCC](https://gcc.gnu.org/) or an equivalent compiler. If you see something like `error: command 'gcc' failed with exit status 1`, then read on.
 
 
 ### Installing GCC on Linux
