@@ -65,7 +65,7 @@ If you see its usage instructions printed to the terminal, it's installed!
 
 ### Assemblers
 
-Trycycler does not itself require any particular genome assemblers, but you will need to use assemblers to [[generate Trycycler's input assemblies|Generating assemblies for Trycycler]].
+Trycycler does not itself require any particular genome assemblers, but you will need to use assemblers to [[generate Trycycler's input assemblies|Generating assemblies]].
 
 Which you use is up to you, but some of my favourites are:
 * [Flye](https://github.com/fenderglass/Flye)
