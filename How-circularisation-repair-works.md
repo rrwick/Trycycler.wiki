@@ -3,7 +3,7 @@ Most bacterial replicons are circular, which is relevant for Trycycler in two wa
 
 ## Clean circularisation
 
-Trycycler attempts to circularise each contig sequence using each of the other sequences as a reference. Specifically, it searches for the start and end of the contig in the other sequences and uses that to determine whether the contig is already circular, needs sequence added or needs sequence removed.
+Trycycler attempts to circularise each contig sequence using each of the other sequences as a reference. Specifically, it aligns the start and end of the contig to the other sequences and uses those alignments to determine whether the contig is already circular, needs sequence added or needs sequence removed.
 
 In the following examples, sequence A is the one we are trying to circularise and sequence B is the other reference sequence.
 
@@ -66,7 +66,7 @@ If A and B have the same start/end, then there is no information for fixing A's 
 
 ## Choosing the best circularisation
 
-Trycycler will conduct all pairwise circularisations. For example, if you have four input assemblies (A, B, C and D), Trycycler will attempt to circularise sequence A using sequences B, C and D. It will attempt to circularise sequence B using sequences A, C and D. And so on.
+Trycycler will conduct all pairwise circularisations. For example, if you have four input assemblies (A, B, C and D), Trycycler will attempt to circularise sequence A using sequences B, C and D. It will attempt to circularise sequence B using sequences A, C and D, and so on.
 
 This means there can be multiple ways to circularise a sequence. For example, A might be circularised in three ways: 20 bp added from B, 21 bp added from C and 19 bp added from D. To choose which is the best option, Trycycler aligns the reads to the circularisation junction (this is why reads must be given as a command line parameter to Trycycler reconcile). Whichever circularisation option results in the highest total alignment score is chosen as the final one.
 
