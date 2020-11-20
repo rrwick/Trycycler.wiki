@@ -59,7 +59,7 @@ Since this used random subsampling, these sets won't be completely independent (
 
 ## Assemblies
 
-There are [many different assemblers you can use](https://f1000research.com/articles/8-2138), but I like to use [Flye](https://github.com/fenderglass/Flye), [Miniasm+Minipolish](https://github.com/rrwick/Minipolish), [Raven](https://github.com/lbcb-sci/raven) and [Redbean](https://github.com/ruanjue/wtdbg2). They all do well with bacterial genomes and are reasonably fast. If you're working with PacBio reads, check out their [Microbial Assembly pipeline](https://www.youtube.com/watch?v=So5mgWGEDcQ).
+There are [many different assemblers you can use](https://f1000research.com/articles/8-2138), but I like to use [Flye](https://github.com/fenderglass/Flye), [Miniasm+Minipolish](https://github.com/rrwick/Minipolish), [Raven](https://github.com/lbcb-sci/raven) and [Redbean](https://github.com/ruanjue/wtdbg2). They all do well with bacterial genomes and are reasonably fast. If you're working with PacBio reads, check out their [Microbial Assembly pipeline](https://www.youtube.com/watch?v=So5mgWGEDcQ) too.
 
 Since I have 12 subsampled read sets and 4 assemblers, it works to do 3 assemblies with each:
 ```bash
