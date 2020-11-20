@@ -239,7 +239,7 @@ Long-read polishing can significantly improve sequence accuracy, and since long 
 
 I therefore think it's appropriate to jump right to the platform-specific polishers:
 * If you have Oxford Nanopore reads, [go to 14.](#14-medaka)
-* If you have PacBio reads, [go to 15.](#15-arrow)
+* If you have PacBio reads, [go to 15.](#15-pacbio-polishing)
 
 <br>
 
@@ -268,13 +268,12 @@ After Medaka is done:
 
 
 
-## 15: Arrow
+## 15: PacBio polishing
 
-Arrow is PacBio's polishing algorithm, and you can run it via the [GCpp tool](https://github.com/PacificBiosciences/gcpp). I must confess that I have less experience with PacBio reads than Oxford Nanopore, but when I last used Arrow it gave very good sequence accuracy. However, it does require the raw read data (not FASTQ reads) which makes it more cumbersome to run.
+If you have older CLR PacBio reads (single-pass reads with lower accuracy), then you should use Arrow to polish your assembly. Arrow is PacBio's polishing algorithm, and you can run it via the [GCpp tool](https://github.com/PacificBiosciences/gcpp). I must confess that I have less experience with PacBio than Oxford Nanopore, but when I last used Arrow it gave very good sequence accuracy. However, it does require the raw read data (not FASTQ reads) which makes it more cumbersome to run.
 
-Since my experience in this domain is limited and out-of-date, I will say no more here. If you happen to be an expert in PacBio polishing, please shoot me an email and share your knowledge!
+If you have newer [HiFi PacBio reads](https://www.pacb.com/smrt-science/smrt-sequencing/hifi-reads-for-highly-accurate-long-read-sequencing), then polishing at this step is probably not necessary. That's because your PacBio platform has already run an Arrow-like algorithm on the individual reads (which are themselves consensus sequences). So consider your assembly already polished!
 
-After Arrow is done:
 * If you only have long reads for your genome, then you're finished! __THE END__
 * If you also have short reads (i.e. you're doing a hybrid assembly), then [go to 21](#21-pilon-polishing).
 
@@ -416,9 +415,9 @@ One downside of long-read sequencing is cost. While it has gotten cheaper over t
 
 Another downside is the error rate of the final assembly. Long reads have more errors than short reads, and while most of these errors can be fixed in the assembly/polishing steps, some can remain. A common case is homopolymer runs: a sequence like `TTTTTTTTTTT` is challenging for long-read sequencers/assemblers to get right (e.g. they might report 10 Ts instead of 11). This problem isn't as bad as it used to be, but it still exists.
 
-I'm not very qualified to discuss Oxford Nanopore vs PacBio, as most of my experience is with the former, so I'll keep this brief. Oxford Nanopore is much cheaper if you need to buy the sequencer itself. Assuming you already have a sequencer, Oxford Nanopore is still probably cheaper on a per-bacterial-genome basis, though PacBio's new Sequel II is not too far behind here. Oxford Nanopore can give better read lengths than PacBio (especially if you optimise for ultra-long reads) which will be handy if you have a very complex genome with long repeats. For a typical not-too-complex bacterial genome, both Oxford Nanopore and PacBio reads will be long enough. The Oxford Nanopore MinION is very small and portable, which is a big advantage for field work and mobile labs. PacBio is probably better for consensus accuracy: the assembly will have fewer residual errors. For this reason, if you're after an extremely high-quality assembly, PacBio sequencing is a good choice. However, I think that Illumina+Nanopore hybrid sequencing (see [below](#hybrid-sequencing)) can yield equally good genomes.
+I'm not very qualified to discuss Oxford Nanopore vs PacBio, as most of my experience is with the former, so I'll keep this brief. Oxford Nanopore is much cheaper if you need to buy the sequencer itself. Assuming you already have a sequencer, Oxford Nanopore is still probably cheaper on a per-bacterial-genome basis, though PacBio's newer platforms are not too far behind here. Oxford Nanopore can give better read lengths than PacBio (especially if you optimise for ultra-long reads) which will be handy if you have a very complex genome with long repeats. For a typical not-too-complex bacterial genome, both Oxford Nanopore and PacBio reads will be long enough. The Oxford Nanopore MinION is very small and portable, which is a big advantage for field work and mobile labs. Modern PacBio platforms can make HiFi reads which have much better sequence accuracy than Oxford Nanopore reads. PacBio is probably also better for consensus accuracy: the assembly will have fewer residual errors. For this reason, if you're after an extremely high-quality assembly, PacBio sequencing is a good choice. However, I think that hybrid sequencing (see [below](#hybrid-sequencing)) can yield the best genomes of all.
 
-Regarding long-read sequencing depth, I'll say roughly the same thing as for short reads: more is better up to \~200×, and less than 20× is a bad idea. If you want very high quality assemblies, aim for the high end of that spectrum. A decent MinION run should yield about 10 Gbp of total sequence, and a very good MinION run will yield about 20 Gbp. This means that multiplexing 12 or 24 genomes on a single run is often a good amount. However, getting an even distribution of barcodes can be difficult (e.g. you might get 2 Gbp from one barcode and only 200 Mbp from another) so be prepared for the possibility that you might need to re-sequence some of the genomes on your run.
+Regarding long-read sequencing depth, I'll say roughly the same thing as for short reads: more is better up to \~200×, and less than 20× is a bad idea. If you want very high quality assemblies, aim for the high end of that spectrum. If you're doing PacBio HiFi sequencing, then you can probably get away with the lower end of that spectrum. A decent MinION run should yield about 10 Gbp of total sequence, and a very good MinION run will yield about 20 Gbp. This means that multiplexing 12 or 24 genomes on a single run is often a good amount. However, getting an even distribution of barcodes can be difficult (e.g. you might get 2 Gbp from one barcode and only 200 Mbp from another) so be prepared for the possibility that you might need to re-sequence some of the genomes on your run.
 
 Both Oxford Nanopore and PacBio are single-molecule sequencers: each read comes from one molecule of DNA. This means that your read lengths are largely dependent on the length of your DNA molecules. So if your DNA gets sheared during extraction/prep (bead-beating, lots of pipetting, freeze/thaw cycles, etc.) your reads will be shorter. Conversely, a gentle extraction/prep can yield very long reads. Some researchers have [designed protocols for ultra-long reads](https://www.nature.com/articles/nbt.4060), but this is probably not necessary for most bacterial genomes where repeats aren't as bad as in eukaryotes. However, longer is generally better, so I would recommend you aim for the longest reads you reasonably can. The one caveat to this regards small plasmids.
 
@@ -446,7 +445,7 @@ One of the interesting things about Oxford Nanopore sequencing is that it is ver
 You have three main options for Oxford Nanopore basecalling:
 * Let the MinKNOW sequencing software do basecalling for you. This is a great option if you're using a GPU-accelerated platform like the GridION, MinIT or MinION Mk1C. However, if you're limited to basecalling on a laptop's CPU, this could be quite slow.
 * Use the command-line tool [Guppy](https://community.nanoporetech.com/downloads) to basecall your reads. You can sequence on a laptop, move the raw reads to a big computer (ideally with a GPU) and basecall them there. Guppy also has built-in demultiplexing and barcode trimming. This is what I use and what I'd recommend to most people who aren't sequencing on a GPU-accelerated platform.
-* Use an experimental basecaller like [Bonito](https://github.com/nanoporetech/bonito). This might give you higher accuracy reads but will probably be more complicated. Only go this route if you like to experiment and/or stay on the bleeding edge!
+* Use an experimental basecaller like [Bonito](https://github.com/nanoporetech/bonito). This might give you higher accuracy reads but will probably be more complicated. Only go this route if you like to experiment or stay on the bleeding edge!
 
 Regardless of which option you choose, keep your software up-to-date! Basecalling continues to improve, so you'll want the latest version of your basecaller. If you're analysing older data, it might be worth re-basecalling the reads with a new basecaller version to get better accuracy, so don't delete your raw reads!
 
@@ -478,8 +477,9 @@ If your read sets are from different DNA extractions and your hybrid assembly is
 
 There are many aspects of bacterial whole-genome assembly where I have little to no experience. Here are some of my known unknowns ([as Donald Rumsfeld would say](https://en.wikipedia.org/wiki/There_are_known_knowns)):
 * [BGI sequencing platforms](https://www.bgi.com/global/resources/sequencing-platforms). Like Illumina platforms, these generate short reads.
-* Modern PacBio platforms like the [Sequel II/IIe](https://www.pacb.com/products-and-services/sequel-system). The last time I used PacBio reads for a microbial genome, they were from a PacBio RSII. I also don't have experience with PacBio [CCS/HiFi reads](https://www.pacb.com/smrt-science/smrt-sequencing/hifi-reads-for-highly-accurate-long-read-sequencing) (I've only used PacBio [CLR reads](https://www.pacb.com/wp-content/uploads/2015/09/Pacific-Biosciences-Glossary-of-Terms.pdf)) or multiplexing on a PacBio sequencer.
+* Modern PacBio platforms like the [Sequel II/IIe](https://www.pacb.com/products-and-services/sequel-system). The last time I used PacBio reads for a microbial genome, they were from a PacBio RSII. I also don't have experience with PacBio [CCS/HiFi reads](https://www.pacb.com/smrt-science/smrt-sequencing/hifi-reads-for-highly-accurate-long-read-sequencing) (I've only used PacBio [CLR reads](https://www.pacb.com/wp-content/uploads/2015/09/Pacific-Biosciences-Glossary-of-Terms.pdf)) or multiplexing on a PacBio sequencer. Thankfully, [Dan Browne](https://twitter.com/DRBFX) had a chat with me to fill me in on some details, so I now have second-hand knowledge here. Thanks, Dan!
 * Synthetic long reads, such as the [Morphoseq approach](https://longastech.com/). These use a combination of lab and computational methods to produce long reads from a short-read sequencer. They can then be assembled as if they came from a long-read sequencer.
 * [Mate pair sequencing](https://sapac.illumina.com/science/technology/next-generation-sequencing/mate-pair-sequencing.html) where Illumina reads are produced from long-insert libraries, providing more information for assembly. While this seems common for big eukaryote genomes, I haven't encountered it for microbial genomes.
 
 If you've used any of these for bacterial whole-genome sequencing and assembly, I'd be very keen to hear your experiences. And if you spot any unknown unknowns, let me know about them too! I can then update this guide accordingly.
+
