@@ -86,7 +86,6 @@ Which you use is up to you, but some of my favourites are:
 
 You might also want to install these tools to support other aspects of the assembly process:
 * [Filtlong](https://github.com/rrwick/Filtlong) for read QC
-* [seqtk](https://github.com/lh3/seqtk) for FASTQ processing
 * [any2fasta](https://github.com/tseemann/any2fasta) to convert GFA files to FASTA format
 
 If you're using a PacBio sequencer, then you might also want to have the [SMRT Link](https://www.pacb.com/support/software-downloads/) software installed so you can use their [Microbial Assembly pipeline](https://www.youtube.com/watch?v=So5mgWGEDcQ).
