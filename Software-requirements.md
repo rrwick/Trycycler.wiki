@@ -6,6 +6,17 @@ Trycycler runs on macOS and Linux. It requires [Python](https://www.python.org/)
 Trycycler also requires a few external tools to run. Install these by following the instructions on their websites or by using a package manager such as [Homebrew](https://brew.sh/) or [APT](https://en.wikipedia.org/wiki/APT_(software)).
 
 
+### Miniasm
+
+[Miniasm](https://github.com/lh3/miniasm) is a very fast long-read assembly tool. Trycycler subsample uses it to perform a quick-and-dirty genome assembly for the purposes of estimating genome size.
+
+To verify that you have miniasm installed, try running this command:
+```
+miniasm
+```
+If you see its usage instructions printed to the terminal, it's installed!
+
+
 ### Minimap2
 
 [Minimap2](https://github.com/lh3/minimap2) is a sequence alignment tool. It excels at many things, including aligning long reads to a reference.
