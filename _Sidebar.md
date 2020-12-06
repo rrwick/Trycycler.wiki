@@ -13,6 +13,7 @@
 * [[Illustrated pipeline overview]]
 * [[Demo datasets]]
 * Implementation details
+  * [[How read subsampling works]]
   * [[How circularisation repair works]]
   * [[How multiple sequence alignment partitioning works]]
 * [[FAQ and miscellaneous tips]]
