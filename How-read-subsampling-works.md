@@ -33,8 +33,6 @@ Trycycler cluster uses the mean read length to calculate how many reads should g
 
 To maximise the independence of the subsets, the starting read index is offset by <em>r</em>/<em>c</em>, where _r_ is the read count and _c_ is the subset count. The value of _c_ is controlled by the `--count` option.
 
-Furthermore, the subsets are not saved consecutively, as this would make adjacent subsets more likely to overlap. In the [[Generating assemblies]] instructions, I use one assembler for subsets 1-3, another for 4-6, etc. So to ensure that adjacent subsets (which are likely to be given to the same assembler) are more independent, they are saved in an interleaving fashion: e.g. 1, 7, 2, 8, 3, 9, 4, 10, 5, 11, 6, 12.
-
 
 
 ## Illustrated examples
@@ -47,7 +45,7 @@ In these examples, the shuffled input reads are shown as a black bar at the top.
 
 <p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/read_subsets_1.png" alt="Read subset example 1" width="60%"></p>
 
-A 150× depth read set represents a typical case for Trycycler: not spectacular but not bad either. Each resulting subsampled set is completely independent from a few others but has some shared reads with most other sets. For example, read set 1 has no overlap with sets 2, 4 and 11, but it does overlap somewhat with the other sets.
+A 150× depth read set represents a typical case for Trycycler: not spectacular but not bad either. Each resulting subsampled set is completely independent from a few others but has some shared reads with most other sets. For example, read set 1 has no overlap with sets 6, 7, and 8, but it does overlap somewhat with the other sets.
 
 
 
