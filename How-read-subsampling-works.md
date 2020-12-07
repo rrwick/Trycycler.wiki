@@ -34,3 +34,25 @@ Trycycler cluster puts the same number of reads in each subset, calculated (usin
 To maximise the independence of the subsets, the starting index is offset by <em>r</em>/<em>c</em>, where _r_ is the read count and _c_ is the subset count. The value of _c_ is controlled by the `--count` option.
 
 Furthermore, the subsets are not save consecutively, as this would make adjacent subsets more likely to overlap. In the [[Generating assemblies]] instructions, I use one assembler for subsets 1-3, another for 4-6, etc. So to ensure that adjacent subsets (which are likely to be given to the same assembler) are more independent, they are saved in an interleaving fashion: e.g. 0, 6, 1, 7, 2, 8, 3, 9, 4, 10, 5, 11.
+
+
+
+### Illustrated example 1
+
+This example is for a typical scenario: the input read set is 150× depth, we're making 12 subsets (the default) and we're using a minimum read depth of 25 (the default). The subset depth in this case is 57.3×, a little over 1/3 of the input depth.
+
+
+
+
+
+### Illustrated example 2
+
+This example represents a case where the reads are on the sparse side: the input read set is only 60× depth (again using the defaults of subsets = 12 and min depth = 25×). The subset depth in this case is calculated to be 40.8×, which about 2/3 of the input depth.
+
+
+
+
+### Illustrated example 3
+
+This example shows a case with a delightful 800× depth (again using the defaults of subsets = 12 and min depth = 25×). The subset depth in this case is calculated to be 87.5×, about 1/9 of the input depth.
+
