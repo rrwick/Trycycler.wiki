@@ -12,9 +12,8 @@ I'm also assuming that your reads are sufficiently long. Practically, this means
 
 It will also be handy to know the approximate size of your genome. If you're assembling something novel (i.e. you don't know the genome size), you could do a quick initial assembly at this point to get an estimate.
 
-Finally, you'll need a few tools installed:
+Finally, you'll need a couple tools installed:
 * [Filtlong](https://github.com/rrwick/Filtlong) for read QC
-* [seqtk](https://github.com/lh3/seqtk) for FASTQ processing
 * [any2fasta](https://github.com/tseemann/any2fasta) to convert GFA files to FASTA format
 
 
@@ -33,66 +32,63 @@ If you have a very deep read set, you might be able to do more aggressive QC her
 
 
 
-## Random subsamples
+## Subsampling reads
 
-Now we want to subsample the QC'd reads to make multiple different read sets. We'll make each random subsample about 50× deep, as this is a depth most assemblers handle well. If your input reads are sparse, you might need to reduce that value.
-
-First we use some Bash to determine what number of reads roughly equates to 50× depth:
+Now we want to subsample the QC'd reads to make multiple different read sets. This is handled by the Trycycler subsample command:
 ```bash
-target_depth=50
-genome_size=4000000  # change as appropriate for your isolate
-mean_length=$(seqtk comp reads.fastq | awk '{count++; bases += $2} END{print bases/count}')
-read_count=$(echo $target_depth"*"$genome_size"/"$mean_length | bc)
+trycycler subsample --reads reads.fastq --out_dir read_subsets
 ```
 
-To check that this worked, try `echo "$mean_length"` and `echo "$read_count"` to make sure these variables have been set to sensible values.
+Trycycler subsample tries to make maximally-independent read subsets of an appropriate depth for your genome. Read more about it on this page: [[How read subsampling works]].
 
-Then this Bash loop will make 12 randomly-subsampled and shuffled sets, each with the same number of reads:
+It has the following settings:
+* `--count`: the number of subsampled read sets to output. The default is 12, a good number for most cases.
+* `--genome_size`: an estimate of the isolate's total genome size. If you don't provide this, Trycycler subsample will run [miniasm](https://github.com/lh3/miniasm) to quickly assemble your read set to get a size. If you know your genome size, you can provide a value (e.g. `--genome_size 5.5m`) and Trycycler subsample will run faster because it won't run miniasm. This value is used to calculate read depths and doesn't need to be exact, e.g. 10% error is fine.
+* `--min_read_depth`: this is the minimum allowed read depth and also controls the subsampled depths (see [[How read subsampling works]] for more information).
+* `--threads`: this is how many threads Trycycler will use for the miniasm assembly. It will only affect the speed performance, so you'll probably want to use as many threads as you have available. If you provided a genome size estimate, then miniasm isn't run and this setting has no effect.
+
+When Trycycler subsample is done, you'll find your read subsets here:
 ```bash
-for i in {00..11}; do
-    seqtk sample -s "$i" reads.fastq "$read_count" | paste - - - - | shuf | tr '\t' '\n' > sample_"$i".fastq
-done
+read_subsets/sample_*.fastq
 ```
-
-Since this used random subsampling, these sets won't be completely independent (i.e. reads will be shared between them). But the deeper your original set was, the more independent the subsampled sets will be (one reason I encourage deeper sequencing).
 
 
 ## Assemblies
 
 There are [many different assemblers you can use](https://f1000research.com/articles/8-2138), but I like to use [Flye](https://github.com/fenderglass/Flye), [Miniasm+Minipolish](https://github.com/rrwick/Minipolish), [Raven](https://github.com/lbcb-sci/raven) and [Redbean](https://github.com/ruanjue/wtdbg2). They all do well with bacterial genomes and are reasonably fast. If you're working with PacBio reads, check out their [Microbial Assembly pipeline](https://www.youtube.com/watch?v=So5mgWGEDcQ) too.
 
-Since I have 12 subsampled read sets and 4 assemblers, it works to do 3 assemblies with each:
+With 12 read sets (the default for Trycycler subsample) and 4 assemblers, it works to do 3 assemblies with each:
 ```bash
 threads=16  # change as appropriate for your system
 mkdir assemblies
 
-flye --nano-raw sample_00.fastq --threads "$threads" --plasmids --out-dir assembly_00; cp assembly_00/assembly.fasta assemblies/assembly_00.fasta; rm -r assembly_00
-flye --nano-raw sample_01.fastq --threads "$threads" --plasmids --out-dir assembly_01; cp assembly_01/assembly.fasta assemblies/assembly_01.fasta; rm -r assembly_01
-flye --nano-raw sample_02.fastq --threads "$threads" --plasmids --out-dir assembly_02; cp assembly_02/assembly.fasta assemblies/assembly_02.fasta; rm -r assembly_02
+flye --nano-raw read_subsets/sample_00.fastq --threads "$threads" --plasmids --out-dir assembly_00; cp assembly_00/assembly.fasta assemblies/assembly_00.fasta; rm -r assembly_00
+flye --nano-raw read_subsets/sample_01.fastq --threads "$threads" --plasmids --out-dir assembly_01; cp assembly_01/assembly.fasta assemblies/assembly_01.fasta; rm -r assembly_01
+flye --nano-raw read_subsets/sample_02.fastq --threads "$threads" --plasmids --out-dir assembly_02; cp assembly_02/assembly.fasta assemblies/assembly_02.fasta; rm -r assembly_02
 
-miniasm_and_minipolish.sh sample_03.fastq "$threads" > assembly_03.gfa; any2fasta assembly_03.gfa > assemblies/assembly_03.fasta; rm assembly_03.gfa
-miniasm_and_minipolish.sh sample_04.fastq "$threads" > assembly_04.gfa; any2fasta assembly_04.gfa > assemblies/assembly_04.fasta; rm assembly_04.gfa
-miniasm_and_minipolish.sh sample_05.fastq "$threads" > assembly_05.gfa; any2fasta assembly_05.gfa > assemblies/assembly_05.fasta; rm assembly_05.gfa
+miniasm_and_minipolish.sh read_subsets/sample_03.fastq "$threads" > assembly_03.gfa; any2fasta assembly_03.gfa > assemblies/assembly_03.fasta; rm assembly_03.gfa
+miniasm_and_minipolish.sh read_subsets/sample_04.fastq "$threads" > assembly_04.gfa; any2fasta assembly_04.gfa > assemblies/assembly_04.fasta; rm assembly_04.gfa
+miniasm_and_minipolish.sh read_subsets/sample_05.fastq "$threads" > assembly_05.gfa; any2fasta assembly_05.gfa > assemblies/assembly_05.fasta; rm assembly_05.gfa
 
-raven --threads "$threads" sample_06.fastq > assemblies/assembly_06.fasta; rm raven.cereal
-raven --threads "$threads" sample_07.fastq > assemblies/assembly_07.fasta; rm raven.cereal
-raven --threads "$threads" sample_08.fastq > assemblies/assembly_08.fasta; rm raven.cereal
+raven --threads "$threads" read_subsets/sample_06.fastq > assemblies/assembly_06.fasta; rm raven.cereal
+raven --threads "$threads" read_subsets/sample_07.fastq > assemblies/assembly_07.fasta; rm raven.cereal
+raven --threads "$threads" read_subsets/sample_08.fastq > assemblies/assembly_08.fasta; rm raven.cereal
 
-wtdbg2.pl -o a09 -g "$genome_size" -t "$threads" -x ont sample_09.fastq; mv a09.cns.fa assemblies/assembly_09.fasta; rm a09.*
-wtdbg2.pl -o a10 -g "$genome_size" -t "$threads" -x ont sample_10.fastq; mv a10.cns.fa assemblies/assembly_10.fasta; rm a10.*
-wtdbg2.pl -o a11 -g "$genome_size" -t "$threads" -x ont sample_11.fastq; mv a11.cns.fa assemblies/assembly_11.fasta; rm a11.*
+wtdbg2.pl -o a09 -g "$genome_size" -t "$threads" -x ont read_subsets/sample_09.fastq; cp a09.cns.fa assemblies/assembly_09.fasta; rm a09.*
+wtdbg2.pl -o a10 -g "$genome_size" -t "$threads" -x ont read_subsets/sample_10.fastq; cp a10.cns.fa assemblies/assembly_10.fasta; rm a10.*
+wtdbg2.pl -o a11 -g "$genome_size" -t "$threads" -x ont read_subsets/sample_11.fastq; cp a11.cns.fa assemblies/assembly_11.fasta; rm a11.*
 ```
 
 If all went well, you will now have 12 assemblies in FASTA format (`assembly_00.fasta` to `assembly_11.fasta`) in a directory named `assemblies`. These should all be reasonably similar (they are of the same genome) and you're now ready to run Trycycler to make a consensus assembly!
 
 Now that you have your input assemblies, you no longer need the subsampled reads and can clean them up:
 ```bash
-rm sample_*.fastq
+rm -r read_subsets
 ```
 
 
 ## Optional: manual curation
 
-Before continuing to the next step, you might want to manually curate your assemblies. I.e. look at them and judge which look good and which look bad, so you can throw out the bad ones before continuing. 'Bad' in this context means fragmented. My preference is to look at them in [Bandage](https://github.com/rrwick/Bandage). This is especially useful for assemblers that give you assemblies in graph-form, as contig circularity (obvious in Bandage) is a decent indicator of completeness.
+Before continuing to the next step, you might want to manually curate your assemblies, i.e. look at them and judge which look good and which look bad, so you can throw out the bad ones before continuing. 'Bad' in this context means fragmented. My preference is to look at them in [Bandage](https://github.com/rrwick/Bandage). This is especially useful for assemblers that give you assemblies in graph-form, as contig circularity (obvious in Bandage) is a decent indicator of completeness.
 
-This manual curation step can be especially useful if you've got a tough-to-assemble genome and a lot of your input assemblies are fragmented. Giving lots of bad assemblies to Trycycler will result in very messy clusters, so cleaning things up at this point can help!
+This manual curation step can be especially useful if you've got a tough-to-assemble genome and a lot of your input assemblies are fragmented. Giving lots of bad assemblies to Trycycler will result in very messy clusters, so cleaning things up at this point can help! If you had to throw out a lot of your input assemblies (e.g. you made 12 assemblies and threw out 8 of them), then you should consider starting over with a larger number of read subsets (e.g. run Trycycler subsample with `--count 24`).
