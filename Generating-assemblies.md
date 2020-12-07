@@ -55,9 +55,9 @@ read_subsets/sample_*.fastq
 
 ## Assemblies
 
-There are [many different assemblers you can use](https://f1000research.com/articles/8-2138), but I like to use [Flye](https://github.com/fenderglass/Flye), [Miniasm+Minipolish](https://github.com/rrwick/Minipolish), [Raven](https://github.com/lbcb-sci/raven) and [Redbean](https://github.com/ruanjue/wtdbg2). They all do well with bacterial genomes and are reasonably fast. If you're working with PacBio reads, check out their [Microbial Assembly pipeline](https://www.youtube.com/watch?v=So5mgWGEDcQ) too.
+There are [many different assemblers you can use](https://f1000research.com/articles/8-2138), but I like [Flye](https://github.com/fenderglass/Flye), [Miniasm+Minipolish](https://github.com/rrwick/Minipolish) and [Raven](https://github.com/lbcb-sci/raven). They all do well with bacterial genomes and are reasonably fast. Others to consider include [Canu](https://github.com/marbl/canu), [Redbean](https://github.com/ruanjue/wtdbg2), and if you're working with PacBio reads, their [Microbial Assembly pipeline](https://www.youtube.com/watch?v=So5mgWGEDcQ).
 
-With 12 read sets (the default for Trycycler subsample) and 4 assemblers, it works to do 3 assemblies with each:
+With 12 read sets (the default for Trycycler subsample) and three assemblers, it works to do four assemblies with each:
 ```bash
 threads=16  # change as appropriate for your system
 mkdir assemblies
@@ -65,17 +65,18 @@ mkdir assemblies
 flye --nano-raw read_subsets/sample_01.fastq --threads "$threads" --plasmids --out-dir assembly_01; cp assembly_01/assembly.fasta assemblies/assembly_01.fasta; rm -r assembly_01
 miniasm_and_minipolish.sh read_subsets/sample_02.fastq "$threads" > assembly_02.gfa; any2fasta assembly_02.gfa > assemblies/assembly_02.fasta; rm assembly_02.gfa
 raven --threads "$threads" read_subsets/sample_03.fastq > assemblies/assembly_03.fasta; rm raven.cereal
-wtdbg2.pl -o a04 -g "$genome_size" -t "$threads" -x ont read_subsets/sample_04.fastq; cp a04.cns.fa assemblies/assembly_04.fasta; rm a04.*
 
-flye --nano-raw read_subsets/sample_05.fastq --threads "$threads" --plasmids --out-dir assembly_05; cp assembly_05/assembly.fasta assemblies/assembly_05.fasta; rm -r assembly_05
-miniasm_and_minipolish.sh read_subsets/sample_06.fastq "$threads" > assembly_06.gfa; any2fasta assembly_06.gfa > assemblies/assembly_06.fasta; rm assembly_06.gfa
-raven --threads "$threads" read_subsets/sample_07.fastq > assemblies/assembly_07.fasta; rm raven.cereal
-wtdbg2.pl -o a08 -g "$genome_size" -t "$threads" -x ont read_subsets/sample_08.fastq; cp a08.cns.fa assemblies/assembly_08.fasta; rm a08.*
+flye --nano-raw read_subsets/sample_04.fastq --threads "$threads" --plasmids --out-dir assembly_04; cp assembly_04/assembly.fasta assemblies/assembly_04.fasta; rm -r assembly_04
+miniasm_and_minipolish.sh read_subsets/sample_05.fastq "$threads" > assembly_05.gfa; any2fasta assembly_05.gfa > assemblies/assembly_05.fasta; rm assembly_05.gfa
+raven --threads "$threads" read_subsets/sample_06.fastq > assemblies/assembly_06.fasta; rm raven.cereal
 
-flye --nano-raw read_subsets/sample_09.fastq --threads "$threads" --plasmids --out-dir assembly_09; cp assembly_09/assembly.fasta assemblies/assembly_09.fasta; rm -r assembly_09
-miniasm_and_minipolish.sh read_subsets/sample_10.fastq "$threads" > assembly_10.gfa; any2fasta assembly_10.gfa > assemblies/assembly_10.fasta; rm assembly_10.gfa
-raven --threads "$threads" read_subsets/sample_11.fastq > assemblies/assembly_11.fasta; rm raven.cereal
-wtdbg2.pl -o a12 -g "$genome_size" -t "$threads" -x ont read_subsets/sample_12.fastq; cp a12.cns.fa assemblies/assembly_12.fasta; rm a12.*
+flye --nano-raw read_subsets/sample_07.fastq --threads "$threads" --plasmids --out-dir assembly_07; cp assembly_07/assembly.fasta assemblies/assembly_07.fasta; rm -r assembly_07
+miniasm_and_minipolish.sh read_subsets/sample_08.fastq "$threads" > assembly_08.gfa; any2fasta assembly_08.gfa > assemblies/assembly_08.fasta; rm assembly_08.gfa
+raven --threads "$threads" read_subsets/sample_09.fastq > assemblies/assembly_09.fasta; rm raven.cereal
+
+flye --nano-raw read_subsets/sample_10.fastq --threads "$threads" --plasmids --out-dir assembly_10; cp assembly_10/assembly.fasta assemblies/assembly_10.fasta; rm -r assembly_10
+miniasm_and_minipolish.sh read_subsets/sample_11.fastq "$threads" > assembly_11.gfa; any2fasta assembly_11.gfa > assemblies/assembly_11.fasta; rm assembly_11.gfa
+raven --threads "$threads" read_subsets/sample_12.fastq > assemblies/assembly_12.fasta; rm raven.cereal```
 ```
 
 If all went well, you will now have 12 assemblies in FASTA format (`assembly_00.fasta` to `assembly_11.fasta`) in a directory named `assemblies`. These should all be reasonably similar (they are of the same genome) and you're now ready to run Trycycler to make a consensus assembly!
