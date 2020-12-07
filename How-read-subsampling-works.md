@@ -41,6 +41,8 @@ Furthermore, the subsets are not save consecutively, as this would make adjacent
 
 This example is for a typical scenario: the input read set is 150× depth, we're making 12 subsets (the default) and we're using a minimum read depth of 25 (the default). The subset depth in this case is 57.3×, a little over 1/3 of the input depth.
 
+<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/read_subsets_1.png" alt="Read subset example 1" width="75%"></p>
+
 
 
 
@@ -49,10 +51,14 @@ This example is for a typical scenario: the input read set is 150× depth, we're
 
 This example represents a case where the reads are on the sparse side: the input read set is only 60× depth (again using the defaults of subsets = 12 and min depth = 25×). The subset depth in this case is calculated to be 40.8×, which about 2/3 of the input depth.
 
+<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/read_subsets_2.png" alt="Read subset example 2" width="75%"></p>
+
 
 
 
 ### Illustrated example 3
 
 This example shows a case with a delightful 800× depth (again using the defaults of subsets = 12 and min depth = 25×). The subset depth in this case is calculated to be 87.5×, about 1/9 of the input depth.
+
+<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/read_subsets_3.png" alt="Read subset example 3" width="75%"></p>
 
