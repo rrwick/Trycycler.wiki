@@ -39,34 +39,28 @@ Furthermore, the subsets are not saved consecutively, as this would make adjacen
 
 ## Illustrated examples
 
-In each of these examples, the shuffled input reads are shown as a black bar at the top. The subsets are coloured bars, with their position indicating how much they overlap with each other. For all examples, I've left `--min_read_depth` and `--count` at their default values (25 and 12, respectively).
+In these examples, the shuffled input reads are shown as a black bar at the top. The subsets are coloured bars, with their position indicating how much they overlap with each other. I've left `--min_read_depth` and `--count` at their default values (25 and 12, respectively) for each.
 
 
 
 ### Example 1
 
-This example is for an input read set of 150× depth. The subset depth in this case is 57.3×, a little over 1/3 of the input depth.
-
 <p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/read_subsets_1.png" alt="Read subset example 1" width="60%"></p>
 
-In this example, each read set is completely independent from a few other sets but has some shared reads with most other sets. For example, read set 1 has no overlap with sets 2, 4 and 11, but it does overlap somewhat with the other sets.
+A 150× depth read set represents a typical case for Trycycler: not spectacular but not bad either. Each resulting subsampled set is completely independent from a few others but has some shared reads with most other sets. For example, read set 1 has no overlap with sets 2, 4 and 11, but it does overlap somewhat with the other sets.
 
 
 
 ### Example 2
 
-This example represents a case where the reads are on the sparse side: the input set is only 60× deep. Since we have lower input read depth, Trycycler has made the subset depth lower as well: 40.8×.
-
 <p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/read_subsets_2.png" alt="Read subset example 2" width="60%"></p>
 
-In this case, none of the subsets are completely independent from each other. That's unfortunate, but with only 60× depth, it's hard to avoid!
+Since we have lower input depth in this example, Trycycler has made the subset depth lower as well. Unfortunately, the subsets overlap more, and no two subsets are completely independent.
 
 
 
 ### Example 3
 
-This example shows a case with a delightful 800× depth. The subset depth in this case is calculated to be 87.5×, about 1/9 of the input depth.
-
 <p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/read_subsets_3.png" alt="Read subset example 3" width="60%"></p>
 
-The large input depth in this example has given us an ideal result. The subsets are deeper than in the the previous two examples, which might help them to assemble better. And they are quite independent, with each subset only sharing some overlap with two others.
+This example shows a case with a delightfully deep input set, giving us an ideal result. The subsets are deeper than in the the previous two examples, which might help them to assemble better. And they are quite independent, with each subset only sharing some overlap with two others.
