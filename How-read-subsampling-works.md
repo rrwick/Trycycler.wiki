@@ -2,13 +2,13 @@ The Trycycler subsample command exists to turn a single long-read set into multi
 
 
 
-### Step 1: shuffling
+## Step 1: shuffling
 
 The first thing Trycycler subsample does is randomly shuffle the reads. This is to account for any trends in the read set. For example, some Oxford Nanopore sequencing runs suffer from a drop in read quality as the run progresses, so if your reads are in temporal order, the first _n_ reads could be better than the last _n_ reads. Randomly shuffling the reads protects against this.
 
 
 
-### Step 2: determining the subset depth
+## Step 2: determining the subset depth
 
 Trycycler subsample then decides what read depth each subset will be. This involves balancing two somewhat contradictory goals:
 * Maximising the independence of the read subsets.
@@ -27,7 +27,7 @@ I chose these values because 25× is a good lower bound (i.e. a read set of thes
 
 
 
-### Step 3: assigning reads to subsets
+## Step 3: assigning reads to subsets
 
 Trycycler cluster puts the same number of reads in each subset, calculated (using the mean read length) to give the target subset read depth. So the different subsets won't have the exact same depth, but they will be close.
 
@@ -37,7 +37,13 @@ Furthermore, the subsets are not save consecutively, as this would make adjacent
 
 
 
-### Illustrated example 1
+## Illustrated examples
+
+In each of these examples, the shuffled input reads are shown as a horizontal black bar at the top. The subsets coloured bars, with their position indicating how much they overlap with each other.
+
+
+
+### Example 1
 
 This example is for a typical scenario: the input read set is 150× depth, we're making 12 subsets (the default) and we're using a minimum read depth of 25 (the default). The subset depth in this case is 57.3×, a little over 1/3 of the input depth.
 
@@ -47,7 +53,7 @@ In this example, each read set is completely independent from a couple others bu
 
 
 
-### Illustrated example 2
+### Example 2
 
 This example represents a case where the reads are on the sparse side: the input read set is only 60× depth (again using the defaults of subsets = 12 and min depth = 25×). Since we have input read depth, Trycycler has made the subset depth lower as well: 40.8×.
 
@@ -57,7 +63,7 @@ In this case, none of the subsets are completely independent from each other. Th
 
 
 
-### Illustrated example 3
+### Example 3
 
 This example shows a case with a delightful 800× depth (again using the defaults of subsets = 12 and min depth = 25×). The subset depth in this case is calculated to be 87.5×, about 1/9 of the input depth.
 
