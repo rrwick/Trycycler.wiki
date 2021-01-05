@@ -134,4 +134,3 @@ Trycycler's final consensus sequence is simply the sequence which includes the c
 ```
 GGAGGAGCTTTTTCGCCGCAGTCAACATAGCGTCTGAAAACGTGTATCATAAATCTTGCCTCGAAAAGCACT
 ```
-In this case, the final consensus is different from (and hopefully better than) each of the five original sequences in the MSA.
