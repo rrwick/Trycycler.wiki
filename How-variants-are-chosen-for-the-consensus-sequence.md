@@ -57,3 +57,11 @@ You can see that for simple cases like this, choosing the variant with the minim
 #### Different chunk #2
 
 Let's apply the same logic to the second point of variation which has three unique options:
+
+|        | `GAA-` | `--A-` | `--AT` | `--A-` | `--A-` | total |
+| :----: | :----: | :----: | :----: | :----: | :----: | :---: |
+| `GAA-` |   0    |   2    |   3    |   2    |   2    | **9** |
+| `--A-` |   2    |   0    |   1    |   0    |   0    | **3** |
+| `--AT` |   3    |   1    |   0    |   1    |   1    | **6** |
+
+The minimum total Hamming distance is for the `--A-` variant, which once again happens to be the most common option. So far so good!
