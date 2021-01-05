@@ -4,7 +4,7 @@ A circular replicon doesn't have a first base, so a contig for this replicon cou
 
 ## Finding the most common starting genes
 
-I took an empirical approach to starting sequences: whatever genes tend to be used to start assemblies are the ones I want Trycycler to use.
+I took an empirical approach to starting sequences: whatever genes tend to be used to start circular contigs in RefSeq assemblies are the ones I want Trycycler to use.
 
 I used the [ncbi-genome-download](https://github.com/kblin/ncbi-genome-download) tool to download all completed RefSeq prokaryotic genomes in GenBank format:
 ```
