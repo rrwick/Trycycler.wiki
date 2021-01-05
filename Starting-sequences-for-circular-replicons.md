@@ -1,0 +1,1 @@
+A circular replicon doesn't have a 'first base', so a contig for this replicon could really start anywhere. However, it's nice to have consistent conventions for starting points, as it makes it easier to compare different genomes. So [[Trycycler reconcile|Reconciling contigs]] will try to find a standard position to start contigs.
