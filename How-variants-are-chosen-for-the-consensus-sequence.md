@@ -22,7 +22,7 @@ GGAGGAGCTTTT   T   CGCCGCAGTCAAC   --A-   TAGCGTCTGAAAACGTGTATCAT   GGG   TCTTGC
 GGAGGAGCTTTT   -   CGCCGCAGTCAAC   --A-   TAGCGTCTGAAAACGTGTATCAT   ATA   TCTTGCCTCGAAAA   G   CACT
 ```
 
-You can also think of it like a variant sequence graph, which splits at points of variation:
+You can also think of it like a variation graph:
 ```
              ↗ - ↘               ↗ GAA- ↘                         ↗ GGG ↘                ↗ A ↘     
              ↗ T ↘               ↗ --A- ↘                         ↗ AAA ↘                ↗ C ↘     
