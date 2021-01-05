@@ -21,7 +21,7 @@ For each contig in each of these genomes, if there was an annotated coding seque
 * incfii family plasmid replication initiator repa (200 instances)
 * plasmid partitioning protein repa (170 instances)
 
-The words 'replication initiator/initiation' are clearly common in starting genes, along with related terms like 'repa'. So I manually curated the list of common gene names to include anything that fit this mould and extracted all corresponding gene sequences. This gave me 24512 sequences which would make a good place to start a circular contig.
+The words 'replication initiator/initiation' are clearly common in starting genes, along with related terms like 'repa'. So I manually curated the list to include any gene names that fit this mould and extracted the corresponding sequences. This gave me 24512 sequences which would make a good place to start a circular contig.
 
 
 
