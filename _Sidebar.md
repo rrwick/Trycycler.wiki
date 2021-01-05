@@ -17,5 +17,6 @@
   * [[How circularisation repair works]]
   * [[Starting sequences for circular replicons]]
   * [[How multiple sequence alignment partitioning works]]
+  * [[How variants are chosen for the consensus sequence]]
 * [[FAQ and miscellaneous tips]]
 * [[Guide to bacterial genome assembly]] (choose your own adventure)
