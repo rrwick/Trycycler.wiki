@@ -12,16 +12,19 @@ ncbi-genome-download -p 4 --assembly-level complete bacteria,archaea
 ```
 
 For each contig in each of these genomes, if there was an annotated coding sequence that began in the first 50 bases of the contig, I noted its name. Sorting these names from most-common to least-common revealed this:
-* chromosomal replication initiator protein dnaa (4820 instances)
-* hypothetical protein (2291 instances)
-* trna uridine-5-carboxymethylaminomethyl(34) synthesis enzyme mnmg (706 instances)
-* replication initiation protein (430 instances)
-* repb family plasmid replication initiator protein (404 instances)
-* aaa family atpase (236 instances)
-* incfii family plasmid replication initiator repa (200 instances)
-* plasmid partitioning protein repa (170 instances)
+* `chromosomal replication initiator protein dnaa` (4820 instances)
+* `hypothetical protein` (2291 instances)
+* `trna uridine-5-carboxymethylaminomethyl(34) synthesis enzyme mnmg` (706 instances)
+* `replication initiation protein` (430 instances)
+* `repb family plasmid replication initiator protein` (404 instances)
+* `aaa family atpase` (236 instances)
+* `incfii family plasmid replication initiator repa` (200 instances)
+* `plasmid partitioning protein repa` (170 instances)
+* etc...
 
-The words 'replication initiator/initiation' are clearly common in starting genes, along with related terms like 'repa'. So I manually curated the list to include any gene names that fit this mould and extracted the corresponding sequences. This gave me 24512 sequences which would make a good place to start a circular contig.
+The words 'replication initiator/initiation' are clearly common in starting genes, along with related terms like 'repa'. So I manually curated the list to include any gene names that fit this mould, of which there were 27: `chromosomal replication initiator protein dnaa`, `replication initiation protein`, `repb family plasmid replication initiator protein`, `incfii family plasmid replication initiator repa`, `plasmid partitioning protein repa`, `replication initiator protein a`, `replication protein repa`, `plasmid replication protein`, `replication regulatory protein repa`, `chromosomal replication initiation protein`, `repfib replication protein a`, `plasmid replication initiation protein`, `repa`, `repa protein, incfii family`, `orc1-type dna replication protein`, `chromosomal replication initiator dnaa`, `chromosome replication initiator dnaa`, `replication initiator protein repa`, `replication protein repa4`, `chromosomal replication initiation protein dnaa`, `plasmid replication initiator`, `dnaa chromosomal replication initiation protein`, `incfii repa family protein`, `chromosomal replication protein dnaa`, `replication associated protein repa1`, `plasmid replication protein repa` and `repa family protein`.
+
+I then extracted the corresponding sequences for any gene with a name in that list. This gave me 24512 sequences which would make a good place to start a circular contig.
 
 
 
