@@ -92,19 +92,15 @@ Once more for the last variant:
 | **`C`** |  1  |  0  |  1  |  0  |  1  | **3** |
 | **`G`** |  1  |  1  |  0  |  1  |  0  | **3** |
 
-Uh oh – we've got a tie! The minimum total Hamming distance rules out `A`, but both `C` and `G` are viable options. In these cases, Trycycler will align the reads to each possibility:
+Uh oh – we've got a tie! The minimum total Hamming distance rules out `A`, but both `C` and `G` are viable options.
 
-First we'll align to the `G` version of the sequence:
-```
-                                                read 1:       GAAAAGCA-T  score= 8
-                                                read 2:      CGAAAAGCAC   score=10
-                                                read 3:  GCCTCG-AAACCACT  score=11
-                                                read 4: TG-CTCGAAAAGCA    score=12
-------------------------------------------------------------------------
-GGAGGAGCTTTTTCGCCGCAGTCAACATAGCGTCTGAAAACGTGTATCATAAATCTTGCCTCGAAAAGCACT
-```
 
-Then we'll align to the `C` version of the sequence:
+
+## Read alignment
+
+In cases of a minimum total Hamming distance tie, Trycycler will align the reads to each possibility and choose the option with the highest total read alignment score. Read alignment scores are calculated using this simple scheme: match score = 1, mismatch penalty = 1, gap open/extension penalty = 1.
+
+Using different chunk #4 as an example, we'll first align reads to the `C` version of the sequence:
 ```
                                                 read 1:       GAAAAGCA-T  score= 6
                                                 read 2:      CGAAAAGCAC   score= 8
@@ -112,6 +108,30 @@ Then we'll align to the `C` version of the sequence:
                                                 read 4: TG-CTCGAAAAGCA    score=10
 ------------------------------------------------------------------------
 GGAGGAGCTTTTTCGCCGCAGTCAACATAGCGTCTGAAAACGTGTATCATAAATCTTGCCTCGAAAACCACT
+                                                                   ↑
 ```
 
-The `G` version got a total read alignment score of 41 and the `C` version got a total read alignment score of 37. 
+And then we'll align reads to the `G` version of the sequence:
+```
+                                                read 1:       GAAAAGCA-T  score= 8
+                                                read 2:      CGAAAAGCAC   score=10
+                                                read 3:  GCCTCG-AAACCACT  score=11
+                                                read 4: TG-CTCGAAAAGCA    score=12
+------------------------------------------------------------------------
+GGAGGAGCTTTTTCGCCGCAGTCAACATAGCGTCTGAAAACGTGTATCATAAATCTTGCCTCGAAAAGCACT
+                                                                   ↑
+```
+
+The `C` version got a total read alignment score of 37 and the `G` version got a total read alignment score of 41. So the `G` variant is in better agreement with the reads and that's the one that Trycycler will choose for the consensus.
+
+
+
+
+
+## Final consensus
+
+Trycycler's final consensus sequence is simply the sequence which includes the chosen option for each different chunk. In this case, it is:
+```
+GGAGGAGCTTTTTCGCCGCAGTCAACATAGCGTCTGAAAACGTGTATCATAAATCTTGCCTCGAAAAGCACT
+```
+In this case, the final consensus is different from (and hopefully better than) each of the five original sequences in the MSA.
