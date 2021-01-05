@@ -98,7 +98,7 @@ Uh oh – we've got a tie! The minimum total Hamming distance rules out `A`, but
 
 ## Read alignment
 
-In cases of a minimum total Hamming distance tie, Trycycler will align the reads to each possibility and choose the option with the highest total read alignment score. Read alignment scores are calculated using this simple scheme: match score = 1, mismatch penalty = 1, gap open/extension penalty = 1.
+In cases of a minimum total Hamming distance tie, Trycycler will align the reads to each possibility and choose the option with the highest total read alignment score. Read alignment scores are calculated using a simple scheme: match score = 1, mismatch penalty = 1, gap open/extension penalty = 1.
 
 Using different chunk #4 as an example, we'll first align reads to the `C` version of the sequence:
 ```
