@@ -23,9 +23,19 @@ For each contig in each of these genomes, if there was an annotated coding seque
 
 The words 'replication initiator/initiation' are clearly common in starting genes, along with related terms like 'repa'. So I manually curated the list of common gene names to include anything that fit this mould and extracted all corresponding gene sequences. This gave me 24512 sequences which would make a good place to start a circular contig.
 
+
+
+
+## Clusters and consensus
+
 I perhaps could have stopped here and simply provided Trycycler with this file to use as starting sequences. However, I saw two downsides. First, there would be a lot of redundancy in that file, with many of those 24512 sequences being nearly identical to others. Second, I wanted to sort these sequences from most-common to least-common, so if Trycycler found two potential starting genes in a contig it could use the more common choice.
 
+To cluster the sequences, I used [minimap2](https://github.com/lh3/minimap2) to find all pairs of sequences with 100% coverage and ≥95% identity. I then did [complete-linkage hierarchical clustering with SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.linkage.html). This produced 7171 clusters which ranged from 1 sequence to 142 sequences. To transform each cluster into a single sequence, I did a multiple sequence alignment with [MUSCLE](https://www.drive5.com/muscle/), built a tree with [FastTree](http://www.microbesonline.org/fasttree/) and did an ancestral state reconstruction with [TreeTime](https://github.com/neherlab/treetime).
+
+The [final file of starting genes](https://github.com/rrwick/Trycycler/blob/master/trycycler/data/starting_genes.fasta) file contains these 7171 ancestral state reconstruction sequences (one per cluster), sorted from most-common to least-common.
 
 
 
-## Generating clusters and consensus sequences
+## Scripts
+
+I haven't included the scripts I used to do this work in the Trycycler repo, as they are pretty clumsy and bespoke. But I'm happy to share them if anyone is actually interested – just let me know!
