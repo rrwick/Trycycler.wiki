@@ -130,7 +130,7 @@ The `C` version got a total read alignment score of 37 and the `G` version got a
 
 ## Final consensus
 
-Trycycler's final consensus sequence is simply the sequence which includes the chosen option for each different chunk. In this case, it is:
+Trycycler's final consensus sequence is simply the sequence which includes the chosen option for each different chunk:
 ```
 GGAGGAGCTTTTTCGCCGCAGTCAACATAGCGTCTGAAAACGTGTATCATAAATCTTGCCTCGAAAAGCACT
 ```
