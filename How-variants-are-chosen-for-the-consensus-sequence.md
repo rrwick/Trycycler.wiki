@@ -79,7 +79,7 @@ Let's do it again on the third point of variation:
 | **`AAA`** |   3   |   0   |   0   |   3   |   1   | **7** |
 | **`ATA`** |   3   |   1   |   1   |   3   |   0   | **8** |
 
-For this variant, `AAA` is the preferred option. This case is a bit more complex than the previous two, because we couldn't come to the same conclusion by just choosing the most common option. Both `AAA` and `GGG` tie as most common, but minimum total Hamming distance favours `AAA` because it's closer to the `ATA` option.
+For this variant, `AAA` is the preferred option. Unlike the previous two cases, we couldn't come to the same conclusion by just choosing the most common option. Both `AAA` and `GGG` tie as most common (two instances), but minimum total Hamming distance favours `AAA` because it's closer to the `ATA` option.
 
 
 #### Different chunk #4
