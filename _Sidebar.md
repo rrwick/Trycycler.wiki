@@ -15,6 +15,7 @@
 * Implementation details
   * [[How read subsampling works]]
   * [[How circularisation repair works]]
+  * [[Starting sequences for circular replicons]]
   * [[How multiple sequence alignment partitioning works]]
 * [[FAQ and miscellaneous tips]]
 * [[Guide to bacterial genome assembly]] (choose your own adventure)
