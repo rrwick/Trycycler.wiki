@@ -12,6 +12,7 @@
 * [Do I need to use multiple different assemblers for Trycycler's input?](#do-i-need-to-use-multiple-different-assemblers-for-trycycler's-input)
 * [What about Canu?](#what-about-canu)
 * [Manually fixing overlap](#manually-fixing-overlap)
+* [Identifying contamination](#identifying-contamination)
 * [Should I polish my sequences with Racon before using Medaka?](#should-i-polish-my-sequences-with-racon-before-using-medaka)
 * [Can I run Medaka before Trycycler?](#can-i-run-medaka-before-trycycler)
 * [What about PacBio reads?](#what-about-pacbio-reads)
@@ -179,6 +180,19 @@ Relative sequence lengths:
   D_bctg00000001: 1.014  1.009  1.005  1.000  1.020
   E_Utg1:         0.994  0.990  0.985  0.981  1.000
 ```
+
+
+
+## Identifying contamination
+
+Unfortunately, contamination can happen, and this means that your input assemblies might contain contigs which originated from a different genome. I most often see this occur with cross-barcode contamination, where a contig in one assembly belongs to a different genome from the same multiplexed sequencing run.
+
+There is no quick-and-easy way to decide whether a cluster is real or contamination, but I can offer some tips:
+* Look at the read depth: lower-than-expected depth is a red flag. For example, if the chromosome in your genome has a depth of 200× and you also have a cluster of short sequences that are 40× (i.e. only one-fifth the chromosomal depth), then I would be suspicious of that shorter cluster.
+* Use [BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi) or a tool like [Kraken2](https://ccb.jhu.edu/software/kraken2/) to classify the contigs in your clusters. If you see an odd mismatch, that could be a red flag. But keep in mind that some plasmids have a broad host range and therefore can't be classified to the species level.
+* Compare suspicious contigs to other genomes that were multiplexed on the same sequencing run. If there is strong cross-barcode similarity and you didn't expect the two genomes to be closely related, that's a red flag.
+
+Here's an example to put it all together. Imagine that you have a cluster in a _Salmonella_ genome that is made up of small contigs (~10 kbp). These contigs are low depth (lower than the _Salmonella_ chromosome), and when you BLAST them, they look like a _Streptococcus_ plasmid. It turns out that a _Streptococcus_ genome was also part of the same sequencing run, and your cluster is very close match to one of its plasmids. All of this evidence adds up to tell you that the contig is cross-barcode contamination and should be deleted.
 
 
 
