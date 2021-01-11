@@ -192,7 +192,7 @@ There is no quick-and-easy way to decide whether a cluster is real or contaminat
 * Use [BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi) or a tool like [Kraken2](https://ccb.jhu.edu/software/kraken2/) to classify the contigs in your clusters. If you see an odd mismatch, that could be a red flag. But keep in mind that some plasmids have a broad host range and therefore can't be classified to the species level.
 * Compare suspicious contigs to other genomes that were multiplexed on the same sequencing run. If there is strong cross-barcode similarity and you didn't expect the two genomes to be closely related, that's a red flag.
 
-Here's an example to put it all together. Imagine that you have a cluster in a _Salmonella_ genome that is made up of small contigs (~10 kbp). These contigs are low depth (lower than the _Salmonella_ chromosome), and when you BLAST them, they look like a _Staphylococcus_ plasmid. It turns out that a _Staphylococcus_ genome was also part of the same sequencing run, and your cluster is very close match to one of its plasmids. All of this evidence adds up to tell you that the contig is cross-barcode contamination and should be deleted.
+Here's an example to put it all together. Imagine that you have a cluster in a _Salmonella_ genome that is made up of small contigs (~10 kbp). These contigs are low depth (lower than the _Salmonella_ chromosome), and when you BLAST them, they look like a _Staphylococcus_ plasmid. It turns out that a _Staphylococcus_ genome was also part of the same sequencing run, and your cluster is a very close match to one of its plasmids. All of this evidence adds up to tell you that the contig is cross-barcode contamination and should be deleted.
 
 
 
