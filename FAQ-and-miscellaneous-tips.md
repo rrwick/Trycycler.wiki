@@ -9,7 +9,7 @@
 * [Will Trycycler help to assemble a _part_ of a eukaryote genome?](#will-trycycler-help-to-assemble-a-_part_-of-a-eukaryote-genome)
 * [What's with the name?](#what's-with-the-name)
 * [Should I use Unicycler or Trycycler to assemble my bacterial genome?](#should-i-use-unicycler-or-trycycler-to-assemble-my-bacterial-genome)
-* [Do I need to use multiple different assemblers for Trycycler's input?](#do-i-need-to-use-multiple-different-assemblers-for-trycycler's-input)
+* [Do I need to use multiple different assemblers for Trycycler's input?](#do-i-need-to-use-multiple-different-assemblers-for-trycyclers-input)
 * [What about Canu?](#what-about-canu)
 * [Manually fixing overlap](#manually-fixing-overlap)
 * [Identifying contamination](#identifying-contamination)
