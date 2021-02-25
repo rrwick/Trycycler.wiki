@@ -16,7 +16,7 @@ Ready to begin? [Start at step 1](#1-input-reads).
 What type of reads do you have?
 * Short reads (Illumina) only. [Go to 2](#2-short-read-qc).
 * Long reads (Oxford Nanopore or PacBio) only. [Go to 7](#7-long-read-qc).
-* Both short and long reads (hybrid). [Go to 16](#16-long-read-and-short-read-qc).
+* Both short and long reads (hybrid). [Go to 15](#15-long-read-and-short-read-qc).
 
 I don't have any experience with [BGI reads](https://www.bgi.com/global/resources/sequencing-platforms), but I'm told they are qualitatively similar to Illumina reads, so treat them as such in this guide. If you have BGI read assembly experience, please shoot me an email and share your knowledge!
 
@@ -157,33 +157,16 @@ With long reads, you will probably be able to get a complete assembly: one conti
 Another thing to keep in mind: long reads have higher error rates than short reads, and since these errors aren't completely random, some can persist into the final assembly. So don't expect a 100% accurate assembly with long reads alone, though in many cases you can get pretty close. This applies to both Oxford Nanopore and PacBio reads, though PacBio can probably provide higher assembly accuracy.
 
 With that out of the way, which of the following best applies to you?
-* Computational performance is extremely important, more so than assembly accuracy. You have a lot of assemblies to do and want them done fast! [Go to 9.](#9-shasta-assembly)
-* Computational performance is important but you still want decent assemblies. [Go to 10.](#10-raven-assembly)
-* Assembly accuracy is important to you. You're willing to accept a slower assembly if it's more accurate. [Go to 11.](#11-flye-assembly)
-* You want the most accurate possible assembly and are willing to spend time and effort to get it. [Go to 12.](#12-trycycler-assembly)
+* Computational performance is important. You have a lot of assemblies to do and want them done fast! [Go to 9.](#9-raven-assembly)
+* Assembly accuracy is important. You're willing to accept a slower assembly if it's more accurate. [Go to 10.](#10-flye-assembly)
+* You want the most accurate possible assembly and are willing to spend time and effort to get it. [Go to 11.](#11-trycycler-assembly)
 
 <br>
 
 
 
 
-## 9: Shasta assembly
-
-Of all the [long-read assemblers that I've tested](https://f1000research.com/articles/8-2138), [Shasta](https://github.com/chanzuckerberg/shasta) was by far the fastest and also had the lowest RAM usage. It's not the most accurate, but if you just need a quick-and-dirty assembly, it's a good choice! You can run it like this:
-
-```bash
-gunzip -c long.fastq.gz > long.fastq  # Shasta can't directly take gzipped reads as input
-shasta --input long.fastq --assemblyDirectory shasta_assembly --threads 16
-```
-
-Since you chose computational performance over accuracy, I'm going to assume that you're not interested in post-assembly polishing steps. So you're now finished! __THE END__
-
-<br>
-
-
-
-
-## 10: Raven assembly
+## 9: Raven assembly
 
 [Raven](https://github.com/lbcb-sci/raven) is not as fast as Shasta, but it's still pretty fast, and it usually produces better assemblies. [In my tests](https://f1000research.com/articles/8-2138) it was also very reliable and robust. You can run it like this:
 
@@ -198,7 +181,7 @@ Since you chose computational performance over accuracy, I'm going to assume tha
 
 
 
-## 11: Flye assembly
+## 10: Flye assembly
 
 While there are many different metrics with which one can evaluate [long-read assemblers](https://f1000research.com/articles/8-2138), [Flye](https://github.com/fenderglass/Flye) is an overall strong performer. Its main downside is that you'll need a bit more computational resources than you would for other assemblers. 32 GB of RAM and 1 hour should be sufficient for most read sets.
 
@@ -211,42 +194,42 @@ Flye's `--plasmids` option enables a nice feature which tries to recover small p
 
 When your Flye assembly is done:
 * If sequence accuracy is not particularly important to your analyses, then a Flye assembly is probably enough and you're finished! __THE END__
-* But polishing can significantly improve accuracy, so if that sounds appealing to you, [go to 13](#13-long-read-polishing).
+* But polishing can significantly improve accuracy, so if that sounds appealing to you, [go to 12](#12-long-read-polishing).
 
 <br>
 
 
 
 
-## 12: Trycycler assembly
+## 11: Trycycler assembly
 
 Running [Trycycler](https://github.com/rrwick/Trycycler) is more involved than other approaches, but it can yield the best assemblies. (Disclaimer: it's my own tool so I may be biased :smile:) It also allows you to clearly see whether or not your read set is sufficient for a reliable assembly (via the [[clustering step|Clustering-contigs]]). I won't say more about it here – you are on the Trycycler wiki after all, so read more about it on the other pages!
 
 When your Trycycler assembly is done:
 * If sequence accuracy is not particularly important to your analyses, then a Trycycler assembly is probably enough and you're finished! __THE END__
-* But polishing can significantly improve accuracy, so if that sounds appealing to you, [go to 13](#13-long-read-polishing).
+* But polishing can significantly improve accuracy, so if that sounds appealing to you, [go to 12](#12-long-read-polishing).
 
 <br>
 
 
 
 
-## 13: Long-read polishing
+## 12: Long-read polishing
 
 Long-read polishing can significantly improve sequence accuracy, and since long reads can span most repeats, long-read polishing can make repeats just as accurate as non-repetitive sequences. If you have a hybrid read set (both short and long reads), I recommend you do long-read polishing first and short-read polishing second.
 
 [Racon](https://github.com/isovic/racon) is a platform-agnostic tool which can work with both Oxford Nanopore and PacBio reads. However, I've found that it's not usually necessary – most long-read assemblers produce sufficiently accurate sequence all by themselves. And some ([Raven](https://github.com/lbcb-sci/raven) and [Miniasm/Minipolish](https://github.com/rrwick/Minipolish)) have Racon integrated into their pipeline.
 
 I therefore think it's appropriate to jump right to the platform-specific polishers:
-* If you have Oxford Nanopore reads, [go to 14.](#14-medaka)
-* If you have PacBio reads, [go to 15.](#15-pacbio-polishing)
+* If you have Oxford Nanopore reads, [go to 13.](#13-medaka)
+* If you have PacBio reads, [go to 14.](#14-pacbio-polishing)
 
 <br>
 
 
 
 
-## 14: Medaka
+## 13: Medaka
 
 [Medaka](https://github.com/nanoporetech/medaka) is Oxford Nanopore's polishing tool, and it seems to work very well for cleaning up a Nanopore-only assembly. Conveniently, it operates on FASTQ reads and so does not require raw data. It's also pretty fast!
 
@@ -261,41 +244,41 @@ Some things to keep in mind:
 
 After Medaka is done:
 * If you only have long reads for your genome, then you're finished! __THE END__
-* If you also have short reads (i.e. you're doing a hybrid assembly), then [go to 21](#21-pilon-polishing).
+* If you also have short reads (i.e. you're doing a hybrid assembly), then [go to 20](#20-pilon-polishing).
 
 <br>
 
 
 
 
-## 15: PacBio polishing
+## 14: PacBio polishing
 
 If you have older CLR PacBio reads (single-pass reads with lower accuracy), then you should use Arrow to polish your assembly. Arrow is PacBio's polishing algorithm, and you can run it via the [GCpp tool](https://github.com/PacificBiosciences/gcpp). I must confess that I have less experience with PacBio than Oxford Nanopore, but when I last used Arrow it gave very good sequence accuracy. However, it does require the raw read data (not FASTQ reads) which makes it more cumbersome to run.
 
 If you have newer [HiFi PacBio reads](https://www.pacb.com/smrt-science/smrt-sequencing/hifi-reads-for-highly-accurate-long-read-sequencing), then polishing at this step is probably not necessary. That's because your PacBio platform has already run an Arrow-like algorithm on the individual reads (which are themselves consensus sequences). So consider your assembly already polished!
 
 * If you only have long reads for your genome, then you're finished! __THE END__
-* If you also have short reads (i.e. you're doing a hybrid assembly), then [go to 21](#21-pilon-polishing).
+* If you also have short reads (i.e. you're doing a hybrid assembly), then [go to 20](#20-pilon-polishing).
 
 <br>
 
 
 
 
-## 16: Long-read and short-read QC
+## 15: Long-read and short-read QC
 
 Congratulations on having a hybrid read set – it bodes well for getting a genome assembly that is both accurate and complete! Before continuing, you should do some light QC on your reads. I won't repeat myself, so look back to [step 2 for short-read QC](#2-short-read-qc) and [step 7 for long-read QC](#7-long-read-qc).
 
 One other thing to keep in mind: your short and long reads should be consistent with each other – i.e. they should be sampling from the exact same genome. See the [hybrid read set mismatch appendix](#appendix-hybrid-read-set-mismatch) for more about this.
 
-[Go to 17.](#17-read-set-depths)
+[Go to 16.](#16-read-set-depths)
 
 <br>
 
 
 
 
-## 17: Read set depths
+## 16: Read set depths
 
 The best hybrid assembly approach will depend on the depths of your read sets. To calculate these values, you'll need to know the approximate genome size: depth = (bases in reads) / (bases in genome). For example, if your genome is 4 Mbp and you have 600 Mbp of reads, then your read depth is 150×.
 
@@ -305,16 +288,16 @@ Here are some arbitrary depth ranges we can use:
 * deep: >100×
 
 Which of the following best applies to you?
-* Your short-read set is deep but your long-read set is shallow. [Go to 18.](#18-unicycler-hybrid-assembly)
-* Your long-read set is deep. [Go to 19.](#19-long-read-first-hybrid-assembly)
-* Neither your short-read nor long-read sets are deep. [Go to 20.](#20-shallow-reads)
+* Your short-read set is deep but your long-read set is shallow. [Go to 17.](#17-unicycler-hybrid-assembly)
+* Your long-read set is deep. [Go to 18.](#18-long-read-first-hybrid-assembly)
+* Neither your short-read nor long-read sets are deep. [Go to 19.](#19-shallow-reads)
 
 <br>
 
 
 
 
-## 18: Unicycler hybrid assembly
+## 17: Unicycler hybrid assembly
 
 [Unicycler](https://github.com/rrwick/Unicycler) is getting a bit long in the tooth, but its hybrid assembly approach is still appropriate for cases where long reads are limited ([[read more on Trycycler's FAQ|FAQ-and-miscellaneous-tips#should-i-use-unicycler-or-trycycler-to-assemble-my-bacterial-genome]]).
 
@@ -334,7 +317,7 @@ Since Unicycler runs Pilon as part of its pipeline, it should not be necessary t
 
 
 
-## 19: Long-read-first hybrid assembly
+## 18: Long-read-first hybrid assembly
 
 Deep long reads allow for a long-read-first approach to hybrid assembly, which is my preference. You should be able to get a very nice genome sequence! You'll be doing a long-read-only assembly followed by [Pilon-polishing](https://github.com/broadinstitute/pilon).
 
@@ -345,16 +328,16 @@ Deep long reads allow for a long-read-first approach to hybrid assembly, which i
 
 
 
-## 20: Shallow reads
+## 19: Shallow reads
 
-If both your short-read and long-read sets are shallow, then you're in a tough spot! Getting a nice assembly might not be easy. I would recommend trying both Unicycler's short-read-first approach ([step 18](#18-unicycler-assembly)) and a long-read-first approach ([step 19](19-long-read-first-hybrid-assembly)). Then compare the two resulting assemblies to see which looks better. Good luck!
+If both your short-read and long-read sets are shallow, then you're in a tough spot! Getting a nice assembly might not be easy. I would recommend trying both Unicycler's short-read-first approach ([step 17](#17-unicycler-assembly)) and a long-read-first approach ([step 19](19-long-read-first-hybrid-assembly)). Then compare the two resulting assemblies to see which looks better. Good luck!
 
 <br>
 
 
 
 
-## 21: Pilon polishing
+## 20: Pilon polishing
 
 [Pilon](https://github.com/broadinstitute/pilon) is a tool for polishing a genome assembly using short-read alignments. It can clean up most of the errors in a genome which remain after long-read assembly/polishing. I have described how to use Pilon elsewhere in Trycycler's wiki, so follow the instructions there: [[Polishing after Trycycler|Polishing-after-Trycycler#pilon]].
 
@@ -366,18 +349,18 @@ If all goes well during your long-read-first hybrid assembly, these occasional e
 
 After Pilon polishing:
 * If you don't care about small plasmids (or if you happen to know that your genome doesn't contain small plasmids), then you're finished! __THE END__
-* If small plasmids are important to you, [go to 22.](#22-small-plasmid-recovery)
+* If small plasmids are important to you, [go to 21.](#21-small-plasmid-recovery)
 
 <br>
 
 
 
 
-## 22: Small-plasmid recovery
+## 21: Small-plasmid recovery
 
 Small plasmids can sometimes be underrepresented in long-read sets, especially if your read lengths are long and you used a ligation-based sample prep (read more about this in the [appendix below](#long-read-sequencing)). This means that your assembled genome could be missing one or more small plasmids if you've done a long-read-first hybrid assembly.
 
-To solve this problem, I'd recommend you do a Unicycler hybrid assembly (see [step 18](#18-unicycler-hybrid-assembly)) of your genome. See if any small plasmids appear in the Unicycler assembly that aren't in your long-read-first assembly. If so, manually copy them over and then you're finished! __THE END__
+To solve this problem, I'd recommend you do a Unicycler hybrid assembly (see [step 17](#17-unicycler-hybrid-assembly)) of your genome. See if any small plasmids appear in the Unicycler assembly that aren't in your long-read-first assembly. If so, manually copy them over and then you're finished! __THE END__
 
 
 
@@ -482,4 +465,3 @@ There are many aspects of bacterial whole-genome assembly where I have little to
 * [Mate pair sequencing](https://sapac.illumina.com/science/technology/next-generation-sequencing/mate-pair-sequencing.html) where Illumina reads are produced from long-insert libraries, providing more information for assembly. While this seems common for big eukaryote genomes, I haven't encountered it for microbial genomes.
 
 If you've used any of these for bacterial whole-genome sequencing and assembly, I'd be very keen to hear your experiences. And if you spot any unknown unknowns, let me know about them too! I can then update this guide accordingly.
-
