@@ -1,4 +1,31 @@
-Install Trycycler using [pip](https://pypi.org/project/pip), either from a local copy:
+## Installing with conda
+
+If you like using [conda](https://docs.conda.io/en/latest/) to manage your software, there is a [Trycycler conda recipe](https://github.com/bioconda/bioconda-recipes/blob/master/recipes/trycycler/meta.yaml) you can use. This has the advantage of taking care of Trycycler's [[software requirements]] for you. Brief disclaimer: I didn't create that recipe myself nor am I very savvy with conda, so I make no guarantees here!
+
+Before you begin, you'll need to make sure that you have added both `bioconda` and `conda-forge` channels. Run `conda config --show channels` and ensure that these are on your list. If not, [add them](https://bioconda.github.io/user/install.html#set-up-channels).
+
+You can then create an environment for Trycycler:
+```bash
+conda create --name trycycler
+```
+Activate it:
+```bash
+conda activate trycycler
+```
+And install:
+```
+conda install trycycler
+```
+
+That's it! Just remember that you'll need to activate your environment (via `conda activate trycycler`) before running Trycycler.
+
+
+
+## Installing with pip
+
+If you prefer to install/manage your software without conda, then you can install Trycycler via [pip](https://pypi.org/project/pip) instead.
+
+You can install Trycycler from a local copy:
 ```bash
 git clone https://github.com/rrwick/Trycycler.git
 pip3 install ./Trycycler
@@ -10,7 +37,6 @@ Or directly from GitHub:
 pip3 install git+https://github.com/rrwick/Trycycler.git
 trycycler --help
 ```
-
 
 Note that this will only install Trycycler itself and the Python packages it needs ([Edlib](https://github.com/Martinsos/edlib/tree/master/bindings/python), [NumPy](http://www.numpy.org/) and [SciPy](https://www.scipy.org/)). It will _not_ install the external tools that Trycycler requires. For those, please look at the [[Software requirements]] page.
 
