@@ -1,6 +1,6 @@
 ## Installing with conda
 
-If you like using [conda](https://docs.conda.io/en/latest/) to manage your software, there is a [Trycycler conda recipe](https://github.com/bioconda/bioconda-recipes/blob/master/recipes/trycycler/meta.yaml) you can use. This has the advantage of taking care of Trycycler's [[software requirements]] for you. Brief disclaimer: I didn't create that recipe myself nor am I very savvy with conda, so I make no guarantees here!
+If you like using [conda](https://docs.conda.io/en/latest/) to manage your software, there is a [Trycycler conda recipe](https://github.com/bioconda/bioconda-recipes/blob/master/recipes/trycycler/meta.yaml) you can use. This has the advantage of taking care of Trycycler's [[software requirements]] for you. Brief disclaimer: I didn't create that recipe myself nor am I very savvy with conda, so I make no guarantees!
 
 Before you begin, you'll need to make sure that you have added both `bioconda` and `conda-forge` channels. Run `conda config --show channels` and ensure that these are on your list. If not, [add them](https://bioconda.github.io/user/install.html#set-up-channels).
 
