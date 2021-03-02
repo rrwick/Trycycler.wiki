@@ -13,7 +13,7 @@ Activate it:
 conda activate trycycler
 ```
 And install:
-```
+```bash
 conda install trycycler
 ```
 
@@ -50,7 +50,7 @@ If one of the above commands works for you, then you're done! If not, read on.
 If you are installing Trycycler on a system that isn't yours (e.g. a shared server), you might encounter a permission error when running pip. For example: `Could not install packages due to an EnvironmentError: [Errno 13] Permission denied`. In this case, you might want to consider having an administrator install it for you. This is a good option if other users of the system also need to use Trycycler.
 
 Alternatively, if you just want to install Trycycler for yourself, you can add `--user` to the pip command:
-```
+```bash
 pip3 install --user git+https://github.com/rrwick/Trycycler.git
 ```
 This will install Trycycler in your home directory (probably `~/.local/`) where special permissions are not required. [More information here.](https://packaging.python.org/tutorials/installing-packages/#installing-to-the-user-site)
@@ -69,7 +69,7 @@ Above, I used the `pip3` command to ensure that the installation is done with Py
 It may be that you simply have to use `pip` instead of `pip3`. But do make sure that your pip is for Python 3 and not Python 2 by running `pip --version`. Its output should end with something like `(python 3.6)`.
 
 Your installation command would then look like this:
-```
+```bash
 pip install git+https://github.com/rrwick/Trycycler.git
 ```
 
@@ -79,7 +79,7 @@ pip install git+https://github.com/rrwick/Trycycler.git
 If you don't have `pip3` and you can't use `pip` (e.g. because your `pip` is for Python 2), then you can try using the slightly more verbose `python3 -m pip` instead.
 
 Your installation command would then look like this:
-```
+```bash
 python3 -m pip install git+https://github.com/rrwick/Trycycler.git
 ```
 
@@ -99,12 +99,12 @@ Trycycler requires the [Edlib](https://github.com/Martinsos/edlib/tree/master/bi
 ### Installing GCC on Linux
 
 If you are using [Ubuntu](https://ubuntu.com/) (or a related distribution), then you can use the [apt package manager](https://wiki.debian.org/Apt) to get things set up:
-```
+```bash
 sudo apt install build-essential
 ```
 
 If you are using [CentOS](https://www.centos.org/) (or a related distribution), then this command should do the trick:
-```
+```bash
 sudo yum groupinstall "Development Tools"
 ```
 
