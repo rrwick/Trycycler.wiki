@@ -1,6 +1,9 @@
-Trycycler runs on macOS and Linux. It requires [Python](https://www.python.org/) 3.6 or later. To install Trycycler you'll need [pip](https://pypi.org/project/pip/) and [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). It also uses a few Python packages ([Edlib](https://github.com/Martinsos/edlib/tree/master/bindings/python), [NumPy](http://www.numpy.org/) and [SciPy](https://www.scipy.org/)) but these should be taken care of by the [[installation process|Installation]].
+Trycycler runs on macOS and Linux. It requires [Python](https://www.python.org/) 3.6 or later. It also uses a few Python packages ([Edlib](https://github.com/Martinsos/edlib/tree/master/bindings/python), [NumPy](http://www.numpy.org/) and [SciPy](https://www.scipy.org/)) but these should be taken care of by the [[installation process|Installation]].
 
-Note that if you choose to [[install Trycycler via conda|Installation#installing-with-conda]], then these external dependencies should be taken care by conda, so don't worry about installing them yourself.
+There are two general ways you can go about installing Trycycler:
+* Via conda. This has the advantage of taking care of external software dependencies for you, so if you want to go down this road, you can skip ahead to [[Installing with conda|Installation#installing-with-conda]] (i.e. you don't need to keep reading this page).
+* Via [pip](https://pypi.org/project/pip/) and [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). If you go down this road, then you'll need to ensure external dependencies are installed before you continue, so read on.
+
 
 
 ## External tool dependencies
