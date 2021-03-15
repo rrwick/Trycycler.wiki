@@ -1,4 +1,4 @@
-A circular replicon doesn't have a first base, so a contig for this replicon could really start anywhere. However, it's nice to have consistent conventions for starting points, as it makes it easier to compare different genomes. The [starting_genes.fasta](https://github.com/rrwick/Trycycler/blob/master/trycycler/data/starting_genes.fasta) file contains the sequences Trycycler will preferentially use to start a circular replicon, and this page describes how I made that file.
+A circular replicon doesn't have a first base, so a contig for this replicon could really start anywhere. However, it's nice to have consistent conventions for starting points, as it makes it easier to compare different genomes. The [starting_genes.fasta](https://github.com/rrwick/Trycycler/blob/main/trycycler/data/starting_genes.fasta) file contains the sequences Trycycler will preferentially use to start a circular replicon, and this page describes how I made that file.
 
 
 
@@ -35,7 +35,7 @@ I perhaps could have stopped here and simply provided Trycycler with this file t
 
 To cluster the sequences, I used [minimap2](https://github.com/lh3/minimap2) to find all pairs of sequences with 100% coverage and ≥95% identity. I then did [complete-linkage hierarchical clustering with SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.linkage.html). This produced 7171 clusters which ranged from 1 sequence to 142 sequences. To transform each cluster into a single sequence, I did a multiple sequence alignment with [MUSCLE](https://www.drive5.com/muscle/), built a tree with [FastTree](http://www.microbesonline.org/fasttree/) and did an ancestral state reconstruction with [TreeTime](https://github.com/neherlab/treetime).
 
-The [final file of starting genes](https://github.com/rrwick/Trycycler/blob/master/trycycler/data/starting_genes.fasta) file contains these 7171 ancestral state reconstruction sequences (one per cluster), sorted from most-common to least-common.
+The [final file of starting genes](https://github.com/rrwick/Trycycler/blob/main/trycycler/data/starting_genes.fasta) file contains these 7171 ancestral state reconstruction sequences (one per cluster), sorted from most-common to least-common.
 
 
 
