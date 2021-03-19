@@ -15,6 +15,7 @@ In brief, the steps involved in getting a Trycycler consensus assembly are:
   * `trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_002`
   * `trycycler reconcile --reads reads.fastq --cluster_dir trycycler/cluster_003`
   * For these commands to complete, it may be necessary to [[delete or repair|Reconciling-contigs#manual-intervention]] some of the cluster sequences.
+  * If any clusters are not reconciling well, you can use `trycycler dotplot` to visualise how the sequences relate to each other, which can inform any interventions you need to take.
 * Run Trycycler MSA on each of the clusters:
   * `trycycler msa --cluster_dir trycycler/cluster_001`
   * `trycycler msa --cluster_dir trycycler/cluster_002`
