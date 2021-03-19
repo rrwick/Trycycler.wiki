@@ -108,12 +108,16 @@ If this happens, you have two options. If one sequence in particular is causing 
 
 ## Dotplots
 
-You can run Trycycler dotplot on any problematic clusters to visualise the relationship between the sequence. For example:
+You can optionally run Trycycler dotplot on any problematic clusters to visualise the relationship between the sequences. For example:
 ```
 trycycler dotplot --cluster_dir trycycler/cluster_002
 ```
 
-This will create an image file (`dotplots.png`) in the cluster directory with a [dotplot](https://en.wikipedia.org/wiki/Dot_plot_(bioinformatics)) for all pairwise combinations of sequences.
+This will create an image file (`dotplots.png`) in the cluster directory with a [dotplot](https://en.wikipedia.org/wiki/Dot_plot_(bioinformatics)) for all pairwise combinations of sequences. For example:
+
+<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/dotplots.png" alt="Trycycler" width="50%"></p>
+
+In the above example (taken from cluster 2 of the good [[demo dataset|Demo datasets]]), you can see that most of the sequences are in very nice agreement with each other. They have shifted start positions relative to each other, but that's expected for contigs of a circular sequence. One of the contigs (E_contig_2) is on the opposite strand as the others, but that too is normal. Sequence D_contig_2, however, is a problem! It contains two entire copies of the same sequence, visible in the dotplot with itself and the dotplots with other sequences. It will need to be excluded or trimmed in order for reconciliation to succeed.
 
 
 ## Ideal number of contigs
