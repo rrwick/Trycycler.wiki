@@ -106,6 +106,16 @@ Trycycler reconcile performs a global alignment between all pairs of final seque
 If this happens, you have two options. If one sequence in particular is causing the problem, it is probably best to delete that sequence and run Trycycler reconcile again. This is especially true if you have a good number of input contigs (e.g. six or more). Alternatively, if a large number of sequences are failing and/or you don't have very many input contigs, you can decrease the `--min_identity` and increase the `--max_indel_size` parameters to make Trycycler reconcile's final check more tolerant.
 
 
+## Dotplots
+
+You can run Trycycler dotplot on any problematic clusters to visualise the relationship between the sequence. For example:
+```
+trycycler dotplot --cluster_dir trycycler/cluster_002
+```
+
+This will create an image file (`dotplots.png`) in the cluster directory with a [dotplot](https://en.wikipedia.org/wiki/Dot_plot_(bioinformatics)) for all pairwise combinations of sequences.
+
+
 ## Ideal number of contigs
 
 You should aim to have around four to eight contigs left after running Trycycler reconcile. Less than that (two or three) will not provide as many variants for the next steps and may affect your consensus sequence quality. More than that (nine or more) is fine but probably won't be of any extra benefit.
