@@ -5,7 +5,7 @@ Assuming your long reads are from an [Oxford Nanopore](https://nanoporetech.com)
 The commands could look something like this, using a Bash loop to run Medaka on each cluster:
 ```bash
 for c in trycycler/cluster_*; do
-    medaka_consensus -i "$c"/4_reads.fastq -d "$c"/7_final_consensus.fasta -o "$c"/medaka -m r941_min_high_g360 -t 12
+    medaka_consensus -i "$c"/4_reads.fastq -d "$c"/7_final_consensus.fasta -o "$c"/medaka -m r941_min_sup_g507 -t 12
     mv "$c"/medaka/consensus.fasta "$c"/8_medaka.fasta
     rm -r "$c"/medaka "$c"/*.fai "$c"/*.mmi  # clean up
 done
