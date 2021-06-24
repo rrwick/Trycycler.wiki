@@ -63,7 +63,7 @@ For a very accurate and reproducible assembly, I would recommend [SKESA](https:/
 skesa --reads short_1.fastq.gz,short_2.fastq.gz --cores 16 --memory 64 > skesa_assembly.fasta
 ```
 
-I don't think SKESA can simultaneously take paired and unpaired reads, so we didn't use the `short_u.fastq.gz` here. But it should only contain a tiny fraction of your total reads, so no big loss.
+I don't think SKESA can simultaneously take paired and unpaired reads, so we didn't use the `short_u.fastq.gz` here. But that file should only contain a tiny fraction of your total reads, so no big loss.
 
 One thing to keep in mind is that SKESA can leave out a bit of sequence around tough-to-assemble parts of the genome. This is because it would rather give you no sequence than incorrect sequence. Your assembly can therefore have some gaps and some of the genome's _k_-mers may not be present in the assembly.
 
