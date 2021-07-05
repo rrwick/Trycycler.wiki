@@ -230,4 +230,4 @@ It's worth noting that I haven't personally encountered a situation where it was
 
 ## How do I cite Trycycler?
 
-[Wick RR, Judd LM, Cerdeira LT, Hawkey J, Méric G, Vezina B, Wyres KL, Wyres KL, Holt KE. Trycycler: consensus long-read assemblies for bacterial genomes. bioRxiv. 2021. doi:10.1101/2021.07.04.451066.](https://www.biorxiv.org/content/10.1101/2021.07.04.451066v1)
+[Wick RR, Judd LM, Cerdeira LT, Hawkey J, Méric G, Vezina B, Wyres KL, Holt KE. Trycycler: consensus long-read assemblies for bacterial genomes. bioRxiv. 2021. doi:10.1101/2021.07.04.451066.](https://www.biorxiv.org/content/10.1101/2021.07.04.451066v1)
