@@ -230,4 +230,4 @@ It's worth noting that I haven't personally encountered a situation where it was
 
 ## How do I cite Trycycler?
 
-There isn't a paper describing Trycycler yet, but it's coming! In the meantime, you can cite the Trycycler code using this Zenodo DOI: [10.5281/zenodo.3965017](http://doi.org/10.5281/zenodo.3965017).
+[Wick RR, Judd LM, Cerdeira LT, Hawkey J, Méric G, Vezina B, Wyres KL, Wyres KL, Holt KE. Trycycler: consensus long-read assemblies for bacterial genomes. bioRxiv. 2021. doi:10.1101/2021.07.04.451066.](https://www.biorxiv.org/content/10.1101/2021.07.04.451066v1)
