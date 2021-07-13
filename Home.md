@@ -40,3 +40,6 @@ Are you new to Trycycler and interested in trying it out? If so, you'll first ne
 After that, I'd recommend that you read the documentation for [[How to run Trycycler]] and look at the [[Illustrated pipeline overview]]. Since running Trycycler often involves manual intervention and judgement calls, it is useful to have a good understanding of how it works. Don't worry – nothing about Trycycler's approach is particularly complicated!
 
 Finally, I'd suggest that you practise using Trycycler on the provided [[Demo datasets]]. I've included my analysis of those datasets (commands, outputs and interventions) so you can attempt a Trycycler assembly and then compare your results to mine.
+
+If you want to read more or need to cite Trycycler, here is its corresponding manuscript:
+[Wick RR, Judd LM, Cerdeira LT, Hawkey J, Méric G, Vezina B, Wyres KL, Holt KE. Trycycler: consensus long-read assemblies for bacterial genomes. bioRxiv. 2021. doi:10.1101/2021.07.04.451066.](https://www.biorxiv.org/content/10.1101/2021.07.04.451066v1)
