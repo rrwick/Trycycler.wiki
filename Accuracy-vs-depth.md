@@ -26,15 +26,28 @@ Lots of interesting things to note:
 * The accuracy of Flye assemblies maxed out at ~Q35.5, and it reached this accuracy at a depth of ~50×. I.e. very high read depths did not improve Flye assembly accuracy.
 * The accuracy of Flye+Medaka assemblies maxed out at ~Q46, and it reached this accuracy at a depth of ~250×. So very high depths _are_ beneficial when polishing with Medaka.
 * I was impressed by Medaka's performance: given sufficient read depth, it could fix about 90% of the errors in a Flye assembly. Also, Medaka only ever made an assembly better, never worse, even at low read depths.
-* Some of the assemblies (about 7% of the total) fell considerably below the main curve. These were cases where there was a medium-scale misassembly, e.g. a 500 bp mistake.
+* Some of the assemblies fell considerably below the main curve. This occurred in about 5–10% of the assemblies, depending on where you draw the line. These were cases with a medium-scale misassembly, e.g. a 500 bp mistake, large enough to significantly impact the overall qscore.
 
+Another way I like to look at accuracy is the worst-100-bp identity, i.e. the minimum identity from a 100-bp sliding window over the assembly-to-reference alignment. This shows how bad an assembly is at its worst point, allowing one to distinguish assemblies which are uniformly good from those with local problems/misassemblies. Here are those values plotted:
 
+<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/accuracy_worst_100bp_flye.png" alt="Worst-100-bp results: Flye" width="80%"></p>
+
+Things to note:
+* Assemblies with a worst-100-bp identity over 90% are pretty good. Those from 80–90% are mediocre. And anything below 80% is pretty bad.
+* Flye assemblies span the entire range of worst-100-bp identities. Medaka assemblies, in contrast, tend to cluster at the top or the bottom.
+* This shows that Medaka can reliably fix not-too-big errors in a Flye assembly. E.g. Medaka can probably fix a 15-bp deletion (which would result in worst-100-bp identity of 85%). But if the error is too large (e.g. a 500-bp deletion), then Medaka cannot fix it.
 
 
 ### Trycycler and Trycycler+Medaka
 
-
 I also wanted to test Trycycler in a similar manner, but Trycycler assemblies take a bit more work – unlike Flye assemblies, they can't be fully automated. I therefore did not assemble all 400 read subsets with Trycycler! Instead, I only performed 15 Trycycler assemblies, ranging from 36× to 400× depth. These were then polished with Medaka and assessed the same way as the Flye assemblies.
+
+Here are the same plots shown above, now with Trycycler and Trycycler+Medaka points added:
+
+<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/accuracy_qscore_all.png" alt="Qscore results: all" width="80%"></p>
+
+<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/accuracy_worst_100bp_all.png" alt="Worst-100-bp results: all" width="80%"></p>
+
 
 
 ## Conclusions
