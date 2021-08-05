@@ -22,26 +22,26 @@ Here are the results, with accuracy plotted as [Phred qscores](https://en.wikipe
 <p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/accuracy_qscore_flye.png" alt="Qscore results: Flye" width="80%"></p>
 
 Lots of interesting things to note:
-* Flye was an incredibly reliable assembler! It only failed to produce a complete chromosomal contig when read depth was ~10× or less. I'm sure this was helped by the big read N50 and the relative simplicity of the genome (it had no large repeats), but it reinforces my opinion that Flye is the best assembler for bacterial genomes.
-* The accuracy of Flye assemblies maxed out at ~Q35.5, and it reached this accuracy at a depth of ~50×. I.e. very high read depths did not improve Flye assembly accuracy.
+* Flye was an incredibly reliable assembler! It only failed to produce a complete chromosomal contig when read depth was ~10× or less. I'm sure this was helped by the large read N50 and the relative simplicity of the genome (it had no large repeats), but it reinforces my opinion that Flye is the best assembler for bacterial genomes.
+* The accuracy of Flye assemblies maxed out at ~Q35.5, and it reached this accuracy at a depth of ~50×. So very high read depths did not improve Flye assembly accuracy.
 * The accuracy of Flye+Medaka assemblies maxed out at ~Q46, and it reached this accuracy at a depth of ~250×. So very high depths _are_ beneficial when polishing with Medaka.
 * I was impressed by Medaka's performance: given sufficient read depth, it could fix about 90% of the errors in a Flye assembly. Also, Medaka only ever made an assembly better, never worse, even at low read depths.
-* Some of the assemblies fell considerably below the main curve. This occurred in about 5–10% of the assemblies, depending on where you draw the line. These were cases with a medium-scale misassembly, e.g. a 500 bp mistake, large enough to significantly impact the overall qscore.
+* Some of the assemblies fell considerably below the main curve. This occurred in about 5–10% of the assemblies, depending on where you draw the line. These assemblies had larger-scale errors, significantly impacting their overall qscore.
 
 Another way I like to look at accuracy is the worst-100-bp identity, i.e. the minimum identity from a 100-bp sliding window over the assembly-to-reference alignment. This shows how bad an assembly is at its worst point, allowing one to distinguish assemblies which are uniformly good from those with local problems/misassemblies. Here are those values plotted:
 
 <p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/accuracy_worst_100bp_flye.png" alt="Worst-100-bp results: Flye" width="80%"></p>
 
 Things to note:
-* Assemblies with a worst-100-bp identity over 90% are pretty good. Those from 80–90% are mediocre. And anything below 80% is pretty bad.
+* Assemblies with a worst-100-bp identity over 90% are pretty good. Those from 80–90% are mediocre. And anything below 80% is bad.
 * Flye assemblies span the entire range of worst-100-bp identities. Medaka assemblies, in contrast, tend to cluster at the top or the bottom.
 * This shows that Medaka can reliably fix not-too-big errors in a Flye assembly. E.g. Medaka can probably fix a 15-bp deletion (which would result in worst-100-bp identity of 85%). But if the error is too large (e.g. a 500-bp deletion), then Medaka cannot fix it.
-* High depth assemblies seem to suffer from low worst-100-bp identities at about the same rate as lower depth assemblies. I.e. increased read depth does not protect against medium-to-large scale assembly errors.
+* High depth assemblies suffer from poor worst-100-bp identities at about the same rate as lower depth assemblies. I.e. increased read depth does not protect against medium-to-large scale assembly errors.
 
 
 ### Trycycler and Trycycler+Medaka
 
-I also wanted to test Trycycler in a similar manner, but Trycycler assemblies take a bit more work – unlike Flye assemblies, they can't be fully automated. I therefore did not assemble all 400 read subsets with Trycycler! Instead, I only performed 15 Trycycler assemblies (following the [[How to run Trycycler]] instructions), ranging from 36× to 400× depth. These were then polished with Medaka and assessed the same way as the Flye assemblies.
+I also wanted to test Trycycler in a similar manner, but Trycycler assemblies take a bit more work – unlike Flye assemblies, they are not fully automated. I did not have the time to assemble all 400 read subsets with Trycycler! Instead, I only performed 15 Trycycler assemblies (following the [[How to run Trycycler]] instructions), ranging from 36× to 400× depth. These were then polished with Medaka and assessed in the same way as the Flye assemblies.
 
 Here are the same plots shown above, now with Trycycler and Trycycler+Medaka points added:
 
@@ -50,7 +50,7 @@ Here are the same plots shown above, now with Trycycler and Trycycler+Medaka poi
 <p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/accuracy_worst_100bp_all.png" alt="Worst-100-bp results: all" width="80%"></p>
 
 Interesting things:
-* Trycycler gave a huge accuracy boost over Flye: about ~Q39 vs ~Q35.5. This equates to about half the total number of errors. This is because of the multi-assembler input of Trycycler. If I produce Trycycler assemblies using only Flye as input (instead of the Flye, Miniasm+Minipolish and Raven mix that I used), this boost goes away.
+* Trycycler gave a huge accuracy boost over Flye: ~Q39 vs ~Q35.5. This equates to about half the total number of errors. This is because of the multi-assembler input of Trycycler. If I produce Trycycler assemblies using only Flye as input (instead of the Flye, Miniasm+Minipolish and Raven mix that I used), this boost goes away.
 * Trycycler+Medaka assemblies don't have much of an accuracy advantage over a good Flye+Medaka assembly. I.e. assuming there isn't a big error which Medaka can't fix, a Medaka-polished assembly is equivalently good whether the input was from Flye or Trycycler.
 * Trycycler assemblies reliably have a very good worst-100-bp identity. This is one of the main things Trycycler was designed to do, so I was happy to see this result!
 
