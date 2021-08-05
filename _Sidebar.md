@@ -21,3 +21,4 @@
 * [[FAQ and miscellaneous tips]]
 * Other pages
   * [[Guide to bacterial genome assembly]] (choose your own adventure)
+  * [[Accuracy vs depth]]
