@@ -72,3 +72,21 @@ This mini-study only looked at sequence accuracy in a bacterial chromosome, but 
 
 
 ## Appendix: sequence heterogeneity
+
+This mini-study also ended up demonstrating a frustrating challenge that sometimes interferes with bacterial whole-genome assembly: heterogeneity. Sometimes there is not _one_ correct underlying genome but rather a mixture of multiple underlying genomes. When this happens, the 'correct' assembly becomes ambiguous.
+
+The genome I used here suffered from this problem. It had a 297 bp region which was flipped around! Sometimes the genome looked like this:
+```
+leading-sequence -> flippy-297-bp-sequence -> trailing-sequence
+```
+And sometimes it looked like this:
+```
+leading-sequence -> reverse-complement-of-flippy-297-bp-sequence -> trailing-sequence
+```
+I'm not sure if this sequence flipped once early in the growth of the colony or whether it was actively switching back and forth. There is no doubt some interesting underlying biology!
+
+Since the long reads contained a mixture of these two variants, assemblers understandably got confused. They usually produced an assembly with either one version or the other, but sometimes produced an assembly that was a muddled mixture of the two. Trycycler does not necessarily fix problems like this, as it assumes you are assembling a single unambiguous genome.
+
+For this mini-study, I dodged the problem by ignoring any sequencing errors in a 1 kbp window centred on this flippy sequence. But I'm haunted by the fact that complications of this type are difficult to spot. I only caught it in this genome because I was doing an in-depth analysis and noticed that errors tended to cluster in one particular region.
+
+I'm not sure what the 'real' solution is for problems like these, but I suspect it will come from metagenomics. Metagenome assembly is hard because it has to deal with the possibility of strain mixtures, and you can think of sequence heterogeneity in an isolate as being a type of strain mixture. So perhaps we should be treating _every_ genome as if it's a metagenome. I look forward to seeing what the future holds for long-read metagenome assembly.
