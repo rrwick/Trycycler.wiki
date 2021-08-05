@@ -1,7 +1,6 @@
+## Introduction
+
 This page shows the results of a mini-study I did examining the effect of Nanopore read depth on sequence accuracy. It should help with the common question of 'How deep should I sequence?'
-
-
-## Introduction and methods
 
 The inspiration for this mini-study was a particularly deep Nanopore sequencing run we ([the Holt Lab](https://holtlab.net/)) did on a _Klebsiella_ isolate. The resulting reads were long (N50 of ~40 kbp) and deep (about 800×), and therefore provided a nice opportunity to test the effect of sequencing depth on assembly accuracy. I first produced a polished reference assembly for this genome using all available Nanopore and Illumina reads. This went well (with one complication, see [the appendix](#appendix-sequence-heterogeneity)), and I treated this reference assembly as 100% accurate.
 
