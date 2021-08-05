@@ -1,9 +1,9 @@
-This page shows the results of a mini study I did examining the effect of Nanopore read depth on sequence accuracy. It should help with the common question of 'How deep should I sequence?'
+This page shows the results of a mini-study I did examining the effect of Nanopore read depth on sequence accuracy. It should help with the common question of 'How deep should I sequence?'
 
 
 ## Introduction and methods
 
-The inspiration for this study was a particularly deep Nanopore sequencing run we ([the Holt Lab](https://holtlab.net/)) did on a _Klebsiella_ isolate. The resulting reads were long (N50 of ~40 kbp) and deep (about 800×), and therefore provided a nice opportunity to test the effect of sequencing depth on assembly accuracy. I first produced a polished reference assembly for this genome using all available Nanopore and Illumina reads. This went well (with one complication, see [the appendix](#appendix-sequence-heterogeneity)), and I treated this reference assembly as 100% accurate.
+The inspiration for this mini-study was a particularly deep Nanopore sequencing run we ([the Holt Lab](https://holtlab.net/)) did on a _Klebsiella_ isolate. The resulting reads were long (N50 of ~40 kbp) and deep (about 800×), and therefore provided a nice opportunity to test the effect of sequencing depth on assembly accuracy. I first produced a polished reference assembly for this genome using all available Nanopore and Illumina reads. This went well (with one complication, see [the appendix](#appendix-sequence-heterogeneity)), and I treated this reference assembly as 100% accurate.
 
 
 
@@ -36,11 +36,12 @@ Things to note:
 * Assemblies with a worst-100-bp identity over 90% are pretty good. Those from 80–90% are mediocre. And anything below 80% is pretty bad.
 * Flye assemblies span the entire range of worst-100-bp identities. Medaka assemblies, in contrast, tend to cluster at the top or the bottom.
 * This shows that Medaka can reliably fix not-too-big errors in a Flye assembly. E.g. Medaka can probably fix a 15-bp deletion (which would result in worst-100-bp identity of 85%). But if the error is too large (e.g. a 500-bp deletion), then Medaka cannot fix it.
+* High depth assemblies seem to suffer from low worst-100-bp identities at about the same rate as lower depth assemblies. I.e. increased read depth does not protect against medium-to-large scale assembly errors.
 
 
 ### Trycycler and Trycycler+Medaka
 
-I also wanted to test Trycycler in a similar manner, but Trycycler assemblies take a bit more work – unlike Flye assemblies, they can't be fully automated. I therefore did not assemble all 400 read subsets with Trycycler! Instead, I only performed 15 Trycycler assemblies, ranging from 36× to 400× depth. These were then polished with Medaka and assessed the same way as the Flye assemblies.
+I also wanted to test Trycycler in a similar manner, but Trycycler assemblies take a bit more work – unlike Flye assemblies, they can't be fully automated. I therefore did not assemble all 400 read subsets with Trycycler! Instead, I only performed 15 Trycycler assemblies (following the [[How to run Trycycler]] instructions), ranging from 36× to 400× depth. These were then polished with Medaka and assessed the same way as the Flye assemblies.
 
 Here are the same plots shown above, now with Trycycler and Trycycler+Medaka points added:
 
@@ -48,9 +49,25 @@ Here are the same plots shown above, now with Trycycler and Trycycler+Medaka poi
 
 <p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/accuracy_worst_100bp_all.png" alt="Worst-100-bp results: all" width="80%"></p>
 
+Interesting things:
+* Trycycler gave a huge accuracy boost over Flye: about ~Q39 vs ~Q35.5. This equates to about half the total number of errors. This is because of the multi-assembler input of Trycycler. If I produce Trycycler assemblies using only Flye as input (instead of the Flye, Miniasm+Minipolish and Raven mix that I used), this boost goes away.
+* Trycycler+Medaka assemblies don't have much of an accuracy advantage over a good Flye+Medaka assembly. I.e. assuming there isn't a big error which Medaka can't fix, a Medaka-polished assembly is equivalently good whether the input was from Flye or Trycycler.
+* Trycycler assemblies reliably have a very good worst-100-bp identity. This is one of the main things Trycycler was designed to do, so I was happy to see this result!
+
 
 
 ## Conclusions
+
+Here are the main conclusions I draw from this mini-study:
+* Anything less than 10× Nanopore read depth will probably not assemble well.
+* From 10× to 25× depth, a completed assembly may be possible, provided your read length is good enough. But the accuracy won't be great.
+* 25× or more depth is probably enough to give you a decent assembly, but 50× is better.
+* Running Medaka on a Nanopore assembly is always a good idea!
+* If you want to maximise the accuracy of your Nanopore assembly, then up to 250× depth might be beneficial. You'll need to run Medaka to see these benefits.
+* Flye assemblies are usually pretty good, but they can suffer from medium-to-large scale errors, even when read depth is high. Medaka can fix these errors if they aren't too big, but larger errors are not fixed by Medaka.
+* Trycycler reduces the chance that there will be a medium-to-large scale error in the assembly. Flye assemblies seem to have a 5–10% chance of producing an error too large for Medaka to fix, but this chance is much lower in a Trycycler assembly (it occurred in none of the 15 Trycycler assemblies I did).
+
+This mini-study only looked at sequence accuracy in a bacterial chromosome, but there are other reasons Trycycler can be beneficial. It can help guard against the inclusion of spurious contigs and the exclusion of genuine replicons. It can also let you subjectively see how assemblable your read set is, i.e. whether or not you need longer/deeper/better reads. So I recommend that for long-read bacterial genome assembly, you should use Flye when you need an automated assembly and Trycycler when you need the best possible assembly.
 
 
 
