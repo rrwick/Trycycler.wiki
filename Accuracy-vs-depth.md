@@ -2,7 +2,7 @@
 
 This page shows the results of a mini-study I did examining the effect of Nanopore read depth on sequence accuracy. It should help with the common question of 'How deep should I sequence?'
 
-The inspiration for this mini-study was a particularly deep whole-genome Nanopore R9.4.1 sequencing run we ([the Holt Lab](https://holtlab.net/), in particular [Louise](https://twitter.com/JuddLmj) and [Kelly](https://twitter.com/KelWyres)) did on a _Klebsiella_ isolate. The resulting reads were long (N50 of ~40 kbp) and very deep (about 800×), and therefore provided a nice opportunity to experiment with assemblies of varying depth.
+The inspiration for this mini-study was a particularly deep whole-genome Nanopore sequencing run we ([the Holt Lab](https://holtlab.net/), in particular [Louise](https://twitter.com/JuddLmj) and [Kelly](https://twitter.com/KelWyres)) did on a _Klebsiella_ isolate. The resulting reads were long (N50 of ~40 kbp) and very deep (about 800×), and therefore provided a nice opportunity to experiment with assemblies of varying depth.
 
 Note that this analysis did not aim to study assembly completeness, i.e. how likely you are to get your chromosome assembled into a single contig. That would be depend on read depth, read length and the length of repeats in the genome. Instead, the focus here is only on sequence accuracy, i.e. the rate of errors in the assembled sequence. Assuming your reads are long enough (longer than the longest repeat in the genome), then sequence accuracy should depend only on read depth.
 
@@ -11,9 +11,9 @@ Note that this analysis did not aim to study assembly completeness, i.e. how lik
 ## Methods and results
 
 ### Flye and Flye+Medaka
-I first produced a polished reference assembly for this genome using all available Nanopore and Illumina reads. This went well (with one complication, see [the appendix](#appendix-sequence-heterogeneity)), and I treated this reference assembly as 100% accurate.
+The Nanopore reads were from an R9.4.1 flow cell, and I basecalled them with Guppy v5.0.7 using the super accuracy model. I produced a reference assembly for this genome using all available Nanopore reads and then polishing it up with Illumina reads from the same isolate. This went well (with one complication, see [the appendix](#appendix-sequence-heterogeneity)), and I treated this reference assembly as 100% accurate.
 
-I then used [seqtk](https://github.com/lh3/seqtk) to produce 400 random subsamples of my reads with depth ranging from 0× to 400× (uniformly distributed on a square-root scale). Each read subset was assembled with [Flye](https://github.com/fenderglass/Flye), the chromosome was extracted and rotated to a consistent starting position, and then the assembly was polished with [Medaka](https://github.com/nanoporetech/medaka). For each assembly (both before and after Medaka polishing), I did a global alignment to my reference chromosome and quantified the accuracy using [BLAST identity](https://lh3.github.io/2018/11/25/on-the-definition-of-sequence-identity).
+I then used [seqtk](https://github.com/lh3/seqtk) to produce 400 random subsamples of my reads with depth ranging from 0× to 400× (uniformly distributed on a square-root scale). Each read subset was assembled with [Flye v2.8.3](https://github.com/fenderglass/Flye), the chromosome was extracted and rotated to a consistent starting position, and then the assembly was polished with [Medaka v1.4.1](https://github.com/nanoporetech/medaka). For each assembly (both before and after Medaka polishing), I did a global alignment to my reference chromosome and quantified the accuracy using [BLAST identity](https://lh3.github.io/2018/11/25/on-the-definition-of-sequence-identity).
 
 Here are the results, with accuracy plotted as [Phred qscores](https://en.wikipedia.org/wiki/Phred_quality_score):
 
