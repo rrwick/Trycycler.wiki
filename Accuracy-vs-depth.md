@@ -4,9 +4,7 @@ This page shows the results of a mini-study I did examining the effect of Nanopo
 
 The inspiration for this mini-study was a particularly deep whole-genome Nanopore sequencing run we ([the Holt Lab](https://holtlab.net/), in particular [Louise](https://twitter.com/JuddLmj) and [Kelly](https://twitter.com/KelWyres)) did on a _Klebsiella_ isolate. The resulting reads were long (N50 of ~40 kbp) and very deep (about 800×), and therefore provided a nice opportunity to experiment with assemblies of varying depth.
 
-
-
-
+Note that this analysis did not aim to study assembly completeness, i.e. how likely you are to get your chromosome assembled into a single contig. That would be depend on read depth, read length and the length of repeats in the genome. Instead, the focus here is only on sequence accuracy, i.e. the rate of errors in the assembled sequence. Assuming your reads are long enough (longer than the longest repeat in the genome), then sequence accuracy should depend only on read depth.
 
 
 
@@ -22,7 +20,7 @@ Here are the results, with accuracy plotted as [Phred qscores](https://en.wikipe
 <p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/accuracy_qscore_flye.png" alt="Qscore results: Flye" width="80%"></p>
 
 Lots of interesting things to note:
-* Flye was an incredibly reliable assembler! It only failed to produce a complete chromosomal contig when read depth was ~10× or less. I'm sure this was helped by the large read N50 and the relative simplicity of the genome (it had no large repeats), but it reinforces my opinion that Flye is the best assembler for bacterial genomes.
+* Flye was an incredibly reliable assembler! It only failed to produce a complete chromosomal contig when read depth was ~10× or less. I'm sure this was helped by the large read N50 and the relative simplicity of the genome (it had no big repeats), but it reinforces my opinion that Flye is the best assembler for bacterial genomes.
 * The accuracy of Flye assemblies maxed out at ~Q35.5, and it reached this accuracy at a depth of ~50×. So very high read depths did not improve Flye assembly accuracy.
 * The accuracy of Flye+Medaka assemblies maxed out at ~Q46, and it reached this accuracy at a depth of ~250×. So very high depths _are_ beneficial when polishing with Medaka.
 * I was impressed by Medaka's performance: given sufficient read depth, it could fix about 90% of the errors in a Flye assembly. Also, Medaka only ever made an assembly better, never worse, even at low read depths.
@@ -36,7 +34,7 @@ Things to note:
 * Assemblies with a worst-100-bp identity over 90% are pretty good. Those from 80–90% are mediocre. And anything below 80% is bad.
 * Flye assemblies span the entire range of worst-100-bp identities. Medaka assemblies, in contrast, tend to cluster at the top or the bottom.
 * This shows that Medaka can reliably fix not-too-big errors in a Flye assembly. E.g. Medaka can probably fix a 15-bp deletion (which would result in worst-100-bp identity of 85%). But if the error is too large (e.g. a 500-bp deletion), then Medaka cannot fix it.
-* High depth assemblies suffer from poor worst-100-bp identities at about the same rate as lower depth assemblies. I.e. increased read depth does not protect against medium-to-large scale assembly errors.
+* High depth assemblies suffer from poor worst-100-bp identities at about the same rate as lower depth assemblies. So increased read depth does not protect against medium-to-large scale assembly errors.
 
 
 ### Trycycler and Trycycler+Medaka
