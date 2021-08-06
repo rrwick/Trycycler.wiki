@@ -2,7 +2,7 @@
 
 This page shows the results of a mini-study I did examining the effect of Nanopore read depth on sequence accuracy. It should help with the common question of 'How deep should I sequence?'
 
-The inspiration for this mini-study was a particularly deep whole-genome Nanopore sequencing run we ([the Holt Lab](https://holtlab.net/), in particular [Louise](https://twitter.com/JuddLmj) and [Kelly](https://twitter.com/KelWyres)) did on a _Klebsiella_ isolate. The resulting reads were long (N50 of ~40 kbp) and very deep (about 800×), and therefore provided a nice opportunity to experiment with assemblies of varying depth.
+The inspiration for this mini-study was a particularly deep whole-genome Nanopore R9.4.1 sequencing run we ([the Holt Lab](https://holtlab.net/), in particular [Louise](https://twitter.com/JuddLmj) and [Kelly](https://twitter.com/KelWyres)) did on a _Klebsiella_ isolate. The resulting reads were long (N50 of ~40 kbp) and very deep (about 800×), and therefore provided a nice opportunity to experiment with assemblies of varying depth.
 
 Note that this analysis did not aim to study assembly completeness, i.e. how likely you are to get your chromosome assembled into a single contig. That would be depend on read depth, read length and the length of repeats in the genome. Instead, the focus here is only on sequence accuracy, i.e. the rate of errors in the assembled sequence. Assuming your reads are long enough (longer than the longest repeat in the genome), then sequence accuracy should depend only on read depth.
 
