@@ -39,7 +39,7 @@ Things to note:
 
 ### Trycycler and Trycycler+Medaka
 
-I also wanted to test Trycycler in a similar manner, but Trycycler assemblies take a bit more work – unlike Flye assemblies, they are not fully automated. I did not have the time to assemble all 400 read subsets with Trycycler! Instead, I only performed 15 Trycycler assemblies (following the [[How to run Trycycler]] instructions), ranging from 36× to 400× depth. These were then polished with Medaka and assessed in the same way as the Flye assemblies.
+I also wanted to test Trycycler in a similar manner, but Trycycler assemblies take a bit more work – unlike Flye assemblies, they are not fully automated. I did not have the time to assemble all 400 read subsets with Trycycler! Instead, I performed 15 Trycycler assemblies (following the [[How to run Trycycler]] instructions), ranging from 36× to 400× depth. These were then polished with Medaka and assessed in the same way as the Flye assemblies.
 
 Here are the same plots shown above, now with Trycycler and Trycycler+Medaka points added:
 
@@ -48,7 +48,7 @@ Here are the same plots shown above, now with Trycycler and Trycycler+Medaka poi
 <p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/accuracy_worst_100bp_all.png" alt="Worst-100-bp results: all" width="80%"></p>
 
 Interesting things:
-* Trycycler gave a huge accuracy boost over Flye: ~Q39 vs ~Q35.5. This equates to about half the total number of errors. This is because of the multi-assembler input used by Trycycler (Flye, Miniasm+Minipolish and Raven, see [[Generating assemblies]]). If I produce Trycycler assemblies using only Flye assemblies as input, this boost goes away.
+* Trycycler gave a huge accuracy boost over Flye: ~Q39 vs ~Q35.5. This equates to about half the total number of errors. This is because of the multi-assembler input used by Trycycler (Flye, Miniasm+Minipolish and Raven, see [[Generating assemblies]]). I tried making a couple Trycycler assemblies using only Flye assemblies as input, and this boost went away.
 * Trycycler+Medaka assemblies don't have much of an accuracy advantage over a good Flye+Medaka assembly. I.e. assuming there isn't a big error which Medaka can't fix, a Medaka-polished assembly is equivalently good whether the input was from Flye or Trycycler.
 * Trycycler assemblies reliably have a very good worst-100-bp identity. This is one of the main things Trycycler was designed to do, so I was happy to see this result!
 
@@ -62,8 +62,8 @@ Here are the main conclusions I draw from this mini-study:
 * 25× or more depth is probably enough to give you a decent assembly, but 50× is better.
 * Running Medaka on a Nanopore assembly is always a good idea!
 * If you want to maximise the accuracy of your Medaka-polished Nanopore assembly, then up to 250× depth might be beneficial.
-* Flye assemblies are usually pretty good, but they can suffer from medium-to-large scale errors, even when read depth is high. Medaka can fix these errors if they aren't too big, but larger errors are not fixed by Medaka.
-* Trycycler helps to avoid medium-to-large scale errors in the assembly. Flye assemblies had a 5–10% chance of producing an error too large for Medaka to fix, but this chance seems much lower in a Trycycler assembly (it occurred in none of the 15 Trycycler assemblies I did).
+* Flye assemblies are usually pretty good, but they can suffer from larger-scale errors, even when read depth is high. Medaka can fix these errors if they aren't too big.
+* Trycycler helps to avoid larger-scale errors in the assembly. Flye assemblies had a 5–10% chance of producing an error too large for Medaka to fix, but this chance was much lower in Trycycler assemblies (it occurred in none of the 15 Trycycler assemblies I did).
 
 This mini-study only looked at sequence accuracy in a bacterial chromosome, but there are other reasons Trycycler can be beneficial. It can help guard against the inclusion of spurious contigs and the exclusion of genuine replicons. It can also let you subjectively see how assemblable your read set is, i.e. whether or not you need longer/deeper/better reads. So I recommend that you use Trycycler whenever you need the best possible long-read bacterial genome assembly. In less important cases or when you need a fully automated assembly, Flye is a good choice.
 
@@ -71,7 +71,7 @@ This mini-study only looked at sequence accuracy in a bacterial chromosome, but 
 
 ## Appendix: sequence heterogeneity
 
-This mini-study also demonstrated a frustrating challenge that can interfere with bacterial whole-genome assembly: heterogeneity. Sometimes there is not _one_ correct underlying genome but a mixture of multiple underlying genomes. When this happens, the 'correct' assembly can be ambiguous.
+This mini-study also demonstrated a frustrating challenge that can interfere with bacterial whole-genome assembly: heterogeneity. Sometimes there is not one correct underlying genome but a mixture of multiple underlying genomes. When this happens, the 'correct' assembly can be ambiguous.
 
 The genome I used here suffered from this problem. It had a 297 bp 'flippy' sequence. Sometimes the genome looked like this:
 ```
@@ -83,8 +83,8 @@ leading-sequence -> reverse-complement-of-flippy-297-bp-sequence -> trailing-seq
 ```
 I'm not sure if this sequence flipped once early in the growth of the colony or whether it flipped back and forth many times. There is no doubt some interesting underlying biology!
 
-Since the long reads contained a mixture of these two variants, assemblers understandably got confused. They usually produced an assembly with either one version or the other, but sometimes produced an assembly that was a muddled combination of the two. Trycycler sadly does not necessarily fix problems like this, as it assumes you are assembling a single unambiguous genome.
+Since the long reads contained a mixture of these two variants, assemblers and polishers got confused. They usually produced an assembly with either one version or the other, but sometimes produced an assembly that was a muddled combination of the two. Trycycler does not necessarily fix problems like this, as it assumes you are assembling a single unambiguous genome.
 
-For this mini-study, I masked the problem by ignoring any assembly errors in a 1 kbp window centred on this flippy sequence. But I'm bothered by the fact that complications of this type are difficult to spot. I only caught it in this genome because I was doing an in-depth analysis and noticed that errors tended to cluster in one particular region.
+For my analysis, I masked the problem by ignoring any assembly errors in a 1 kbp window centred on this flippy sequence, so the results shown above are not affected. But I'm bothered by the fact that complications of this type are difficult to spot. I only caught it in this genome because I was doing an in-depth analysis and noticed that errors tended to cluster in one particular region.
 
 I'm not sure what the best solution is for problems like these, but I suspect metagenomics can help. Metagenome assembly is hard because it has to deal with the possibility of strain mixtures, and you can think of sequence heterogeneity in an isolate as being a type of strain mixture. So perhaps we should be treating _every_ genome as if it's a metagenome. I look forward to seeing what the future holds for long-read metagenome assembly.
