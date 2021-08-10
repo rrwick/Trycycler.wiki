@@ -56,7 +56,7 @@ Interesting things:
 
 ## Conclusions
 
-This analysis also only used a single genome, and so the specific accuracy values (~Q35.5 for Flye, ~Q39 for Trycycler, ~Q46 for Medaka) may not translate to other genomes. Most of the remaining errors are homopolymer-length errors, and so the number/size of homopolymers in your genome will influence the overall sequence identity you can achieve. But I predict that the shape of the accuracy curves would look similar for other genomes, even if they level off at different identities.
+This analysis also only used a single genome, and the specific accuracy values (~Q35.5 for Flye, ~Q39 for Trycycler, ~Q46 for Medaka) may not translate to other genomes. Most of the remaining errors are homopolymer-length errors, and so the number/size of homopolymers in your genome will influence the overall sequence identity you can achieve. But I predict that the shape of the accuracy curves would look similar for other genomes, even if they level off at different identities. The basecalling model and pore type will also affect identity:  smaller/faster Guppy models (fast or high-acc) would almost certainly give lower identities, and an R10.3 flow cell would almost certainly give higher identities.
 
 Here are the generalisable conclusions I draw from this mini-study:
 * Anything less than 10× Nanopore read depth will probably not assemble well.
