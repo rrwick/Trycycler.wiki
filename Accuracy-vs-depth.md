@@ -4,18 +4,18 @@ This page shows the results of a mini-study I did examining the effect of Nanopo
 
 The inspiration for this was a particularly deep whole-genome Nanopore sequencing run we ([the Holt Lab](https://holtlab.net/), in particular [Louise](https://twitter.com/JuddLmj) and [Kelly](https://twitter.com/KelWyres)) did on a _Klebsiella_ isolate. The resulting reads were long (N50 of ~40 kbp) and very deep (about 800×), and therefore provided a nice opportunity to experiment with assemblies of varying depth.
 
-Note that this analysis did not aim to study assembly completeness, i.e. how likely you are to get your chromosome assembled into a single contig. That would be depend on read depth, read length and the length of repeats in the genome. Instead, the focus here is only on sequence accuracy, i.e. the rate of errors in the assembled sequence. Assuming your reads are long enough (longer than the longest repeat in the genome), then sequence accuracy should depend only on read depth.
+Note that this analysis did not aim to study assembly completeness, i.e. how likely you are to get your chromosome assembled into a single contig. That would depend on read depth, read length and the number/size of repeats in the genome. Instead, the focus here is only on sequence accuracy, i.e. the rate of errors in the assembled sequence. Assuming your reads are long enough (longer than the longest repeat in the genome), then sequence accuracy should depend mainly on read depth.
 
 
 
 ## Methods and results
 
 ### Flye and Flye+Medaka
-The Nanopore reads were from an R9.4.1 flow cell, and I basecalled them with Guppy v5.0.7 using the super accuracy model. I produced a reference assembly for this genome using all available Nanopore reads and then polishing it up with Illumina reads from the same isolate. This went well (with one complication, see [the appendix](#appendix-sequence-heterogeneity)), and I treated this reference assembly as 100% accurate.
+The Nanopore reads were from an R9.4.1 flow cell, and I basecalled them with Guppy v5.0.7 using the super accuracy model. I produced a reference assembly for this genome using all available Nanopore reads and then polished it with Illumina reads from the same isolate. This went well (with one complication, see [the appendix](#appendix-sequence-heterogeneity)), and I treated this reference assembly as 100% accurate.
 
-I then used [seqtk](https://github.com/lh3/seqtk) to produce 400 random subsamples of my reads with depth ranging from 0× to 400× (uniformly distributed on a square-root scale). Each read subset was assembled with [Flye v2.8.3](https://github.com/fenderglass/Flye), the chromosome was extracted and rotated to a consistent starting position, and then the assembly was polished with [Medaka v1.4.1](https://github.com/nanoporetech/medaka). For each assembly (both before and after Medaka polishing), I did a global alignment to my reference chromosome and quantified the accuracy using [BLAST identity](https://lh3.github.io/2018/11/25/on-the-definition-of-sequence-identity).
+I then used [seqtk](https://github.com/lh3/seqtk) to produce 400 random subsamples of my reads with depths ranging from 0× to 400× (uniformly spaced on a square-root scale). Each read subset was assembled with [Flye v2.8.3](https://github.com/fenderglass/Flye), the chromosome was extracted and rotated to a consistent starting position, and then the assembly was polished with [Medaka v1.4.1](https://github.com/nanoporetech/medaka). For each assembly (both before and after Medaka polishing), I did a global alignment to my reference chromosome and quantified the accuracy using [BLAST identity](https://lh3.github.io/2018/11/25/on-the-definition-of-sequence-identity).
 
-Here are the results, with accuracy plotted as [Phred qscores](https://en.wikipedia.org/wiki/Phred_quality_score):
+Here are the results, with accuracy plotted as [qscores](https://en.wikipedia.org/wiki/Phred_quality_score):
 
 <p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/accuracy_qscore_flye.png" alt="Qscore results: Flye" width="80%"></p>
 
@@ -56,18 +56,18 @@ Interesting things:
 
 ## Conclusions
 
-This analysis also only used a single genome, and so the specific accuracy values (~Q35.5 for Flye, ~Q39 for Trycycler, ~Q46 for Medaka) may not translate to other genomes. Most of the remaining errors are homopolymer-length errors, and so the number/size of homopolymers in your genome will influence the overall sequence identity you can achieve. But I would predict that the shape of the accuracy curves would look similar for other genomes, even if they level off at different identities.
+This analysis also only used a single genome, and so the specific accuracy values (~Q35.5 for Flye, ~Q39 for Trycycler, ~Q46 for Medaka) may not translate to other genomes. Most of the remaining errors are homopolymer-length errors, and so the number/size of homopolymers in your genome will influence the overall sequence identity you can achieve. But I predict that the shape of the accuracy curves would look similar for other genomes, even if they level off at different identities.
 
-Here are the general conclusions I draw from this mini-study:
+Here are the generalisable conclusions I draw from this mini-study:
 * Anything less than 10× Nanopore read depth will probably not assemble well.
 * From 10× to 25× depth, a completed assembly may be possible, provided your read length is good enough. But the accuracy won't be great.
-* 25× or more depth is probably enough to give you a decent assembly, again assuming good read lengths. But 50× is better.
+* 25× or more depth is probably enough to give you a decent assembly, again assuming good read length. But 50× is better.
 * Running Medaka on a Nanopore assembly is always a good idea!
 * If you want to maximise the accuracy of your Medaka-polished Nanopore assembly, then up to 250× depth might be beneficial.
 * Flye assemblies are usually pretty good, but they can suffer from larger-scale errors, even when read depth is high. Medaka can fix these errors if they aren't too big.
-* Trycycler seems helps to avoid larger-scale errors in the assembly. Flye assemblies had a 5–10% chance of producing an error too large for Medaka to fix, but it did not occur in any of the 15 Trycycler assemblies.
+* Trycycler helps to avoid larger-scale errors in the assembly. Flye assemblies had a 5–10% chance of producing an error too large for Medaka to fix, but this did not occur in any of the 15 Trycycler assemblies.
 
-This mini-study only looked at sequence accuracy in a bacterial chromosome, but there are other reasons Trycycler can be beneficial. It can help guard against the inclusion of spurious contigs and the exclusion of genuine replicons. It can also let you subjectively see how assemblable your read set is, i.e. whether or not you need longer/deeper/better reads. So I recommend that you use Trycycler whenever you need the best possible long-read bacterial genome assembly. In less important cases or when you need a fully automated assembly, Flye is a good choice.
+This mini-study only looked at sequence accuracy, but Trycycler can be beneficial for other reasons as well. It can help guard against the inclusion of spurious contigs and the exclusion of genuine replicons. It can also let you subjectively see how assemblable your read set is, i.e. whether or not you need longer/deeper/better reads. So I recommend that you use Trycycler whenever you need the best possible long-read bacterial genome assembly. In less important cases or when you need a fully automated assembly, Flye is a good choice.
 
 
 
@@ -83,7 +83,7 @@ And sometimes it looked like this:
 ```
 leading-sequence -> reverse-complement-of-flippy-297-bp-sequence -> trailing-sequence
 ```
-I'm not sure if this sequence flipped once early in the growth of the colony or whether it flipped back and forth many times. There is no doubt some interesting underlying biology!
+I'm not sure if this sequence flipped once early in the bacteria's growth or whether it flipped back and forth many times. There is no doubt some interesting underlying biology!
 
 Since the long reads contained a mixture of these two variants, assemblers and polishers got confused. They usually produced an assembly with either one version or the other, but sometimes produced an assembly that was a muddled combination of the two. Trycycler does not necessarily fix problems like this, as it assumes you are assembling a single unambiguous genome.
 
