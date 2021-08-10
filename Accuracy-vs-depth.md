@@ -56,18 +56,18 @@ Interesting things:
 
 ## Conclusions
 
-Here are the main conclusions I draw from this mini-study:
+This analysis also only used a single genome, and so the specific accuracy values (~Q35.5 for Flye, ~Q39 for Trycycler, ~Q46 for Medaka) may not translate to other genomes. Most of the remaining errors are homopolymer-length errors, and so the number/size of homopolymers in your genome will influence the overall sequence identity you can achieve. But I would predict that the shape of the accuracy curves would look similar for other genomes, even if they level off at different identities.
+
+Here are the general conclusions I draw from this mini-study:
 * Anything less than 10× Nanopore read depth will probably not assemble well.
 * From 10× to 25× depth, a completed assembly may be possible, provided your read length is good enough. But the accuracy won't be great.
-* 25× or more depth is probably enough to give you a decent assembly, but 50× is better.
+* 25× or more depth is probably enough to give you a decent assembly, again assuming good read lengths. But 50× is better.
 * Running Medaka on a Nanopore assembly is always a good idea!
 * If you want to maximise the accuracy of your Medaka-polished Nanopore assembly, then up to 250× depth might be beneficial.
 * Flye assemblies are usually pretty good, but they can suffer from larger-scale errors, even when read depth is high. Medaka can fix these errors if they aren't too big.
-* Trycycler helps to avoid larger-scale errors in the assembly. Flye assemblies had a 5–10% chance of producing an error too large for Medaka to fix, but this chance was much lower in Trycycler assemblies (it occurred in none of the 15 Trycycler assemblies I did).
+* Trycycler seems helps to avoid larger-scale errors in the assembly. Flye assemblies had a 5–10% chance of producing an error too large for Medaka to fix, but it did not occur in any of the 15 Trycycler assemblies.
 
 This mini-study only looked at sequence accuracy in a bacterial chromosome, but there are other reasons Trycycler can be beneficial. It can help guard against the inclusion of spurious contigs and the exclusion of genuine replicons. It can also let you subjectively see how assemblable your read set is, i.e. whether or not you need longer/deeper/better reads. So I recommend that you use Trycycler whenever you need the best possible long-read bacterial genome assembly. In less important cases or when you need a fully automated assembly, Flye is a good choice.
-
-This analysis also only used a single genome, and so the specific accuracy values (~Q35.5 for Flye, ~Q39 for Trycycler, ~Q46 for Medaka) may not translate to other genomes. Most of the remaining errors are homopolymer-length errors, and so the number/size of homopolymers in your genome will influence the overall sequence identity you can achieve. But I would predict that the shape of the accuracy curves would look similar for other genomes, even if they level off at different identities.
 
 
 
