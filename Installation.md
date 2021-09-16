@@ -17,7 +17,7 @@ And install:
 conda install trycycler
 ```
 
-That's it! Just remember that you'll need to activate your environment (via `conda activate trycycler`) before running Trycycler.
+That's it! Just remember that you'll need to activate your environment (via `conda activate trycycler`) before running Trycycler. 
 
 
 
