@@ -79,7 +79,7 @@ miniasm_and_minipolish.sh read_subsets/sample_11.fastq "$threads" > assembly_11.
 raven --threads "$threads" read_subsets/sample_12.fastq > assemblies/assembly_12.fasta && rm raven.cereal
 ```
 
-If all went well, you will now have 12 assemblies in FASTA format (`assembly_00.fasta` to `assembly_11.fasta`) in a directory named `assemblies`. These should all be reasonably similar (they are of the same genome) and you're now ready to run Trycycler to make a consensus assembly!
+If all went well, you will now have 12 assemblies in FASTA format (`assembly_01.fasta` to `assembly_12.fasta`) in a directory named `assemblies`. These should all be reasonably similar (they are of the same genome) and you're now ready to run Trycycler to make a consensus assembly!
 
 Now that you have your input assemblies, you no longer need the subsampled reads and can clean them up:
 ```bash
