@@ -42,4 +42,4 @@ After that, I'd recommend that you read the documentation for [[How to run Trycy
 Finally, I'd suggest that you practise using Trycycler on the provided [[Demo datasets]]. I've included my analysis of those datasets (commands, outputs and interventions) so you can attempt a Trycycler assembly and then compare your results to mine.
 
 If you want to read more or need to cite Trycycler, here is its corresponding manuscript:
-[Wick RR, Judd LM, Cerdeira LT, Hawkey J, Méric G, Vezina B, Wyres KL, Holt KE. Trycycler: consensus long-read assemblies for bacterial genomes. bioRxiv. 2021. doi:10.1101/2021.07.04.451066.](https://www.biorxiv.org/content/10.1101/2021.07.04.451066v1)
+[Wick RR, Judd LM, Cerdeira LT, Hawkey J, Méric G, Vezina B, Wyres KL, Holt KE. Trycycler: consensus long-read assemblies for bacterial genomes. Genome Biology. 2021. doi:10.1186/s13059-021-02483-z.](https://doi.org/10.1186/s13059-021-02483-z)
