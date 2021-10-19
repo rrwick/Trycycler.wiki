@@ -20,14 +20,15 @@ cat trycycler/cluster_*/8_medaka.fasta > trycycler/consensus.fasta
 
 ## Short-read polishing
 
-If you also have Illumina reads, then you could use [Pilon](https://github.com/broadinstitute/pilon) to polish more. The following instructions show how I do Pilon-polishing of a Trycycler assembly.
+If you also have Illumina reads, then you can use short-read polishers to further improve your assembly. The following instructions show how I do short-read polishing of a Trycycler assembly.
 
 #### Software requirements
 
 * [fastp](https://github.com/OpenGene/fastp) for Illumina read QC
-* [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) for Illumina read alignment
+* [BWA](https://github.com/lh3/bwa) for Illumina read alignment
 * [Samtools](http://www.htslib.org/) for BAM processing
-* [Pilon](https://github.com/broadinstitute/pilon) for assembly polishing
+* [Polypolish](https://github.com/rrwick/Polypolish) for assembly polishing
+* [POLCA](https://github.com/alekseyzimin/masurca#polca) for more assembly polishing
 
 
 #### Input files
@@ -41,95 +42,29 @@ If you also have Illumina reads, then you could use [Pilon](https://github.com/b
 ```bash
 fastp --in1 reads_1.fastq.gz --in2 reads_2.fastq.gz --out1 1.fastq.gz --out2 2.fastq.gz --unpaired1 u.fastq.gz --unpaired2 u.fastq.gz
 ```
-This produces three output Illumina read files: `1.fastq.gz` and `2.fastq.gz` (the paired reads) and `u.fastq.gz` (the unpaired reads that were orphaned by the QC process).
+This produces three output Illumina read files: `1.fastq.gz` and `2.fastq.gz` (the paired reads) and `u.fastq.gz` (the unpaired reads that were orphaned by the QC process). The `u.fastq.gz` file should contain very few reads, and so I usually discard it for simplicity. If that's not the case (i.e. if your `u.fastq.gz` file is big) then something might be wrong with your read set!
 
 
-#### Step 2: determine insert size distribution
+#### Step 2: Polypolish
 
-Pilon likes to know whether reads aligned in a proper pair or not, so it's important to give Bowtie2 appropriate [fragment length parameters](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml#bowtie2-options-I).
-
-Paired-end insert sizes (a.k.a. fragment lengths) vary between read sets, so we can do an initial alignment to get an estimate of the typical insert range:
+Check out the [Polypolish](https://github.com/rrwick/Polypolish/wiki) page more info, but here's a short version:
 ```bash
-bowtie2-build consensus.fasta consensus.fasta
-bowtie2 -1 1.fastq.gz -2 2.fastq.gz -x consensus.fasta --fast --threads 16 -I 0 -X 1000 -S insert_size_test.sam
+bwa index consensus.fasta
+bwa mem -t 16 -a consensus.fasta 1.fastq.gz > alignments_1.sam
+bwa mem -t 16 -a consensus.fasta 2.fastq.gz > alignments_2.sam
+polypolish consensus.fasta alignments_1.sam alignments_2.sam > polypolish.fasta
+rm alignments_1.sam alignments_2.sam
 ```
 
-Then open a Python interpreter (run `python3`) and paste in this code to get the 1st and 99th percentiles of the insert size:
-```python
-import math
 
-def get_percentile(sorted_list, percentile):
-    rank = int(math.ceil(percentile / 100.0 * len(sorted_list)))
-    if rank == 0:
-        return sorted_list[0]
-    return sorted_list[rank - 1]
+#### Step 3: POLCA
 
-insert_sizes = []
-with open('insert_size_test.sam', 'rt') as sam:
-    for sam_line in sam:
-        try:
-            sam_parts = sam_line.split('\t')
-            sam_flags = int(sam_parts[1])
-            if sam_flags & 2:  # read mapped in proper pair
-                insert_size = int(sam_parts[8])
-                if insert_size > 0:
-                    insert_sizes.append(insert_size)
-        except (ValueError, IndexError):
-            pass
-
-insert_sizes = sorted(insert_sizes)
-insert_size_1st = get_percentile(insert_sizes, 1.0)
-insert_size_99th = get_percentile(insert_sizes, 99.0)
-print(insert_size_1st, insert_size_99th)
-```
-
-If you're feeling impatient, you can run this Python code before Bowtie2 finishes, and then kill Bowtie2. I.e. you don't need to align _all_ the reads to get a good estimate of the insert size range. Letting it run for a couple minutes is probably enough to get a sufficient number of alignments to work with.
-
-Now that you've got your values, you can clean up:
+Check out the [POLCA](https://github.com/alekseyzimin/masurca#polca) page more info, but here's a short version:
 ```bash
-rm *.bt2 insert_size_test.sam
+polca.sh -a polypolish.fasta -r "1.fastq.gz 2.fastq.gz" -t 16 -m 1G
+mv *.PolcaCorrected.fa polypolish_polca.fasta
 ```
 
-#### Step 3: first round of Pilon polishing
 
-To make it easier to reuse this code, we can set some Bash variables before we start:
-```bash
-before=consensus
-after=round_1
-threads=16      # set to the number of alignment threads you want to use
-insert_min=198  # set to the insert size 1st percentile
-insert_max=663  # set to the insert size 99th percentile
-```
+#### Step 4: (optional) use other polishers
 
-We then perform the read alignments, creating two separate BAMs: one for paired reads and one for unpaired reads:
-```bash
-bowtie2-build "$before".fasta "$before".fasta
-bowtie2 -1 1.fastq.gz -2 2.fastq.gz -x "$before".fasta --threads "$threads" -I "$insert_min" -X "$insert_max" --local --very-sensitive-local | samtools sort > illumina_alignments.bam
-bowtie2 -U u.fastq.gz -x "$before".fasta --threads "$threads" --local --very-sensitive-local | samtools sort > illumina_alignments_u.bam
-samtools index illumina_alignments.bam
-samtools index illumina_alignments_u.bam
-```
-
-We then run Pilon:
-```bash
-pilon --genome "$before".fasta --frags illumina_alignments.bam --unpaired illumina_alignments_u.bam --output "$after" --changes
-```
-
-And clean up:
-```bash
-rm *.bam *.bam.bai *.bt2
-sed -i 's/_pilon//' "$after".fasta  # remove "_pilon" from the FASTA headers
-```
-
-#### Step 4: subsequent rounds of Pilon polishing
-
-You can then do another round of Pilon by changing the `$before` and `$after` variables:
-```bash
-before=round_1
-after=round_2
-```
-And then run the code from step 3 again.
-
-The second round will hopefully produce many fewer changes than the first round (perhaps none at all). You can check this by looking in the `*.changes` file that Pilon makes.
-
-How many rounds of Pilon you run is up to you. You can continue to do polish until Pilon stops making any changes. Assuming your input assembly and read sets are good, this will hopefully happen after just a round or two.
