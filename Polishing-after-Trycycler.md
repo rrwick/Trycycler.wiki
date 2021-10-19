@@ -18,7 +18,7 @@ cat trycycler/cluster_*/8_medaka.fasta > trycycler/consensus.fasta
 ```
 
 
-## Pilon
+## Short-read polishing
 
 If you also have Illumina reads, then you could use [Pilon](https://github.com/broadinstitute/pilon) to polish more. The following instructions show how I do Pilon-polishing of a Trycycler assembly.
 
