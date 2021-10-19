@@ -30,14 +30,14 @@ The following instructions show how I do short-read polishing of a Trycycler ass
 * [fastp](https://github.com/OpenGene/fastp) for Illumina read QC
 * [BWA](https://github.com/lh3/bwa) for Illumina read alignment
 * [Polypolish](https://github.com/rrwick/Polypolish) for assembly polishing
-* [POLCA](https://github.com/alekseyzimin/masurca#polca) for more assembly polishing
+* [MaSuRCA](https://github.com/alekseyzimin/masurca), which includes [POLCA](https://github.com/alekseyzimin/masurca#polca) for more assembly polishing
 * other polishing tools (optional)
 
 
 #### Input files
 
 * `consensus.fasta`: the Trycycler assembly to be polished (post-Medaka if possible). This polishing is done on the entire genome (i.e. not per-cluster).
-* `reads_1.fastq.gz`, `reads_2.fastq.gz`: paired Illumina reads
+* `reads_1.fastq.gz`, `reads_2.fastq.gz`: paired-end Illumina reads
 
 
 #### Step 1: read QC
