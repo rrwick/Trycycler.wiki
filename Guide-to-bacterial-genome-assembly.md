@@ -319,7 +319,7 @@ Since Unicycler runs Pilon as part of its pipeline, it should not be necessary t
 
 ## 18: Long-read-first hybrid assembly
 
-Deep long reads allow for a long-read-first approach to hybrid assembly, which is my preference. You should be able to get a very nice genome sequence! You'll be doing a long-read-only assembly followed by [Pilon-polishing](https://github.com/broadinstitute/pilon).
+Deep long reads allow for a long-read-first approach to hybrid assembly, which is my preference. You should be able to get a very nice genome sequence! You'll be doing a long-read-only assembly followed by short-read polishing.
 
 [Go to 8.](#8-long-read-assembly-priorities)
 
@@ -339,15 +339,11 @@ If both your short-read and long-read sets are shallow, then you're in a tough s
 
 ## 20: Short-read polishing
 
-[Pilon](https://github.com/broadinstitute/pilon) is a tool for polishing a genome assembly using short-read alignments. It can clean up most of the errors in a genome which remain after long-read assembly/polishing. I have described how to use Pilon elsewhere in Trycycler's wiki, so follow the instructions there: [[Polishing after Trycycler|Polishing-after-Trycycler#pilon]].
+Even after long-read polishing, there are still probably some errors in your bacterial genome, mainly homopolymer-length errors. Since Illumina reads don't suffer from the same types of errors, you can use short-read polishing to clean these up and get a very accurate assembly!
 
-What about other short-read polishers? I have done some tests comparing different tools, including Pilon, [POLCA](https://github.com/alekseyzimin/masurca#polca), [NextPolish](https://github.com/Nextomics/NextPolish) and [Racon](https://github.com/lbcb-sci/racon). Pilon remains my favourite, despite being the oldest tool in that list (it first appeared back in 2013). There _might_ be a benefit in also using POLCA (as in alternating rounds of Pilon and POLCA), but it would be a small improvement at best.
+[Polypolish](https://github.com/rrwick/Polypolish) is a tool I've written for this purpose, and I also quite like [POLCA](https://github.com/alekseyzimin/masurca#polca). I've written more about short-read polishing in Trycycler's wiki, so follow the instructions there: [[Polishing after Trycycler|Polishing-after-Trycycler#short-read-polishing]].
 
-If you've looked closely at Pilon, you might have noticed that [v1.23](https://github.com/broadinstitute/pilon/releases) added support for long reads. So you can give Pilon both short-read and long-read alignments for it to polish. However, I don't use this feature in my polishing instructions (I only use short-read alignments to polish). This isn't an oversight – I have just found in my tests that Pilon does better with short reads alone. Using long reads seems to lead to many false negatives (unfixed errors).
-
-Can Pilon-polishing make your genome perfect, i.e. with absolutely no errors? While 'perfect' is a strong word, I think Pilon can get you awfully close! But there is one type of error I know can survive Pilon-polishing: an error in a repeat. For example, consider a sequence which occurs multiple times in the genome and one of those instances contains a long-read assembly error (like a homopolymer length error). When aligning short reads for Pilon polishing, they will preferentially go to the error-free instances of the sequence, leaving the error-containing sequence with no reads. This gives Pilon no information with which to fix the error.
-
-If all goes well during your long-read-first hybrid assembly, these occasional errors in repeats should be the only errors left in your genome. They can be minimised by getting your assembly as good as possible before running Pilon, which is why long-read polishing is important (e.g. Trycyler+Medaka+Pilon should do better than Trycycler+Pilon).
+Can short-read polishing make your genome perfect, i.e. with absolutely no errors? While 'perfect' is a strong word, I think you can get awfully close! The most challenging errors to fix are those in repeats, and they can be minimised by getting your assembly as good as possible before short-read polishing. This is why long-read polishing is important (e.g. Trycyler+Medaka+Polypolish+POLCA should do better than Trycycler+Polypolish+POLCA).
 
 After Pilon polishing:
 * If you don't care about small plasmids (or if you happen to know that your genome doesn't contain small plasmids), then you're finished! __THE END__
