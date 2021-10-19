@@ -345,7 +345,7 @@ Even after long-read polishing, there are still probably some errors in your bac
 
 Can short-read polishing make your genome perfect, i.e. with absolutely no errors? If your read sets were good and there were no complications along the way, then I think this is definitely possible but not guaranteed. The most challenging errors to fix are those in repeats, and they can be minimised by getting your assembly as good as possible before short-read polishing. This is why long-read polishing is important (e.g. Trycyler+Medaka+Polypolish+POLCA should do better than Trycycler+Polypolish+POLCA).
 
-After Pilon polishing:
+After short-read polishing:
 * If you don't care about small plasmids (or if you happen to know that your genome doesn't contain small plasmids), then you're finished! __THE END__
 * If small plasmids are important to you, [go to 21.](#21-small-plasmid-recovery)
 
