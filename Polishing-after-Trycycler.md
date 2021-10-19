@@ -32,6 +32,7 @@ Check out the [Polypolish manuscript](https://www.biorxiv.org/content/10.1101/20
 * [Samtools](http://www.htslib.org/) for BAM processing
 * [Polypolish](https://github.com/rrwick/Polypolish) for assembly polishing
 * [POLCA](https://github.com/alekseyzimin/masurca#polca) for more assembly polishing
+* other polishing tools (optional)
 
 
 #### Input files
