@@ -432,6 +432,8 @@ You have three main options for Oxford Nanopore basecalling:
 * Use the command-line tool [Guppy](https://community.nanoporetech.com/downloads) to basecall your reads. You can sequence on a laptop, move the raw reads to a big computer (ideally with a GPU) and basecall them there. Guppy also has built-in demultiplexing and barcode trimming. This is what I use and what I'd recommend to most people who aren't sequencing on a GPU-accelerated platform.
 * Use an experimental basecaller like [Bonito](https://github.com/nanoporetech/bonito). This might give you higher accuracy reads but will probably be more complicated. Only go this route if you like to experiment or stay on the bleeding edge!
 
+If you're basecalling through MinKNOW or command-line Guppy, you'll be able to choose a balance between speed and accuracy. 'Fast' basecalling models are the quickest but yield less accurate reads. 'High accuracy' or 'hac' model are in the middle. And 'Super' or 'sup' models are slowest but give the highest accuracy reads. Higher accuracy reads also result in a higher accuracy consensus sequence, so it's absolutely worth doing the best basecalling you can! Aim for a super model, if you have the computational resources to pull it off.
+
 Regardless of which option you choose, keep your software up-to-date! Basecalling continues to improve, so you'll want the latest version of your basecaller. If you're analysing older data, it might be worth re-basecalling the reads with a new basecaller version to get better accuracy, so don't delete your raw reads!
 
 <br>
