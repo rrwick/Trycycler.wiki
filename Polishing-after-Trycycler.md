@@ -29,7 +29,6 @@ The following instructions show how I do short-read polishing of a Trycycler ass
 
 * [fastp](https://github.com/OpenGene/fastp) for Illumina read QC
 * [BWA](https://github.com/lh3/bwa) for Illumina read alignment
-* [Samtools](http://www.htslib.org/) for BAM processing
 * [Polypolish](https://github.com/rrwick/Polypolish) for assembly polishing
 * [POLCA](https://github.com/alekseyzimin/masurca#polca) for more assembly polishing
 * other polishing tools (optional)
