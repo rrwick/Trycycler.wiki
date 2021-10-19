@@ -339,7 +339,7 @@ If both your short-read and long-read sets are shallow, then you're in a tough s
 
 ## 20: Short-read polishing
 
-Even after long-read polishing, there are still probably some errors in your bacterial genome, mainly homopolymer-length errors. Since Illumina reads don't suffer from the same types of errors, you can use short-read polishing to clean these up and get a very accurate assembly!
+Even after long-read polishing, there are still probably some errors in your bacterial genome, mainly homopolymer-length errors. Since Illumina reads don't suffer from the same types of errors, you can use short-read polishing to clean these up and get a very accurate assembly.
 
 [Polypolish](https://github.com/rrwick/Polypolish) is a tool I've written for this purpose, and I also quite like [POLCA](https://github.com/alekseyzimin/masurca#polca). I've written more about short-read polishing in Trycycler's wiki, so follow the instructions there: [[Polishing after Trycycler|Polishing-after-Trycycler#short-read-polishing]].
 
