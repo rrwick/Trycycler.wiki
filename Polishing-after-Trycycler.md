@@ -56,7 +56,6 @@ bwa index consensus.fasta
 bwa mem -t 16 -a consensus.fasta 1.fastq.gz > alignments_1.sam
 bwa mem -t 16 -a consensus.fasta 2.fastq.gz > alignments_2.sam
 polypolish consensus.fasta alignments_1.sam alignments_2.sam > polypolish.fasta
-rm alignments_1.sam alignments_2.sam
 ```
 
 
