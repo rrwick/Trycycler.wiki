@@ -45,7 +45,7 @@ The following instructions show how I do short-read polishing of a Trycycler ass
 ```bash
 fastp --in1 reads_1.fastq.gz --in2 reads_2.fastq.gz --out1 1.fastq.gz --out2 2.fastq.gz --unpaired1 u.fastq.gz --unpaired2 u.fastq.gz
 ```
-This produces three output Illumina read files: `1.fastq.gz` and `2.fastq.gz` (the paired reads) and `u.fastq.gz` (the unpaired reads that were orphaned by the QC process). The `u.fastq.gz` file should contain very few reads, and so I usually discard it for simplicity. If that's not the case (i.e. if your `u.fastq.gz` file is big) then something might be wrong with your read set!
+This produces three output Illumina read files: `1.fastq.gz` and `2.fastq.gz` (the paired reads) and `u.fastq.gz` (the unpaired reads that were orphaned by the QC process). The `u.fastq.gz` file should contain very few reads, and so I usually discard it for simplicity. If that's not the case (i.e. if your `u.fastq.gz` file is big) then something might be wrong with your reads!
 
 
 ### Step 2: Polypolish
