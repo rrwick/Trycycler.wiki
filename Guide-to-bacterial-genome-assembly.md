@@ -343,7 +343,7 @@ Even after long-read polishing, there are still probably some errors in your bac
 
 [Polypolish](https://github.com/rrwick/Polypolish) is a tool I've written for this purpose, and I also quite like [POLCA](https://github.com/alekseyzimin/masurca#polca). I've written more about short-read polishing in Trycycler's wiki, so follow the instructions there: [[Polishing after Trycycler|Polishing-after-Trycycler#short-read-polishing]].
 
-Can short-read polishing make your genome perfect, i.e. with absolutely no errors? While 'perfect' is a strong word, I think you can get awfully close! The most challenging errors to fix are those in repeats, and they can be minimised by getting your assembly as good as possible before short-read polishing. This is why long-read polishing is important (e.g. Trycyler+Medaka+Polypolish+POLCA should do better than Trycycler+Polypolish+POLCA).
+Can short-read polishing make your genome perfect, i.e. with absolutely no errors? If your read sets were good and there were no complications along the way, then I think this is definitely possible but not guaranteed. The most challenging errors to fix are those in repeats, and they can be minimised by getting your assembly as good as possible before short-read polishing. This is why long-read polishing is important (e.g. Trycyler+Medaka+Polypolish+POLCA should do better than Trycycler+Polypolish+POLCA).
 
 After Pilon polishing:
 * If you don't care about small plasmids (or if you happen to know that your genome doesn't contain small plasmids), then you're finished! __THE END__
