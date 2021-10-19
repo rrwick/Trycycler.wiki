@@ -244,7 +244,7 @@ Some things to keep in mind:
 
 After Medaka is done:
 * If you only have long reads for your genome, then you're finished! __THE END__
-* If you also have short reads (i.e. you're doing a hybrid assembly), then [go to 20](#20-pilon-polishing).
+* If you also have short reads (i.e. you're doing a hybrid assembly), then [go to 20](#20-short-read-polishing).
 
 <br>
 
@@ -258,7 +258,7 @@ If you have older CLR PacBio reads (single-pass reads with lower accuracy), then
 If you have newer [HiFi PacBio reads](https://www.pacb.com/smrt-science/smrt-sequencing/hifi-reads-for-highly-accurate-long-read-sequencing), then polishing at this step is probably not necessary. That's because your PacBio platform has already run an Arrow-like algorithm on the individual reads (which are themselves consensus sequences). So consider your assembly already polished!
 
 * If you only have long reads for your genome, then you're finished! __THE END__
-* If you also have short reads (i.e. you're doing a hybrid assembly), then [go to 20](#20-pilon-polishing).
+* If you also have short reads (i.e. you're doing a hybrid assembly), then [go to 20](#20-short-read-polishing).
 
 <br>
 
@@ -337,7 +337,7 @@ If both your short-read and long-read sets are shallow, then you're in a tough s
 
 
 
-## 20: Pilon polishing
+## 20: Short-read polishing
 
 [Pilon](https://github.com/broadinstitute/pilon) is a tool for polishing a genome assembly using short-read alignments. It can clean up most of the errors in a genome which remain after long-read assembly/polishing. I have described how to use Pilon elsewhere in Trycycler's wiki, so follow the instructions there: [[Polishing after Trycycler|Polishing-after-Trycycler#pilon]].
 
@@ -432,7 +432,7 @@ You have three main options for Oxford Nanopore basecalling:
 * Use the command-line tool [Guppy](https://community.nanoporetech.com/downloads) to basecall your reads. You can sequence on a laptop, move the raw reads to a big computer (ideally with a GPU) and basecall them there. Guppy also has built-in demultiplexing and barcode trimming. This is what I use and what I'd recommend to most people who aren't sequencing on a GPU-accelerated platform.
 * Use an experimental basecaller like [Bonito](https://github.com/nanoporetech/bonito). This might give you higher accuracy reads but will probably be more complicated. Only go this route if you like to experiment or stay on the bleeding edge!
 
-If you're basecalling through MinKNOW or command-line Guppy, you'll be able to choose a balance between speed and accuracy. 'Fast' basecalling models are the quickest but yield less accurate reads. 'High accuracy' or 'hac' model are in the middle. And 'Super' or 'sup' models are slowest but give the highest accuracy reads. Higher accuracy reads also result in a higher accuracy consensus sequence, so it's absolutely worth doing the best basecalling you can! Aim for a super model, if you have the computational resources to pull it off.
+If you're basecalling through MinKNOW or command-line Guppy, you'll be able to choose a basecalling model, and there is a trade-off between speed and accuracy. 'Fast' basecalling models are the quickest but yield less accurate reads. 'High accuracy' or 'hac' model are in the middle. And 'Super' or 'sup' models are slowest but give the highest accuracy reads. Higher accuracy reads also result in a higher accuracy consensus sequence, so it's absolutely worth doing the best basecalling you can! Aim for a super model, if you have the computational resources to pull it off.
 
 Regardless of which option you choose, keep your software up-to-date! Basecalling continues to improve, so you'll want the latest version of your basecaller. If you're analysing older data, it might be worth re-basecalling the reads with a new basecaller version to get better accuracy, so don't delete your raw reads!
 
