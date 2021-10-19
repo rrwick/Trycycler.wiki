@@ -20,7 +20,10 @@ cat trycycler/cluster_*/8_medaka.fasta > trycycler/consensus.fasta
 
 ## Short-read polishing
 
-If you also have Illumina reads, then you can use short-read polishers to further improve your assembly. The following instructions show how I do short-read polishing of a Trycycler assembly.
+If you also have Illumina reads, then you can use short-read polishers to further improve your assembly. My two favourite short-read polishers are [Polypolish](https://github.com/rrwick/Polypolish) and [POLCA](https://github.com/alekseyzimin/masurca#polca), because they seem to be very safe options – i.e. they are very unlikely to introduce errors. I also like [NextPolish](https://github.com/Nextomics/NextPolish), [ntEdit](https://github.com/bcgsc/ntEdit), [HyPo](https://github.com/kensung-lab/hypo) and [Pilon](https://github.com/broadinstitute/pilon).
+
+Check out the [Polypolish manuscript](https://www.biorxiv.org/content/10.1101/2021.10.14.464465v1) for lots more detail on how the various short-read polishers perform.
+
 
 #### Software requirements
 
@@ -66,5 +69,12 @@ mv *.PolcaCorrected.fa polypolish_polca.fasta
 ```
 
 
-#### Step 4: (optional) use other polishers
+#### Step 4: (optional) more rounds and/or other polishers
 
+After one round of Polypolish and one round of POLCA, your assembly should be in very good shape! However, there may still be a few lingering errors. You can try running additional rounds of Polypolish or POLCA to see if they make any more changes.
+
+If you're feeling adventurous and thorough, you can also try other polishing tools, like [NextPolish](https://github.com/Nextomics/NextPolish), [ntEdit](https://github.com/bcgsc/ntEdit), [HyPo](https://github.com/kensung-lab/hypo) and [Pilon](https://github.com/broadinstitute/pilon). However, I've seen these tools _add_ errors during polishing as well as fix errors, so be cautious.
+
+ALE scores are well correlated with assembly accuracy, so you can run [ALE](https://github.com/sc932/ALE) before and after a polishing round. If the ALE score gets larger, any changes made are likely to be improvements. Note that ALE scores are negative so 'larger' means closer to zero.
+
+One final note: I've seen cases where Pilon makes a large change (e.g. collapsing a repetitive region) that leads to increase in ALE score even though the change was in error. So ALE scores aren't perfect! I'd therefore recommend you be very sceptical of any large changes made by any polisher. After all, the whole point of Trycycler is to make an assembly that's free of large-scale errors.
