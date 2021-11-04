@@ -56,7 +56,7 @@ Interesting things:
 
 ## Conclusions
 
-This analysis also only used a single genome, and the specific accuracy values (~Q35.5 for Flye, ~Q39 for Trycycler, ~Q46 for Medaka) may not translate to other genomes. Most of the remaining errors are homopolymer-length errors, and so the number/size of homopolymers in your genome will influence the overall sequence identity you can achieve. But I predict that the shape of the accuracy curves would look similar for other genomes, even if they level off at different identities. The basecalling model and pore type will also affect identity:  smaller/faster Guppy models (fast or high-acc) would almost certainly give lower identities, and an R10.3 flow cell would almost certainly give higher identities.
+This analysis only used a single genome, and the specific accuracy values (~Q35.5 for Flye, ~Q39 for Trycycler, ~Q46 for Medaka) may not translate to other genomes. Most of the remaining errors are homopolymer-length errors, and so the number/size of homopolymers in your genome will influence the overall sequence identity you can achieve. But I predict that the shape of the accuracy curves would look similar for other genomes, even if they level off at different identities. The basecalling model and pore type will also affect identity:  smaller/faster Guppy models (fast or high-acc) would almost certainly give lower identities, and an R10.3 flow cell would almost certainly give higher identities.
 
 Here are the generalisable conclusions I draw from this mini-study:
 * Anything less than 10× Nanopore read depth will probably not assemble well.
@@ -75,7 +75,7 @@ This mini-study only looked at sequence accuracy, but Trycycler can be beneficia
 
 This mini-study also demonstrated a frustrating challenge that can interfere with bacterial whole-genome assembly: heterogeneity. Sometimes there is not one correct underlying genome but a mixture of multiple underlying genomes. When this happens, the 'correct' assembly can be ambiguous.
 
-The genome I used here suffered from this problem. It had a 297 bp 'flippy' sequence. Sometimes the genome looked like this:
+The genome I used here suffered from this problem. It had a 297 bp 'flippy' sequence (a _fim_ switch, read more [here](https://journals.asm.org/doi/10.1128/CMR.17.3.581-611.2004) and [here](https://journals.asm.org/doi/10.1128/IAI.00494-08)). Sometimes the genome looked like this:
 ```
 leading-sequence -> flippy-297-bp-sequence -> trailing-sequence
 ```
@@ -83,7 +83,7 @@ And sometimes it looked like this:
 ```
 leading-sequence -> reverse-complement-of-flippy-297-bp-sequence -> trailing-sequence
 ```
-I'm not sure if this sequence flipped once early in the bacteria's growth or whether it flipped back and forth many times. There is no doubt some interesting underlying biology!
+I'm not sure if this sequence flipped once early in the bacteria's growth or whether it flipped back and forth many times.
 
 Since the long reads contained a mixture of these two variants, assemblers and polishers got confused. They usually produced an assembly with either one version or the other, but sometimes produced an assembly that was a muddled combination of the two. Trycycler does not necessarily fix problems like this, as it assumes you are assembling a single unambiguous genome.
 
