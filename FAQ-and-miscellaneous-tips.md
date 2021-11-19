@@ -17,6 +17,7 @@
 * [Can I run Medaka before Trycycler?](#can-i-run-medaka-before-trycycler)
 * [What about PacBio reads?](#what-about-pacbio-reads)
 * [Can I assign weights to input assemblies?](#can-i-assign-weights-to-input-assemblies)
+* [A note on MUSCLE versions](#a-note-on-muscle-versions)
 * [How do I cite Trycycler?](#how-do-i-cite-trycycler)
 
 
@@ -225,6 +226,14 @@ If for some reason you trust some of your input assemblies more than others, you
 While this feature is not built into Trycycler, you could hack it by manually duplicating the contigs you trust more. It would make sense to do this in the `2_all_seqs.fasta` file created by the [[Reconciling contigs]] step. E.g. after reconciling contigs, open the `2_all_seqs.fasta` file in a text editor and make extra copies of the contigs you trust most. These will then get extra weight in the [[consensus step|Generating a consensus]].
 
 It's worth noting that I haven't personally encountered a situation where it was necessary to do this, so it should be an unusual course of action.
+
+
+
+## A note on MUSCLE versions
+
+MUSCLE is a multiple-sequence aligner that's been around for a long time. When I first wrote Trycycler, [MUSCLE v3.8](https://drive5.com/muscle/manual/) was the latest version, but since then [MUSCLE v5](https://drive5.com/muscle5/manual/) has come out (they seem to have skipped v4). The new version of MUSCLE has a different command line interface, so any version of Trycycler before v0.5.2 will _not_ work with MUSCLE v5. Trycycler v0.5.2 and later should work with both MUSCLE v3 and MUSCLE v5.
+
+I haven't done much testing yet with MUSCLE v5, so if you want to play it safe, stick with MUSCLE v3. In my initial tests, v3 and v5 produce very similar results in Trycycler but v5 is slower. If and when I learn more, I'll update this with more info!
 
 
 
