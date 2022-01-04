@@ -13,7 +13,7 @@ Trycycler also requires a few external tools to run. Install these by following 
 
 ### Miniasm
 
-[Miniasm](https://github.com/lh3/miniasm) is a very fast long-read assembly tool. Trycycler subsample uses it to perform a quick-and-dirty genome assembly for the purposes of estimating genome size.
+[Miniasm](https://github.com/lh3/miniasm) is a very fast long-read assembly tool. [[Trycycler subsample|Generating-assemblies#subsampling-reads]] uses it to perform a quick-and-dirty genome assembly for the purposes of estimating genome size.
 
 To verify that you have miniasm installed, try running this command:
 ```
