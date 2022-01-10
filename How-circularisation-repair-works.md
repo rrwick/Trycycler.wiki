@@ -76,7 +76,7 @@ This means there can be multiple ways to circularise a sequence. For example, A 
 
 A circular sequence can potentially start at any point on either strand and still be a valid assembly. However, when reconciling multiple alternative contigs, it is necessary to make all sequences consistent with each other – i.e. start at the same point and on the same strand.
 
-<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/rotation.png" alt="Sequence rotation" width="50%"></p>
+<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/rotation_before_after.png" alt="Sequence rotation" width="50%"></p>
 
 By convention, Trycycler will try to start the contigs at a replication initiator protein gene sequence like [_dnaA_](https://www.uniprot.org/uniprot/P03004). For more detail, see [[Starting sequences for circular replicons]]. To be a suitable starting point, the starting sequence must be in each of the contigs and only occur once in each contig.
 
