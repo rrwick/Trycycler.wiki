@@ -43,7 +43,7 @@ In these examples, the shuffled input reads are shown as a black bar at the top.
 
 ### Example 1
 
-<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/read_subsets_1.png" alt="Read subset example 1" width="60%"></p>
+<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/subsets_1.png" alt="Read subset example 1" width="60%"></p>
 
 A 150× depth read set represents a typical case for Trycycler: not spectacular but not bad either. Each resulting subsampled set is completely independent from a few others but has some shared reads with most other sets. For example, read set 1 has no overlap with sets 6, 7, and 8, but it does overlap somewhat with the other sets.
 
@@ -51,7 +51,7 @@ A 150× depth read set represents a typical case for Trycycler: not spectacular 
 
 ### Example 2
 
-<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/read_subsets_2.png" alt="Read subset example 2" width="60%"></p>
+<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/subsets_2.png" alt="Read subset example 2" width="60%"></p>
 
 Since we have lower input depth in this example, Trycycler has made the subset depth lower as well. Unfortunately, the subsets overlap more, and no two subsets are completely independent.
 
@@ -59,6 +59,6 @@ Since we have lower input depth in this example, Trycycler has made the subset d
 
 ### Example 3
 
-<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/read_subsets_3.png" alt="Read subset example 3" width="60%"></p>
+<p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/subsets_3.png" alt="Read subset example 3" width="60%"></p>
 
 This example shows a case with a delightfully deep input set, giving us an ideal result. The subsets are deeper than in the the previous two examples, which might help them to assemble better. And they are quite independent, with each subset only sharing some overlap with two others.
