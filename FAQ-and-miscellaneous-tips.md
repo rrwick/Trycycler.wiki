@@ -188,9 +188,9 @@ Here's an example to put it all together. Imagine that you have a cluster in a _
 
 ## Should I polish my sequences with Racon before using Medaka?
 
-In the [[Polishing after Trycycler]] section, I suggested running Medaka on each contig. I did not suggest running [Racon](https://github.com/isovic/racon) first, which contrasts with [some recommendations in the Medaka documentation](https://nanoporetech.github.io/medaka/draft_origin.html). So you might wonder: to Racon or not to Racon?
+In the [[Polishing after Trycycler]] section, I suggested running Medaka on each contig. I did not suggest running [Racon](https://github.com/isovic/racon) first, which contrasts with [an old recommendation in the Medaka documentation](https://github.com/nanoporetech/medaka#origin-of-the-draft-sequence). So you might wonder: to Racon or not to Racon?
 
-I would recommend _against_ running Racon before Medaka. This is because in my experience, Racon can truncate sequences when it polishes, i.e. its polished output sequences can be missing a few bases from their start/end. This effect will ruin Trycycler's neat circularisation of sequences, so I suggest skipping Racon and going right to Medaka.
+I would recommend _against_ running Racon before Medaka. This is because in my experience, Racon is more likely to introduce errors than fix errors in a Trycycler contig. So I suggest skipping Racon and going right to Medaka.
 
 
 
