@@ -97,7 +97,7 @@ This manual curation step can be especially useful if you've got a tough-to-asse
 
 ## Extra-thorough assembly
 
-If you want to be very thorough during this assembly step, you can use more read subsets and more assemblers. In addition to [Flye](https://github.com/fenderglass/Flye), [Miniasm+Minipolish](https://github.com/rrwick/Minipolish) and [Raven](https://github.com/lbcb-sci/raven) (used above), we can add [Canu](https://github.com/marbl/canu), [NECAT](https://github.com/xiaochuanle/NECAT) and [NextDenovo](https://github.com/Nextomics/NextDenovo)/[NextPolish](https://github.com/Nextomics/NextPolish). These six assemblers were the best performing tools in my [Benchmarking of long-read assemblers for prokaryote whole genome sequencing](https://f1000research.com/articles/8-2138) paper.
+If you want to be very thorough during this assembly step, you can use more read subsets and more assemblers. In addition to [Flye](https://github.com/fenderglass/Flye), [Miniasm+Minipolish](https://github.com/rrwick/Minipolish) and [Raven](https://github.com/lbcb-sci/raven) (used above), I like [Canu](https://github.com/marbl/canu), [NECAT](https://github.com/xiaochuanle/NECAT) and [NextDenovo](https://github.com/Nextomics/NextDenovo)/[NextPolish](https://github.com/Nextomics/NextPolish). These six assemblers were the best performing tools in my [Benchmarking of long-read assemblers for prokaryote whole genome sequencing](https://f1000research.com/articles/8-2138) paper.
 
 If we produce 24 subsampled read sets, we can do four assemblies with each of the six assemblers:
 ```bash
@@ -166,6 +166,7 @@ done
 
 Some notes:
 * Canu, NECAT and NextDenovo require a genome size estimate to run.
-* Canu often produces large amounts of overlap in circular contigs, which can be a problem for Trycycler. However, Canu contig headers indicate the necessary trimming to remove this overlap. The [`canu_trim.py`](https://github.com/rrwick/Trycycler/blob/main/scripts/canu_trim.py) script (in Trycycler's repo) will conduct this trimming and is used in the assembly script above.
+* Canu often produces large amounts of overlap in circular contigs, which can be a problem for Trycycler. However, Canu contig headers indicate the necessary trimming to remove this overlap. The [`canu_trim.py`](https://github.com/rrwick/Trycycler/blob/main/scripts/canu_trim.py) script (in Trycycler's repo) will conduct this trimming and is used in the assembly code above.
+* NextDenovo/NextPolish also produces large amounts of overlap in circular contigs, but unlike Canu, it doesn't indicate how to trim. You will therefore likely have to [[Manually fix contig overlap|FAQ-and-miscellaneous-tips#manually-fixing-overlap]] during the [[Reconciling contigs]] step.
 * Canu does a good job with assembly, but it is usually slower than other assemblers, even when run with its `-fast` option. Be prepared to wait a few hours.
-* NECAT and NextDenovo rely on config files, making them cumbersome to run.
+* NECAT and NextDenovo/NextPolish rely on config files, making them cumbersome to run. Sorry for all the lines in the assembly code above!
