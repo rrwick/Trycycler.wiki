@@ -96,3 +96,62 @@ This manual curation step can be especially useful if you've got a tough-to-asse
 
 
 ## Extra-thorough assembly
+
+If you want to be very thorough during this assembly step, you can use more read subsets and more assemblers. In addition to [Flye](https://github.com/fenderglass/Flye), [Miniasm+Minipolish](https://github.com/rrwick/Minipolish) and [Raven](https://github.com/lbcb-sci/raven) (used above)
+
+```bash
+threads=16  # change as appropriate for your system
+mkdir assemblies
+
+for i in 01 07 13 19; do
+    canu -p canu -d assembly_"$i" -fast genomeSize=2.9m useGrid=false minThreads="$threads" maxThreads="$threads" maxMemory=120 -nanopore read_subsets/sample_"$i".fastq
+    ~/programs/Trycycler/scripts/canu_trim.py assembly_"$i"/canu.contigs.fasta > assemblies/assembly_"$i".fasta
+    rm -rf assembly_"$i"
+done
+for i in 02 08 14 20; do
+    flye --nano-hq read_subsets/sample_"$i".fastq --threads "$threads" --out-dir assembly_"$i"
+    cp assembly_"$i"/assembly.fasta assemblies/assembly_"$i".fasta
+    rm -r assembly_"$i"
+done
+for i in 03 09 15 21; do
+    miniasm_and_minipolish.sh read_subsets/sample_"$i".fastq "$threads" > assembly_"$i".gfa
+    any2fasta assembly_"$i".gfa > assemblies/assembly_"$i".fasta
+    rm assembly_"$i".gfa
+done
+for i in 04 10 16 22; do
+    necat.pl config config.txt
+    realpath read_subsets/sample_"$i".fastq > read_list.txt
+    sed -i "s/PROJECT=/PROJECT=necat/" config.txt
+    sed -i "s/ONT_READ_LIST=/ONT_READ_LIST=read_list.txt/" config.txt
+    sed -i "s/GENOME_SIZE=/GENOME_SIZE=2900000/" config.txt
+    sed -i "s/THREADS=4/THREADS="$threads"/" config.txt
+    necat.pl bridge config.txt
+    cp necat/6-bridge_contigs/polished_contigs.fasta assemblies/assembly_"$i".fasta
+    rm -r necat config.txt read_list.txt
+done
+for i in 05 11 17 23; do
+    echo read_subsets/sample_"$i".fastq > input.fofn  # for NextDenovo
+    echo read_subsets/sample_"$i".fastq > lgs.fofn    # for NextPolish
+    cp ~/programs/NextDenovo/doc/run.cfg nextdenovo_run.cfg
+    sed -i "s/genome_size = 1g/genome_size = 2900000/" nextdenovo_run.cfg
+    sed -i "s/parallel_jobs = 20/parallel_jobs = 1/" nextdenovo_run.cfg
+    sed -i "s/read_type = clr/read_type = ont/" nextdenovo_run.cfg
+    sed -i "s/pa_correction = 3/pa_correction = 1/" nextdenovo_run.cfg
+    sed -i "s/correction_options = -p 15/correction_options = -p "$threads"/" nextdenovo_run.cfg
+    sed -i "s/-t 8/-t 32/" nextdenovo_run.cfg
+    cat ~/programs/NextPolish/doc/run.cfg | grep -v "sgs" | grep -v "hifi" > nextpolish_run.cfg
+    sed -i "s/parallel_jobs = 6/parallel_jobs = 1/" nextpolish_run.cfg
+    sed -i "s/multithread_jobs = 5/multithread_jobs = "$threads"/" nextpolish_run.cfg
+    sed -i "s|genome = ./raw.genome.fasta|genome = nextdenovo_v2.5.0.fasta|" nextpolish_run.cfg
+    sed -i "s|-x map-ont|-x map-ont -t "$threads"|" nextpolish_run.cfg
+    ~/programs/NextDenovo/nextDenovo nextdenovo_run.cfg
+    cp 01_rundir/03.ctg_graph/nd.asm.fasta nextdenovo_v2.5.0.fasta
+    rm -r 01_rundir nextdenovo_run.cfg input.fofn
+    ~/programs/NextPolish/nextPolish nextpolish_run.cfg
+    cp 01_rundir/genome.nextpolish.fasta assemblies/assembly_"$i".fasta
+    rm -r 01_rundir pid*.log.info nextpolish_run.cfg lgs.fofn nextdenovo_v2.5.0.fasta
+done
+for i in 06 12 18 24; do
+    raven --threads "$threads" --disable-checkpoints read_subsets/sample_"$i".fastq > assemblies/assembly_"$i".fasta
+done
+```
