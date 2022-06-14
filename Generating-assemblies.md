@@ -101,7 +101,7 @@ If you want to be very thorough during this assembly step, you can use more read
 
 If we produce 24 subsampled read sets, we can do four assemblies with each of the six assemblers:
 ```bash
-# Change as appropriate for your system/genome:
+# Change as appropriate for your system and genome:
 threads=16
 nextdenovo_dir="/path/to/NextDenovo"
 nextpolish_dir="/path/to/NextPolish"
@@ -112,19 +112,19 @@ trycycler subsample --reads reads.fastq --out_dir read_subsets --count 24 --geno
 mkdir assemblies
 
 for i in 01 07 13 19; do
-    canu -p canu -d assembly_"$i" -fast genomeSize="$genome_size" useGrid=false minThreads="$threads" maxThreads="$threads" maxMemory=120 -nanopore read_subsets/sample_"$i".fastq
-    canu_trim.py assembly_"$i"/canu.contigs.fasta > assemblies/assembly_"$i".fasta
-    rm -rf assembly_"$i"
+    canu -p canu -d canu_temp -fast genomeSize="$genome_size" useGrid=false minThreads="$threads" maxThreads="$threads" maxMemory=120 -nanopore read_subsets/sample_"$i".fastq
+    canu_trim.py canu_temp/canu.contigs.fasta > assemblies/assembly_"$i".fasta
+    rm -rf canu_temp
 done
 for i in 02 08 14 20; do
-    flye --nano-hq read_subsets/sample_"$i".fastq --threads "$threads" --out-dir assembly_"$i"
-    cp assembly_"$i"/assembly.fasta assemblies/assembly_"$i".fasta
-    rm -r assembly_"$i"
+    flye --nano-hq read_subsets/sample_"$i".fastq --threads "$threads" --out-dir flye_temp
+    cp flye_temp/assembly.fasta assemblies/assembly_"$i".fasta
+    rm -r flye_temp
 done
 for i in 03 09 15 21; do
-    miniasm_and_minipolish.sh read_subsets/sample_"$i".fastq "$threads" > assembly_"$i".gfa
-    any2fasta assembly_"$i".gfa > assemblies/assembly_"$i".fasta
-    rm assembly_"$i".gfa
+    miniasm_and_minipolish.sh read_subsets/sample_"$i".fastq "$threads" > miniasm_temp.gfa
+    any2fasta miniasm_temp.gfa > assemblies/assembly_"$i".fasta
+    rm miniasm_temp.gfa
 done
 for i in 04 10 16 22; do
     necat.pl config config.txt
@@ -147,17 +147,17 @@ for i in 05 11 17 23; do
     sed -i "s/correction_options = -p 15/correction_options = -p "$threads"/" nextdenovo_run.cfg
     sed -i "s/-t 8/-t "$threads"/" nextdenovo_run.cfg
     "$nextdenovo_dir"/nextDenovo nextdenovo_run.cfg
-    cp 01_rundir/03.ctg_graph/nd.asm.fasta temp.fasta
+    cp 01_rundir/03.ctg_graph/nd.asm.fasta nextdenovo_temp.fasta
     rm -r 01_rundir nextdenovo_run.cfg input.fofn
     echo read_subsets/sample_"$i".fastq > lgs.fofn
     cat "$nextpolish_dir"/doc/run.cfg | grep -v "sgs" | grep -v "hifi" > nextpolish_run.cfg
     sed -i "s/parallel_jobs = 6/parallel_jobs = 1/" nextpolish_run.cfg
     sed -i "s/multithread_jobs = 5/multithread_jobs = "$threads"/" nextpolish_run.cfg
-    sed -i "s|genome = ./raw.genome.fasta|genome = temp.fasta|" nextpolish_run.cfg
+    sed -i "s|genome = ./raw.genome.fasta|genome = nextdenovo_temp.fasta|" nextpolish_run.cfg
     sed -i "s|-x map-ont|-x map-ont -t "$threads"|" nextpolish_run.cfg
     "$nextpolish_dir"/nextPolish nextpolish_run.cfg
     cp 01_rundir/genome.nextpolish.fasta assemblies/assembly_"$i".fasta
-    rm -r 01_rundir pid*.log.info nextpolish_run.cfg lgs.fofn
+    rm -r 01_rundir pid*.log.info nextpolish_run.cfg lgs.fofn nextdenovo_temp.fasta
 done
 for i in 06 12 18 24; do
     raven --threads "$threads" --disable-checkpoints read_subsets/sample_"$i".fastq > assemblies/assembly_"$i".fasta
