@@ -101,17 +101,18 @@ If you want to be very thorough during this assembly step, you can use more read
 
 If we produce 24 subsampled read sets, we can do four assemblies with each of the six assemblers:
 ```bash
-# Change as appropriate for your system:
+# Change as appropriate for your system/genome:
 threads=16
-nextdenovo_dir="~/programs/NextDenovo"
-nextpolish_dir="~/programs/NextPolish"
+nextdenovo_dir="/path/to/NextDenovo"
+nextpolish_dir="/path/to/NextPolish"
+genome_size="5500000"
 
-trycycler subsample --reads reads.fastq --out_dir read_subsets --count 24
+trycycler subsample --reads reads.fastq --out_dir read_subsets --count 24 --genome_size "$genome_size"
 
 mkdir assemblies
 
 for i in 01 07 13 19; do
-    canu -p canu -d assembly_"$i" -fast genomeSize=2.9m useGrid=false minThreads="$threads" maxThreads="$threads" maxMemory=120 -nanopore read_subsets/sample_"$i".fastq
+    canu -p canu -d assembly_"$i" -fast genomeSize="$genome_size" useGrid=false minThreads="$threads" maxThreads="$threads" maxMemory=120 -nanopore read_subsets/sample_"$i".fastq
     canu_trim.py assembly_"$i"/canu.contigs.fasta > assemblies/assembly_"$i".fasta
     rm -rf assembly_"$i"
 done
@@ -130,33 +131,33 @@ for i in 04 10 16 22; do
     realpath read_subsets/sample_"$i".fastq > read_list.txt
     sed -i "s/PROJECT=/PROJECT=necat/" config.txt
     sed -i "s/ONT_READ_LIST=/ONT_READ_LIST=read_list.txt/" config.txt
-    sed -i "s/GENOME_SIZE=/GENOME_SIZE=2900000/" config.txt
+    sed -i "s/GENOME_SIZE=/GENOME_SIZE="$genome_size"/" config.txt
     sed -i "s/THREADS=4/THREADS="$threads"/" config.txt
     necat.pl bridge config.txt
     cp necat/6-bridge_contigs/polished_contigs.fasta assemblies/assembly_"$i".fasta
     rm -r necat config.txt read_list.txt
 done
 for i in 05 11 17 23; do
-    echo read_subsets/sample_"$i".fastq > input.fofn  # for NextDenovo
-    echo read_subsets/sample_"$i".fastq > lgs.fofn    # for NextPolish
+    echo read_subsets/sample_"$i".fastq > input.fofn
     cp "$nextdenovo_dir"/doc/run.cfg nextdenovo_run.cfg
-    sed -i "s/genome_size = 1g/genome_size = 2900000/" nextdenovo_run.cfg
+    sed -i "s/genome_size = 1g/genome_size = "$genome_size"/" nextdenovo_run.cfg
     sed -i "s/parallel_jobs = 20/parallel_jobs = 1/" nextdenovo_run.cfg
     sed -i "s/read_type = clr/read_type = ont/" nextdenovo_run.cfg
     sed -i "s/pa_correction = 3/pa_correction = 1/" nextdenovo_run.cfg
     sed -i "s/correction_options = -p 15/correction_options = -p "$threads"/" nextdenovo_run.cfg
     sed -i "s/-t 8/-t "$threads"/" nextdenovo_run.cfg
+    "$nextdenovo_dir"/nextDenovo nextdenovo_run.cfg
+    cp 01_rundir/03.ctg_graph/nd.asm.fasta temp.fasta
+    rm -r 01_rundir nextdenovo_run.cfg input.fofn
+    echo read_subsets/sample_"$i".fastq > lgs.fofn
     cat "$nextpolish_dir"/doc/run.cfg | grep -v "sgs" | grep -v "hifi" > nextpolish_run.cfg
     sed -i "s/parallel_jobs = 6/parallel_jobs = 1/" nextpolish_run.cfg
     sed -i "s/multithread_jobs = 5/multithread_jobs = "$threads"/" nextpolish_run.cfg
-    sed -i "s|genome = ./raw.genome.fasta|genome = nextdenovo_v2.5.0.fasta|" nextpolish_run.cfg
+    sed -i "s|genome = ./raw.genome.fasta|genome = temp.fasta|" nextpolish_run.cfg
     sed -i "s|-x map-ont|-x map-ont -t "$threads"|" nextpolish_run.cfg
-    "$nextdenovo_dir"/nextDenovo nextdenovo_run.cfg
-    cp 01_rundir/03.ctg_graph/nd.asm.fasta nextdenovo_v2.5.0.fasta
-    rm -r 01_rundir nextdenovo_run.cfg input.fofn
     "$nextpolish_dir"/nextPolish nextpolish_run.cfg
     cp 01_rundir/genome.nextpolish.fasta assemblies/assembly_"$i".fasta
-    rm -r 01_rundir pid*.log.info nextpolish_run.cfg lgs.fofn nextdenovo_v2.5.0.fasta
+    rm -r 01_rundir pid*.log.info nextpolish_run.cfg lgs.fofn
 done
 for i in 06 12 18 24; do
     raven --threads "$threads" --disable-checkpoints read_subsets/sample_"$i".fastq > assemblies/assembly_"$i".fasta
@@ -164,6 +165,7 @@ done
 ```
 
 Some notes:
-* Canu often produces large amounts of overlap in circular contigs, which can be a problem for Trycycler. However, Canu contig headers indicate the necessary trimming to remove this overlap. The [`canu_trim.py`](https://github.com/rrwick/Trycycler/blob/main/scripts/canu_trim.py) script (in Trycycler's repo) will conduct this trimming and is used in the assembly loop above.
+* Canu, NECAT and NextDenovo require a genome size estimate to run.
+* Canu often produces large amounts of overlap in circular contigs, which can be a problem for Trycycler. However, Canu contig headers indicate the necessary trimming to remove this overlap. The [`canu_trim.py`](https://github.com/rrwick/Trycycler/blob/main/scripts/canu_trim.py) script (in Trycycler's repo) will conduct this trimming and is used in the assembly script above.
 * Canu does a good job with assembly, but it is usually slower than other assemblers, even when run with its `-fast` option. Be prepared to wait a few hours.
 * NECAT and NextDenovo rely on config files, making them cumbersome to run.
