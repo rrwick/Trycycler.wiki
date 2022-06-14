@@ -10,7 +10,6 @@
 * [What's with the name?](#what's-with-the-name)
 * [Should I use Unicycler or Trycycler to assemble my bacterial genome?](#should-i-use-unicycler-or-trycycler-to-assemble-my-bacterial-genome)
 * [Do I need to use multiple different assemblers for Trycycler's input?](#do-i-need-to-use-multiple-different-assemblers-for-trycyclers-input)
-* [What about Canu?](#what-about-canu)
 * [Manually fixing overlap](#manually-fixing-overlap)
 * [Identifying contamination](#identifying-contamination)
 * [Should I polish my sequences with Racon before using Medaka?](#should-i-polish-my-sequences-with-racon-before-using-medaka)
@@ -118,19 +117,9 @@ Using multiple assemblers may also help to ensure that Trycycler succeeds with i
 
 
 
-## What about Canu?
-
-You might have noticed that in [[Generating assemblies]], I didn't include Canu as one of the assemblers. This is for two reasons. The first is that Canu is usually slower than other options, and so I often avoid it due to impatience.
-
-The second reason is that Canu often produces more start-end overlap than other assemblers. [Read more about this here](https://f1000research.com/articles/8-2138). This is especially true when your read N50 is large, sometimes resulting in start-end overlaps over 50 kbp. And sometimes the overlapping regions of a contig (the start and end) can be of lower sequence quality.
-
-This means that contigs from Canu assemblies often need some sequence trimmed from their start/end to make [[Trycycler reconcile|Reconciling contigs]] complete successfully. So if your Canu contig isn't working with Trycycler reconcile, you can try deleting some sequence (e.g. a couple kbp) from its start and end, and then try again.
-
-
-
 ## Manually fixing overlap
 
-Replicons sometimes suffer from too much start-end overlap for [[Trycycler reconcile|Reconciling contigs]] to continue. E.g. an 18 kbp plasmid which has assembled into a 29 kbp contig (~11 kb of duplicated sequence). For smaller plasmids, a complete doubling of the plasmid is possible. This is most common in Canu and Flye assemblies, but it can happen in other assemblers as well.
+Replicons sometimes suffer from too much start-end overlap for [[Trycycler reconcile|Reconciling contigs]] to continue. E.g. an 18 kbp plasmid which has assembled into a 29 kbp contig (~11 kb of duplicated sequence). For smaller plasmids, a complete doubling of the plasmid is possible. This is most common in Canu and NextDenovo/NextPolish assemblies, but it can happen in other assemblers as well.
 
 This can result in Trycycler reconcile refusing to continue like this:
 ```
