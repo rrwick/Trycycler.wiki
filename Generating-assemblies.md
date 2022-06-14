@@ -55,22 +55,22 @@ read_subsets/sample_*.fastq
 
 ## Assemblies
 
-There are [many different assemblers you can use](https://f1000research.com/articles/8-2138), but I like [Flye](https://github.com/fenderglass/Flye), [Miniasm+Minipolish](https://github.com/rrwick/Minipolish) and [Raven](https://github.com/lbcb-sci/raven). They all do well with bacterial genomes and are reasonably fast. Others to consider include [Canu](https://github.com/marbl/canu), [Redbean](https://github.com/ruanjue/wtdbg2), and if you're working with PacBio reads, their [Microbial Assembly pipeline](https://www.youtube.com/watch?v=So5mgWGEDcQ).
+There are [many different assemblers you can use](https://f1000research.com/articles/8-2138), but I like [Flye](https://github.com/fenderglass/Flye), [Miniasm+Minipolish](https://github.com/rrwick/Minipolish) and [Raven](https://github.com/lbcb-sci/raven). They all do well with bacterial genomes, are reasonably fast and are easy to run. Check out the [Extra-thorough assembly](#extra-thorough-assembly) section below for other assemblers.
 
 With 12 read sets (the default for Trycycler subsample) and three assemblers, it works to do four assemblies with each:
 ```bash
 threads=16  # change as appropriate for your system
 mkdir assemblies
 
-flye --nano-raw read_subsets/sample_01.fastq --threads "$threads" --out-dir assembly_01 && cp assembly_01/assembly.fasta assemblies/assembly_01.fasta && rm -r assembly_01
+flye --nano-hq read_subsets/sample_01.fastq --threads "$threads" --out-dir assembly_01 && cp assembly_01/assembly.fasta assemblies/assembly_01.fasta && rm -r assembly_01
 miniasm_and_minipolish.sh read_subsets/sample_02.fastq "$threads" > assembly_02.gfa && any2fasta assembly_02.gfa > assemblies/assembly_02.fasta && rm assembly_02.gfa
 raven --threads "$threads" read_subsets/sample_03.fastq > assemblies/assembly_03.fasta && rm raven.cereal
 
-flye --nano-raw read_subsets/sample_04.fastq --threads "$threads" --out-dir assembly_04 && cp assembly_04/assembly.fasta assemblies/assembly_04.fasta && rm -r assembly_04
+flye --nano-hq read_subsets/sample_04.fastq --threads "$threads" --out-dir assembly_04 && cp assembly_04/assembly.fasta assemblies/assembly_04.fasta && rm -r assembly_04
 miniasm_and_minipolish.sh read_subsets/sample_05.fastq "$threads" > assembly_05.gfa && any2fasta assembly_05.gfa > assemblies/assembly_05.fasta && rm assembly_05.gfa
 raven --threads "$threads" read_subsets/sample_06.fastq > assemblies/assembly_06.fasta && rm raven.cereal
 
-flye --nano-raw read_subsets/sample_07.fastq --threads "$threads" --out-dir assembly_07 && cp assembly_07/assembly.fasta assemblies/assembly_07.fasta && rm -r assembly_07
+flye --nano-hq read_subsets/sample_07.fastq --threads "$threads" --out-dir assembly_07 && cp assembly_07/assembly.fasta assemblies/assembly_07.fasta && rm -r assembly_07
 miniasm_and_minipolish.sh read_subsets/sample_08.fastq "$threads" > assembly_08.gfa && any2fasta assembly_08.gfa > assemblies/assembly_08.fasta && rm assembly_08.gfa
 raven --threads "$threads" read_subsets/sample_09.fastq > assemblies/assembly_09.fasta && rm raven.cereal
 
@@ -92,3 +92,7 @@ rm -r read_subsets
 Before continuing to the next step, you might want to manually curate your assemblies, i.e. look at them and judge which look good and which look bad, so you can throw out the bad ones before continuing. 'Bad' in this context means fragmented. My preference is to look at them in [Bandage](https://github.com/rrwick/Bandage). This is especially useful for assemblers that give you assemblies in graph-form, as contig circularity (obvious in Bandage) is a decent indicator of completeness.
 
 This manual curation step can be especially useful if you've got a tough-to-assemble genome and a lot of your input assemblies are fragmented. Giving lots of bad assemblies to Trycycler will result in very messy clusters, so cleaning things up at this point can help! If you had to throw out a lot of your input assemblies (e.g. you made 12 assemblies and threw out 8 of them), then you should consider starting over with a larger number of read subsets (e.g. run Trycycler subsample with `--count 24`).
+
+
+
+## Extra-thorough assembly
