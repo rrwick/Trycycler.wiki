@@ -112,7 +112,7 @@ trycycler subsample --reads reads.fastq --out_dir read_subsets --count 24 --geno
 mkdir assemblies
 
 for i in 01 07 13 19; do
-    canu -p canu -d canu_temp -fast genomeSize="$genome_size" useGrid=false minThreads="$threads" maxThreads="$threads" maxMemory=120 -nanopore read_subsets/sample_"$i".fastq
+    canu -p canu -d canu_temp -fast genomeSize="$genome_size" useGrid=false minThreads="$threads" maxThreads="$threads" -nanopore read_subsets/sample_"$i".fastq
     canu_trim.py canu_temp/canu.contigs.fasta > assemblies/assembly_"$i".fasta
     rm -rf canu_temp
 done
