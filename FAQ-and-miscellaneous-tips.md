@@ -17,6 +17,7 @@
 * [What about PacBio reads?](#what-about-pacbio-reads)
 * [Can I assign weights to input assemblies?](#can-i-assign-weights-to-input-assemblies)
 * [A note on MUSCLE versions](#a-note-on-muscle-versions)
+* [Building an MSA with MAFFT](#building-an-msa-with-mafft)
 * [How do I cite Trycycler?](#how-do-i-cite-trycycler)
 
 
@@ -223,6 +224,14 @@ It's worth noting that I haven't personally encountered a situation where it was
 MUSCLE is a multiple-sequence aligner that's been around for a long time. When I first wrote Trycycler, [MUSCLE v3.8](https://drive5.com/muscle/manual/) was the latest version, but since then [MUSCLE v5](https://drive5.com/muscle5/manual/) has come out (they seem to have skipped v4). The new version of MUSCLE has a different command line interface, so any version of Trycycler before v0.5.2 will _not_ work with MUSCLE v5. Trycycler v0.5.2 and later should work with both MUSCLE v3 and MUSCLE v5.
 
 I haven't done much testing yet with MUSCLE v5, so if you want to play it safe, stick with MUSCLE v3. In my initial tests, v3 and v5 produce very similar results in Trycycler but v5 is slower. Users have also reported [memory issues with MUSCLE v5](https://github.com/rrwick/Trycycler/issues/35). If and when I learn more, I'll update this with more info!
+
+
+
+## Building an MSA with MAFFT
+
+Some users have reported cases where Trycycler's [[Multiple sequence alignment]] fails because some MUSCLE jobs didn't finish for unclear reasons. Egon Ozer shared a workaround in [this issue](https://github.com/rrwick/Trycycler/issues/44): using MAFFT to generate the `3_msa.fasta` file instead. This works because Trycycler only needs a global MSA in FASTA format – it doesn't care what problem made the MSA. 
+
+You can run MAFFT online ([here](https://mafft.cbrc.jp/alignment/server/) or [here](https://www.ebi.ac.uk/Tools/msa/mafft/)) or [on the command line](https://mafft.cbrc.jp/alignment/software/). Note that this may be quite slow, so be patient. Give the `2_all_seqs.fasta` file as input and rename the output to `3_msa.fasta`, and subsequent Trycycler steps should work.
 
 
 
