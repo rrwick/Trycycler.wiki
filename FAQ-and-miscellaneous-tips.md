@@ -205,7 +205,11 @@ Yes, I believe this would be a perfectly valid approach! I opted for the Medaka-
 
 ## What about PacBio reads?
 
-While I have more experience with Oxford Nanopore, Trycycler is appropriate for PacBio read sets as well! The only difference would be that instead of doing post-Trycycler polishing with Medaka (which is ONT-specific), you should use a PacBio-based polishing tool like [GCpp](https://github.com/PacificBiosciences/gcpp) instead.
+While I have more experience with Oxford Nanopore, Trycycler is appropriate for PacBio read sets as well! 
+
+If you're using older PacBio CLR reads, then instead of doing post-Trycycler polishing with Medaka (which is ONT-specific), you should use a PacBio-based polishing tool like [GCpp](https://github.com/PacificBiosciences/gcpp).
+
+If you're using modern PacBio HiFi reads, then no post-assembly polishing should be necessary, as the HiFi reads themselves are polished. Note that because of the low error rate of HiFi reads, some assemblers have HiFi presets, so you might need to change your commands in the [[Generating assemblies]] step. E.g. using `--pacbio-hifi` for Flye.
 
 
 
