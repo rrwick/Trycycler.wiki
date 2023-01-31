@@ -10,7 +10,7 @@ for c in trycycler/cluster_*; do
     rm -r "$c"/medaka "$c"/*.fai "$c"/*.mmi  # clean up
 done
 ```
-Note that you should change the model parameter (`-m`) to whatever is most appropriate for your basecalling.
+Note that you should change the model parameter (`-m`) to whatever is most appropriate for your basecalling. Also note that `medaka_consensus` is not the same thing as `medaka consensus` (underscore vs space) – the former is a convenience script which does the entire process (including read alignment) while the latter is a subcommand of Medaka which only does the polishing step.
 
 You can then combine the Medaka-polished sequences into a single FASTA file:
 ```bash
