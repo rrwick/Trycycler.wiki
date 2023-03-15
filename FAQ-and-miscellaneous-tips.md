@@ -225,9 +225,9 @@ It's worth noting that I haven't personally encountered a situation where it was
 
 ## A note on MUSCLE versions
 
-MUSCLE is a multiple-sequence aligner that's been around for a long time. When I first wrote Trycycler, [MUSCLE v3.8](https://drive5.com/muscle/manual/) was the latest version, but since then [MUSCLE v5](https://drive5.com/muscle5/manual/) has come out (they seem to have skipped v4). The new version of MUSCLE has a different command line interface, so any version of Trycycler before v0.5.2 will _not_ work with MUSCLE v5. Trycycler v0.5.2 and later should work with both MUSCLE v3 and MUSCLE v5.
+MUSCLE is a multiple-sequence aligner that's been around for a long time. When I first wrote Trycycler, [MUSCLE v3.8](https://drive5.com/muscle/downloads_v3.htm) was the latest version, but since then [MUSCLE v5](https://drive5.com/muscle5/manual) has come out (they seem to have skipped v4). The new version of MUSCLE has a different command line interface, so any version of Trycycler before v0.5.2 will _not_ work with MUSCLE v5. Trycycler v0.5.2 and later should work with both MUSCLE v3 and MUSCLE v5.
 
-I haven't done much testing yet with MUSCLE v5, so if you want to play it safe, stick with MUSCLE v3. In my initial tests, v3 and v5 produce very similar results in Trycycler but v5 is slower. Users have also reported [memory issues with MUSCLE v5](https://github.com/rrwick/Trycycler/issues/35). If and when I learn more, I'll update this with more info!
+In my initial tests, v3 and v5 produced very similar results in Trycycler, but v5 is slower. However, users have reported [memory issues](https://github.com/rrwick/Trycycler/issues/35) and [missing contigs](https://github.com/rrwick/Trycycler/issues/46) with MUSCLE v5. For these reasons, I recommend using sticking with the old version: MUSCLE v3.
 
 
 
