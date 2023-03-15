@@ -69,7 +69,7 @@ install.packages("phangorn")
 
 ### MUSCLE
 
-[MUSCLE](https://www.drive5.com/muscle/) is a tool for multiple sequence alignment. Trycycler was developed with [MUSCLE v3.8](https://drive5.com/muscle/downloads_v3.htm), and while MUSCLE v5 was released in late 2021, using the older version seems to work better ([[read more here|FAQ and miscellaneous tips#a-note-on-muscle-versions]]).
+[MUSCLE](https://www.drive5.com/muscle/) is a tool for multiple sequence alignment. Trycycler was developed with [MUSCLE v3.8](https://drive5.com/muscle/downloads_v3.htm), and while Trycycler _might_ work with MUSCLE v5 (released in late 2021), using the older version is strongly recommended ([[read more here|FAQ and miscellaneous tips#a-note-on-muscle-versions]]).
 
 To verify that you have MUSCLE installed, try running this command:
 ```
