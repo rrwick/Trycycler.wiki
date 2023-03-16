@@ -61,7 +61,7 @@ Trycycler reconcile should take a few minutes to complete – less for small con
 #### Final check:
 
 * `--min_identity`: if any of the sequences have a pairwise global alignment percent identity of less than this (default = 98), then the contigs will fail the final check.
-* `--max_indel_size`: if any of the sequences have a pairwise alignment indel size of more than this (default = 250), then the contigs will fail the final check.
+* `--min_1kbp_identity`: if any of the sequences have a pairwise global alignment that drops below this percent identity (default = 25) in a 1-kbp sliding window, then the contigs will fail the final check.
 
 
 
