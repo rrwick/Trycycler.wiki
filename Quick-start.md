@@ -1,10 +1,10 @@
 In brief, the steps involved in getting a Trycycler consensus assembly are:
 * Prepare the input files:
-  * Run Trycycler subsample on your long-read set to create multiple read subsets:
-    * `trycycler subsample --reads full_read_set.fastq.gz --out_dir read_subsets`
+  * Save your long reads as `reads.fastq` (gzipped reads also work).
+  * Run Trycycler subsample to create multiple read subsets:
+    * `trycycler subsample --reads reads.fastq --out_dir read_subsets`
   * Assemble each of those subsets (ideally using a few different assemblers) to produce the input assemblies for Trycycler. These should all be very similar (because they are from the same genome) but not quite identical (because they are from different read subsets). Save them as `assemblies/*.fasta`.
   * Optionally, manually curate your input assemblies. E.g. look at them in Bandage to see which appear nice and complete (and are thus suitable for use in Trycycler) and which are fragmented (and should be thrown out).
-  * Save the long reads used to generate those assemblies as `reads.fastq` (gzipped reads also work).
 * Run Trycycler cluster to group similar contigs together:
   * `trycycler cluster --assemblies assemblies/*.fasta --reads reads.fastq --out_dir trycycler`
 * Manually inspect the clusters to decide which are valid:
