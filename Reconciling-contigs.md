@@ -103,7 +103,7 @@ Having an understanding of how Trycycler repairs circularisation may be of use h
 
 Trycycler reconcile performs a global alignment between all pairs of final sequences at the end of its execution. If any pair has a particularly bad pairwise identity or large insertion/deletion, that indicates a significant problem (e.g. a misassembly) with one of the sequences.
 
-If this happens, you have two options. If one sequence in particular is causing the problem, it is probably best to delete that sequence and run Trycycler reconcile again. This is especially true if you have a good number of input contigs (e.g. six or more). Alternatively, if a large number of sequences are failing and/or you don't have very many input contigs, you can decrease the `--min_identity` and increase the `--max_indel_size` parameters to make Trycycler reconcile's final check more tolerant.
+If this happens, you have two options. If one sequence in particular is causing the problem, it is probably best to delete that sequence and run Trycycler reconcile again. This is especially true if you have a good number of input contigs (e.g. six or more). Alternatively, if a large number of sequences are failing and/or you don't have very many input contigs, you can decrease the `--min_identity` and `--min_1kbp_identity` parameters to make Trycycler reconcile's final check more tolerant.
 
 
 ## Dotplots
