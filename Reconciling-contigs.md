@@ -130,23 +130,29 @@ If you have plenty of contigs, you can delete some of the worst ones and run Try
 
 For example, consider a Trycycler reconcile run where the final results look like this:
 ```
-Pairwise identities:
-  A_tig00000001:  100.00%  100.00%   99.99%   99.93%   99.99%  100.00%   99.89%
-  B_contig_1:     100.00%  100.00%   99.99%   99.92%   99.99%   99.99%   99.89%
-  C_utg000001c:    99.99%   99.99%  100.00%   99.92%   99.99%   99.99%   99.88%
-  D_bctg00000000:  99.93%   99.92%   99.92%  100.00%   99.92%   99.92%   99.82%
-  E_Utg0:          99.99%   99.99%   99.99%   99.92%  100.00%   99.99%   99.88%
-  F_ctg1:         100.00%   99.99%   99.99%   99.92%   99.99%  100.00%   99.89%
-  G_0:             99.89%   99.89%   99.88%   99.82%   99.88%   99.89%  100.00%
+Overall pairwise identities:
+  A_contig_1:   100.000%   99.976%   99.978%   99.929%   99.978%   99.978%   99.978%   99.920%   99.979%   99.978%
+  B_contig_1:    99.976%  100.000%   99.979%   99.929%   99.978%   99.978%   99.978%   99.920%   99.979%   99.978%
+  C_contig_1:    99.978%   99.979%  100.000%   99.932%   99.979%   99.980%   99.980%   99.921%   99.981%   99.980%
+  D_contig_1:    99.929%   99.929%   99.932%  100.000%   99.931%   99.931%   99.931%   99.873%   99.932%   99.931%
+  E_contig_1:    99.978%   99.978%   99.979%   99.931%  100.000%   99.981%   99.980%   99.922%   99.981%   99.981%
+  F_utg000001c:  99.978%   99.978%   99.980%   99.931%   99.981%  100.000%   99.986%   99.929%   99.987%   99.987%
+  G_utg000001c:  99.978%   99.978%   99.980%   99.931%   99.980%   99.986%  100.000%   99.928%   99.987%   99.986%
+  H_utg000001c:  99.920%   99.920%   99.921%   99.873%   99.922%   99.929%   99.928%  100.000%   99.929%   99.928%
+  I_utg000001c:  99.979%   99.979%   99.981%   99.932%   99.981%   99.987%   99.987%   99.929%  100.000%   99.987%
+  J_utg000001c:  99.978%   99.978%   99.980%   99.931%   99.981%   99.987%   99.986%   99.928%   99.987%  100.000%
 
-Maximum insertion/deletion sizes:
-  A_tig00000001:   0   1   4  21   9   3  40
-  B_contig_1:      1   0   4  21   9   2  40
-  C_utg000001c:    4   4   0  21   9   4  40
-  D_bctg00000000: 21  21  21   0  21  21  40
-  E_Utg0:          9   9   9  21   0   9  40
-  F_ctg1:          3   2   4  21   9   0  40
-  G_0:            40  40  40  40  40  40   0
+Worst-1kbp pairwise identities:
+  A_contig_1:   100.0%   99.6%   99.7%   48.0%   99.6%   99.4%   99.6%   38.9%   99.4%   99.6%
+  B_contig_1:    99.6%  100.0%   99.6%   48.0%   99.6%   99.5%   99.5%   39.0%   99.4%   99.6%
+  C_contig_1:    99.7%   99.6%  100.0%   48.0%   99.6%   99.4%   99.5%   39.0%   99.4%   99.6%
+  D_contig_1:    48.0%   48.0%   48.0%  100.0%   48.0%   48.0%   48.0%   39.0%   48.0%   48.0%
+  E_contig_1:    99.6%   99.6%   99.6%   48.0%  100.0%   99.6%   99.5%   39.0%   99.4%   99.5%
+  F_utg000001c:  99.4%   99.5%   99.4%   48.0%   99.6%  100.0%   99.5%   39.0%   99.4%   99.7%
+  G_utg000001c:  99.6%   99.5%   99.5%   48.0%   99.5%   99.5%  100.0%   39.0%   99.4%   99.6%
+  H_utg000001c:  38.9%   39.0%   39.0%   39.0%   39.0%   39.0%   39.0%  100.0%   39.0%   39.0%
+  I_utg000001c:  99.4%   99.4%   99.4%   48.0%   99.4%   99.4%   99.4%   39.0%  100.0%   99.4%
+  J_utg000001c:  99.6%   99.6%   99.6%   48.0%   99.5%   99.7%   99.6%   39.0%   99.4%  100.0%
 ```
 
-Even though all sequences have technically passed (i.e. haven't failed the `--min_identity` and `--max_indel_size` thresholds), two of them (`D_bctg00000000` and `G_0`) are clearly worse than the rest. I would therefore exclude those two and run Trycycler reconcile again with the remaining five contigs.
+Even though all sequences have technically passed (i.e. haven't failed the `--min_identity` and `--min_1kbp_identity` thresholds), two of them (`D_contig_1` and `H_utg000001c`) are clearly worse than the rest. I would therefore exclude those two and run Trycycler reconcile again with the remaining eight contigs.
