@@ -1,23 +1,20 @@
 ## Installing with conda
 
-If you like using [conda](https://docs.conda.io/en/latest/) to manage your software, there is a [Trycycler conda recipe](https://github.com/bioconda/bioconda-recipes/blob/master/recipes/trycycler/meta.yaml) you can use. This has the advantage of taking care of Trycycler's [[software requirements]] for you. Brief disclaimer: I didn't create that recipe myself nor am I very savvy with conda, so I make no guarantees!
+If you like using [conda](https://docs.conda.io/en/latest/) to manage your software, there is a [Trycycler conda recipe](https://github.com/bioconda/bioconda-recipes/blob/master/recipes/trycycler/meta.yaml) you can use. This has the advantage of taking care of Trycycler's [[software requirements]] for you.
 
-Before you begin, you'll need to make sure that you have added both `bioconda` and `conda-forge` channels. Run `conda config --show channels` and ensure that these are on your list. If not, [add them](https://bioconda.github.io/user/install.html#set-up-channels).
-
-You can then create an environment for Trycycler:
+To create an environment named `trycycler` and install Trycycler in a single command:
 ```bash
-conda create --name trycycler
-```
-Activate it:
-```bash
-conda activate trycycler
-```
-And install:
-```bash
-conda install trycycler
+conda create -c bioconda -c conda-forge -n trycycler trycycler
 ```
 
-That's it! Just remember that you'll need to activate your environment (via `conda activate trycycler`) before running Trycycler. 
+Or to install Trycycler in your current environment:
+```bash
+conda install -c bioconda -c conda-forge trycycler
+```
+
+(You can substitute [`mamba`](https://github.com/mamba-org/mamba) for `conda` in those commands to run them faster.)
+
+If you also want to install a bunch of other related tools (assemblers, polishers, etc) in addition to Trycycler, then check out [this page](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/Requirements#conda-environment) from my perfect assembly tutorial.
 
 
 
