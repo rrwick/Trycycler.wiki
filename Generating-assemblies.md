@@ -119,7 +119,7 @@ done
 for i in 02 08 14 20; do
     flye --nano-hq read_subsets/sample_"$i".fastq --threads "$threads" --out-dir flye_temp
     cp flye_temp/assembly.fasta assemblies/assembly_"$i".fasta
-    cp assembly_"$i"/assembly_graph.gfa assemblies/assembly_"$i".gfa
+    cp flye_temp/assembly_graph.gfa assemblies/assembly_"$i".gfa
     rm -r flye_temp
 done
 for i in 03 09 15 21; do
