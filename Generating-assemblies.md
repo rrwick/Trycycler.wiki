@@ -123,7 +123,7 @@ for i in 02 08 14 20; do
     rm -r flye_temp
 done
 for i in 03 09 15 21; do
-    miniasm_and_minipolish.sh read_subsets/sample_"$i".fastq 16 > assemblies/assembly_"$i".gfa
+    miniasm_and_minipolish.sh read_subsets/sample_"$i".fastq "$threads" > assemblies/assembly_"$i".gfa
     any2fasta assemblies/assembly_"$i".gfa > assemblies/assembly_"$i".fasta
 done
 for i in 04 10 16 22; do
