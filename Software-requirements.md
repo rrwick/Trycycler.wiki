@@ -81,13 +81,13 @@ If you see its usage instructions printed to the terminal, it's installed!
 
 ### Assemblers
 
-Trycycler does not itself require any particular genome assemblers, but you will need to use assemblers to [[generate Trycycler's input assemblies|Generating assemblies]].
+Aside from miniasm (see above), Trycycler does not itself require any particular genome assemblers, but you will need to use assemblers to [[generate Trycycler's input assemblies|Generating assemblies]].
 
 Which you use is up to you, but some of my favourites are:
+* [Canu](https://github.com/marbl/canu)
 * [Flye](https://github.com/fenderglass/Flye)
 * [Miniasm+Minipolish](https://github.com/rrwick/Minipolish)
 * [Raven](https://github.com/lbcb-sci/raven)
-* [Redbean](https://github.com/ruanjue/wtdbg2)
 
 You might also want to install these tools to support other aspects of the assembly process:
 * [Filtlong](https://github.com/rrwick/Filtlong) for read QC
@@ -101,6 +101,7 @@ If you're using a PacBio sequencer, then you could also install the [SMRT Link](
 Trycycler does not need a tree viewer to run, but you'll probably want one to help you interpret [[Trycycler cluster|Clustering contigs]] results.
 
 Anything that can view a [Newick tree](http://marvin.cs.uidaho.edu/Teaching/CS515/newickFormat.html) will do, such as one of the following:
-* [FigTree](http://tree.bio.ed.ac.uk/software/figtree/)
-* [Dendroscope](http://dendroscope.org/)
+* [Taxonium](https://taxonium.org)
+* [FigTree](http://tree.bio.ed.ac.uk/software/figtree)
+* [Dendroscope](http://dendroscope.org)
 * [Archaeopteryx](https://sites.google.com/site/cmzmasek/home/software/archaeopteryx)
