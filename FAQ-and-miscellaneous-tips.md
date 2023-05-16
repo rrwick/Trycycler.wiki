@@ -121,7 +121,7 @@ Using multiple assemblers may also help to ensure that Trycycler succeeds with i
 
 ## Flye variation via thread count
 
-Flye assemblies are non-deterministic, i.e. the same read set and command can yield different results across multiple runs (unless you use its `--deterministic` flag). @gbouras13 noticed that this is especially true if you use different thread counts (e.g. 4, 8, 16), providing a possible source of input variation for Trycycler. This could be useful if you have lower read depth which makes it more difficult to get input variation. For example, you could generate additional input assemblies for Trycycler by assembling the same read subsets using Flye with different thread counts.
+Flye assemblies are non-deterministic, i.e. the same read set and command can yield different results across multiple runs. @gbouras13 noticed that this is especially true if you use different thread counts (e.g. 4, 8, 16), providing a possible source of input variation for Trycycler. This could be useful if you have lower read depth which makes it more difficult to get input variation. For example, you could generate additional input assemblies for Trycycler by assembling the same read subsets using Flye with different thread counts.
 
 
 
