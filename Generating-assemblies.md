@@ -170,3 +170,4 @@ Some notes:
 * NextDenovo/NextPolish also produces large amounts of overlap in circular contigs, but unlike Canu, it doesn't indicate how to trim. You will therefore likely have to [[Manually fix contig overlap|FAQ-and-miscellaneous-tips#manually-fixing-overlap]] during the [[Reconciling contigs]] step.
 * Canu does a good job with assembly, but it is usually slower than other assemblers, even with its `-fast` option. Be prepared to wait a few hours.
 * NECAT and NextDenovo/NextPolish rely on config files, making them cumbersome to run. Sorry for all the lines in the assembly code above!
+* [La Jolla Assembler (LJA)](https://github.com/AntonBankevich/LJA) might be worth a try as well if you are assembling HiFi reads. I haven't tried it myself, but it was [recommended by Thomas Roder](https://github.com/rrwick/Trycycler/issues/66).
