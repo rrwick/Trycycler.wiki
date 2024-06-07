@@ -20,7 +20,7 @@ cat trycycler/cluster_*/8_medaka.fasta > trycycler/consensus.fasta
 
 ## Short-read polishing
 
-If you also have Illumina reads, then you can use short-read polishers to further improve your assembly. My two favourite short-read polishers are [Polypolish](https://github.com/rrwick/Polypolish) and [POLCA](https://github.com/alekseyzimin/masurca#polca), because they seem to be very safe options – i.e. they are very unlikely to introduce errors. Check out the [Polypolish manuscript](https://www.biorxiv.org/content/10.1101/2021.10.14.464465v1) for lots more detail on how the various short-read polishers perform. 
+If you also have Illumina reads, then you can use short-read polishers to further improve your assembly. My two favourite short-read polishers are [Polypolish](https://github.com/rrwick/Polypolish) and [Pypolca](https://github.com/gbouras13/pypolca), because they seem to be very safe options – i.e. they are very unlikely to introduce errors. Check out the [Polypolish manuscript](https://www.biorxiv.org/content/10.1101/2021.10.14.464465v1) for lots more detail on how the various short-read polishers perform. 
 
 The following instructions show how I do short-read polishing of a Trycycler assembly.
 
@@ -30,7 +30,7 @@ The following instructions show how I do short-read polishing of a Trycycler ass
 * [fastp](https://github.com/OpenGene/fastp) for Illumina read QC
 * [BWA](https://github.com/lh3/bwa) for Illumina read alignment
 * [Polypolish](https://github.com/rrwick/Polypolish) for assembly polishing
-* [MaSuRCA](https://github.com/alekseyzimin/masurca), which includes [POLCA](https://github.com/alekseyzimin/masurca#polca) for more assembly polishing
+* [Pypolca](https://github.com/gbouras13/pypolca) for more assembly polishing
 * other polishing tools (optional)
 
 
