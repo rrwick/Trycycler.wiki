@@ -71,7 +71,7 @@ cp pypolca/pypolca_corrected.fasta polypolish_pypolca.fasta
 
 ### Step 4: (optional) more rounds and/or other polishers
 
-After one round of Polypolish and one round of POLCA, your assembly should be in very good shape! However, there may still be a few lingering errors. You can try running additional rounds of Polypolish or POLCA to see if they make any more changes.
+After one round of Polypolish and one round of Pypolca, your assembly should be in very good shape! However, there may still be a few lingering errors. You can try running additional rounds of Polypolish or Pypolca to see if they make any more changes.
 
 If you're feeling adventurous and thorough, you can also try other polishing tools, like [NextPolish](https://github.com/Nextomics/NextPolish), [ntEdit](https://github.com/bcgsc/ntEdit), [HyPo](https://github.com/kensung-lab/hypo) and [Pilon](https://github.com/broadinstitute/pilon). However, I've seen these tools _add_ errors during polishing as well as fix errors, so be cautious.
 
