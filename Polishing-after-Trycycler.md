@@ -20,7 +20,7 @@ cat trycycler/cluster_*/8_medaka.fasta > trycycler/consensus.fasta
 
 ## Short-read polishing
 
-If you also have Illumina reads, then you can use short-read polishers to further improve your assembly. My two favourite short-read polishers are [Polypolish](https://github.com/rrwick/Polypolish) and [Pypolca](https://github.com/gbouras13/pypolca), because they seem to be very safe options – i.e. they are very unlikely to introduce errors. Check out the [Polypolish manuscript](https://www.biorxiv.org/content/10.1101/2021.10.14.464465v1) for lots more detail on how the various short-read polishers perform. 
+If you also have Illumina reads, then you can use short-read polishers to further improve your assembly. My two favourite short-read polishers are [Polypolish](https://github.com/rrwick/Polypolish) and [Pypolca](https://github.com/gbouras13/pypolca), because they seem to be very safe options – i.e. they are very unlikely to introduce errors. Check out the [Polypolish manuscript](https://doi.org/10.1371/journal.pcbi.1009802) and [Pypolca manuscript](https://doi.org/10.1099/mgen.0.001254) for lots more detail on how the various short-read polishers perform. 
 
 The following instructions show how I do short-read polishing of a Trycycler assembly.
 
