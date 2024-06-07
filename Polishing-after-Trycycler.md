@@ -50,21 +50,22 @@ This produces three output Illumina read files: `1.fastq.gz` and `2.fastq.gz` (t
 
 ### Step 2: Polypolish
 
-Check out the [Polypolish](https://github.com/rrwick/Polypolish/wiki) page more info, but here's a short version:
+Check out the [Polypolish](https://github.com/rrwick/Polypolish/wiki) repo for more info, but here's a short version:
 ```bash
 bwa index consensus.fasta
-bwa mem -t 16 -a consensus.fasta 1.fastq.gz > alignments_1.sam
-bwa mem -t 16 -a consensus.fasta 2.fastq.gz > alignments_2.sam
-polypolish consensus.fasta alignments_1.sam alignments_2.sam > polypolish.fasta
+bwa mem -t 16 -a consensus.fasta reads_1.fastq.gz > alignments_1.sam
+bwa mem -t 16 -a consensus.fasta reads_2.fastq.gz > alignments_2.sam
+polypolish filter --in1 alignments_1.sam --in2 alignments_2.sam --out1 filtered_1.sam --out2 filtered_2.sam
+polypolish polish consensus.fasta filtered_1.sam filtered_2.sam > polypolish.fasta
 ```
 
 
-### Step 3: POLCA
+### Step 3: Pypolca
 
-Check out the [POLCA](https://github.com/alekseyzimin/masurca#polca) page more info, but here's a short version:
+Check out the [pypolca](https://github.com/gbouras13/pypolca) repo for more info, but here's a short version:
 ```bash
-polca.sh -a polypolish.fasta -r "1.fastq.gz 2.fastq.gz" -t 16 -m 1G
-mv *.PolcaCorrected.fa polypolish_polca.fasta
+pypolca run --careful -a polypolish.fasta -1 reads_1.fastq.gz -2 reads_2.fastq.gz -t 16 -o pypolca
+cp pypolca/pypolca_corrected.fasta polypolish_pypolca.fasta
 ```
 
 
