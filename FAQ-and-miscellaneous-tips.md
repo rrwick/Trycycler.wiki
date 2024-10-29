@@ -7,7 +7,7 @@
 * [Will Trycycler work on metagenomes?](#will-trycycler-work-on-metagenomes)
 * [Will Trycycler work on eukaryote genomes?](#will-trycycler-work-on-eukaryote-genomes)
 * [Will Trycycler help to assemble a _part_ of a eukaryote genome?](#will-trycycler-help-to-assemble-a-_part_-of-a-eukaryote-genome)
-* [What's with the name?](#what's-with-the-name)
+* [What's with the name?](#whats-with-the-name)
 * [Should I use Unicycler or Trycycler to assemble my bacterial genome?](#should-i-use-unicycler-or-trycycler-to-assemble-my-bacterial-genome)
 * [Do I need to use multiple different assemblers for Trycycler's input?](#do-i-need-to-use-multiple-different-assemblers-for-trycyclers-input)
 * [Flye variation via thread count](#flye-variation-via-thread-count)
