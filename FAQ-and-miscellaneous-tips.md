@@ -236,6 +236,8 @@ MUSCLE is a multiple-sequence aligner that's been around for a long time. When I
 
 In my initial tests, v3 and v5 produced very similar results in Trycycler, but v5 is slower. However, users have reported [memory issues](https://github.com/rrwick/Trycycler/issues/35) and [missing contigs](https://github.com/rrwick/Trycycler/issues/46) with MUSCLE v5. For these reasons, I recommend using sticking with the old version: MUSCLE v3.
 
+Also, some users [have reported](https://github.com/rrwick/Trycycler/issues/10) that Trycycler MSA can crash, and it seems that MUSCLE versions may be behind the problem: v3.8.1551 worked but v3.8.31 did not. So make sure to use the most recent version of MUSCLE v3. Thanks to @marade for figuring that out. 
+
 
 
 ## Building an MSA with MAFFT
