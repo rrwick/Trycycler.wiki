@@ -43,3 +43,9 @@ Finally, I'd suggest that you practise using Trycycler on the provided [[Demo da
 
 If you want to read more or need to cite Trycycler, here is its corresponding manuscript:
 [Wick RR, Judd LM, Cerdeira LT, Hawkey J, Méric G, Vezina B, Wyres KL, Holt KE. Trycycler: consensus long-read assemblies for bacterial genomes. Genome Biology. 2021. doi:10.1186/s13059-021-02483-z.](https://doi.org/10.1186/s13059-021-02483-z)
+
+
+
+## 2025 update
+
+I've released [Autocycler](https://github.com/rrwick/Autocycler/wiki), a complete rewrite of Trycycler designed for improved performance and automation. For most users, I recommend giving Autocycler a try - it's likely the better choice for most workflows. That said, I'll continue to support Trycycler, as it remains a great option for users who prefer a hands-on, curated assembly process.
