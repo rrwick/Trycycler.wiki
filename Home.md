@@ -1,6 +1,11 @@
 <p align="center"><img src="https://github.com/rrwick/Trycycler/wiki/images/logo_transparent.png" alt="Trycycler" width="80%"></p>
 
 
+## 2025 update
+
+I've released [Autocycler](https://github.com/rrwick/Autocycler/wiki), a complete rewrite of Trycycler designed for improved performance and automation. For most users, I recommend giving Autocycler a try - it's likely the better choice for most workflows. That said, I'll continue to support Trycycler, as it remains a great option for users who prefer a hands-on, curated assembly process.
+
+
 ## The problem
 
 Long-read assembly has come a long way in the last few years, and there are many good assemblers available, including [Canu](https://github.com/marbl/canu), [Flye](https://github.com/fenderglass/Flye), [Raven](https://github.com/lbcb-sci/raven) and [Redbean](https://github.com/ruanjue/wtdbg2). Since bacterial genomes are relatively simple (not too large and not too many repeats), a completed assembly (one contig per replicon) is often possible when assembling long reads.
@@ -43,9 +48,3 @@ Finally, I'd suggest that you practise using Trycycler on the provided [[Demo da
 
 If you want to read more or need to cite Trycycler, here is its corresponding manuscript:
 [Wick RR, Judd LM, Cerdeira LT, Hawkey J, Méric G, Vezina B, Wyres KL, Holt KE. Trycycler: consensus long-read assemblies for bacterial genomes. Genome Biology. 2021. doi:10.1186/s13059-021-02483-z.](https://doi.org/10.1186/s13059-021-02483-z)
-
-
-
-## 2025 update
-
-I've released [Autocycler](https://github.com/rrwick/Autocycler/wiki), a complete rewrite of Trycycler designed for improved performance and automation. For most users, I recommend giving Autocycler a try - it's likely the better choice for most workflows. That said, I'll continue to support Trycycler, as it remains a great option for users who prefer a hands-on, curated assembly process.
