@@ -1,4 +1,4 @@
-Trycycler runs on macOS and Linux. It requires [Python](https://www.python.org/) 3.6 to 3.10 (newer versions may cause issues with a package dependency). It also uses a few Python packages ([Edlib](https://github.com/Martinsos/edlib/tree/master/bindings/python), [NumPy](http://www.numpy.org/) and [SciPy](https://www.scipy.org/)) but these should be taken care of by the [[installation process|Installation]].
+Trycycler runs on macOS and Linux. It requires [Python](https://www.python.org/) 3.9 or later. It also uses a few Python packages ([Edlib](https://github.com/Martinsos/edlib/tree/master/bindings/python), [NumPy](http://www.numpy.org/) and [SciPy](https://www.scipy.org/)) but these should be taken care of by the [[installation process|Installation]].
 
 There are two general ways you can go about installing Trycycler:
 * Via conda. This has the advantage of taking care of external software dependencies for you, so if you want to go down this road, you can skip ahead to [[Installing with conda|Installation#installing-with-conda]] (i.e. you don't need to keep reading this page).
